@@ -1,0 +1,18 @@
+{
+  "L": 48,
+  "t": 1.0,
+  "delta": 0.7,
+  "periodic": false,
+  "mu": {
+    "start": -3,
+    "stop": 3,
+    "num": 81
+  },
+  "density_mu": [
+    0.0,
+    2.7
+  ],
+  "edge_sites": 2,
+  "density_states": 2,
+  "check_tolerance": 1e-12
+}

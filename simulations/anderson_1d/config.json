@@ -1,0 +1,28 @@
+{
+  "t": 1.0,
+  "sizes": [
+    64,
+    128,
+    256
+  ],
+  "disorder": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    6.0
+  ],
+  "samples": 32,
+  "states_per_sample": 8,
+  "seed": 41000,
+  "wave_size": 128,
+  "wave_disorder": [
+    0.5,
+    2.0,
+    6.0
+  ],
+  "wave_seed": 42128,
+  "target_energy": 0.0,
+  "display_probability_floor": 1e-16
+}

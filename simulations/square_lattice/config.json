@@ -1,0 +1,23 @@
+{
+  "t": 1.0,
+  "k_mesh": 512,
+  "contour_tprime": 0.0,
+  "tprime": [
+    0.0,
+    0.3
+  ],
+  "contour_levels": [
+    -3.0,
+    -1.0,
+    0.0,
+    1.0,
+    3.0
+  ],
+  "dos_edges": {
+    "start": -5.3,
+    "stop": 4.1,
+    "num": 236
+  },
+  "dos_auto_range": true,
+  "data_stride": 8
+}

@@ -2,6 +2,7 @@
 from importlib import import_module
 from pathlib import Path
 import json
+from simulations.common.configuration import describe,read_json
 
 ROOT = Path(__file__).resolve().parents[2]
 SIMULATIONS = ROOT / "simulations"
@@ -13,18 +14,20 @@ def discover_cases():
     for folder in sorted(SIMULATIONS.iterdir()):
         if not folder.is_dir() or not (folder / "model.py").is_file():
             continue
-        for filename in ("__init__.py", "run.py", "validate.py", "README.md"):
+        for filename in ("__init__.py", "run.py", "validate.py", "README.md", "config.json"):
             if not (folder / filename).is_file():
                 raise ValueError(f"{folder.name}: missing {filename}")
         module = import_module(f"simulations.{folder.name}.run")
-        entry = dict(module.CASE, run=module.run)
+        entry = dict(module.CASE, run=module.run, validate_config=module.validate_config)
         entry.update(
             directory=folder.relative_to(ROOT).as_posix(),
             source=(folder / "run.py").relative_to(ROOT).as_posix(),
             model_source=(folder / "model.py").relative_to(ROOT).as_posix(),
             validation_source=(folder / "validate.py").relative_to(ROOT).as_posix(),
             readme=(folder / "README.md").relative_to(ROOT).as_posix(),
+            config_source=(folder / "config.json").relative_to(ROOT).as_posix(),
         )
+        entry["parameters"]=describe(read_json(folder/"config.json"))
         entries.append(entry)
     entries.sort(key=lambda c: (c.get("order", 999), c["key"]))
     cases = {entry["key"]: entry for entry in entries}

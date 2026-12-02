@@ -1,47 +1,60 @@
 # XY 链：自旋矩阵与自由配对映射
 
-本目录集中管理模型定义、计算、验证与输出。教程对应 [第 27 章](../../chapters/27-spin-chains.html)。
+教程对应 [第 27 章](../../chapters/27-spin-chains.html)。本目录独立管理模型、默认配置、计算、验证与结果。
 
-## 文件与修改位置
+## 文件入口
 
-| 路径 | 用途 |
+| 文件 | 用途 |
 | --- | --- |
-| [model.py](model.py) | Hamiltonian、模型几何或可观测量定义 |
-| [run.py](run.py) | `CASE` 元数据、参数扫描、绘图与数据导出 |
-| [validate.py](validate.py) | 独立解析极限、对称性或小系统检查 |
-| [results/20261202_classic_lattice_models/](results/20261202_classic_lattice_models/run_manifest.json) | 本次教学运行的参数、软件版本与输出清单 |
-| `results/20261202_classic_lattice_models/figures/` | PNG 与同名 SVG |
-| `results/20261202_classic_lattice_models/data/` | 原始 CSV 表 |
-| `results/20261202_classic_lattice_models/validation.json` | 本模型已运行的验证结果 |
+| [config.json](config.json) | 统一入口使用的全部可调运行参数默认值 |
+| [model.py](model.py) | Hamiltonian 与模型可观测量；函数参数由运行配置传入 |
+| [run.py](run.py) | 参数校验、扫描、绘图、关键指标 |
+| [validate.py](validate.py) | 固定解析与小系统基准，独立于探索配置 |
+| [results/20261202_classic_lattice_models/run_manifest.json](results/20261202_classic_lattice_models/run_manifest.json) | 默认教学运行清单 |
+| `results/20261202_classic_lattice_models/effective_config.json` | 该次实际完整配置快照 |
+| `results/<日期_内容>/` | 单次探索或参数扫描的独立归档 |
 
-## 运行与验证
+## 运行、覆盖与扫描
 
-从仓库根目录运行，科学计算依赖见 [统一环境说明](../README.md)：
+以下命令从仓库根目录执行：
 
 ```powershell
+python simulations/run.py --model xy_chain --print-config
 python simulations/run.py --model xy_chain
+python simulations/run.py --model xy_chain --sweep h=[0.1,0.3,0.5]
 python simulations/validate.py --model xy_chain
 ```
 
-原有命令 `python simulations/run.py --case xy_chain` 仍可使用。默认更新当前教学归档；改参数后若要保存另一轮结果：
+通过 `--config 路径.json` 加载部分或完整配置，`--set 参数=JSON值` 覆盖；嵌套参数写 `--set solver.tol=1e-10`（仅有 solver 的模型支持）。重复 `--sweep` 进行笛卡尔积扫描；尺寸列表等数组参数可直接用 `--set sizes=[...]` 修改，或用数组的数组作为外层扫描值。
 
-```powershell
-python simulations/run.py --model xy_chain --run-name 20261202_parameter_scan
-```
+参数优先级：本模型默认 JSON → `--config` 文件 → `--set` → 每个 `--sweep` 点。未知参数、类型错误、非有限值与不支持的配置在计算前拒绝。自定义参数默认创建上海时区时间戳归档；也可显式指定 `--run-name YYYYMMDD_内容英文名`。探索不会替换教程默认索引。
 
-新结果放在本目录的 `results/20261202_parameter_scan/`，保留运行清单，教程继续引用默认归档。验证脚本检查模型实现的解析基准，不自动为任意新参数扫描作物理验收。
+## 参数表
 
-## 方法、参数与读图
+扫描网格可用显式数组，或 `{"start":起点,"stop":终点,"num":点数,"scale":"linear或log","endpoint":true}`。可省略 scale、endpoint，分别默认为 linear、true。数值列表也可用范围对象；整数列表的网格必须生成整数。字符串、坐标矩阵等保持数组。
 
-- 方法：完整自旋基底与开放链 BdG 分别对角化，交叉核对基态能量。
-- 教学参数：S=σ/2、J=1；开放 L=8,24；h=0.3、γ=0…1。
-- 读图：左图比较 XX 极限与 XY 配对各向异性的准粒子色散；右图实线为 BdG 基态能量，圆点为独立八点自旋对角化。
-- 计算限制：XY 不守恒总 Sz，不能使用 XXZ 的固定磁化扇区；图中的 γ 是平面各向异性，区别于 XXZ 的 Δ。
+| 参数 | 默认值 | 含义 |
+| --- | --- | --- |
+| `J` | `1.0` | 交换/键耦合的能量尺度；本教程取 kB=1 |
+| `h` | `0.3` | 外场系数，作用与符号按 model.py；与 J 或 t 使用同一能量单位 |
+| `sizes` | `[8,24]` | 需要比较的系统尺寸列表 |
+| `band_gammas` | `[0.0,0.5,1.0]` | 体色散比较的 XY 各向异性列表 |
+| `gamma` | `{"start":0,"stop":1,"num":21}` | XY 平面各向异性扫描网格 |
+| `k` | `{"start":-3.141592653589793,"stop":3.141592653589793,"num":401}` | 动量网格，晶格周期取 1 |
+| `spin_check_max_size` | `8` | 不大于该值的 XY 尺寸同时运行完整自旋检查；0 可关闭 |
+| `solver` | `{"tol":1e-11,"seed":137,"dense_cutoff":32,"maxiter":null}` | 稀疏求解器：tol 容差、seed 初始向量种子、dense_cutoff 稠密阈值、maxiter 迭代上限或 null |
+| `check_tolerance` | `1e-08` | 解析交叉检查或归一化的绝对数值容差 |
 
-- [xy_anisotropy_bands_spin_bdg_comparison.png](results/20261202_classic_lattice_models/figures/xy_anisotropy_bands_spin_bdg_comparison.png)
+## 物理约定与限制
 
-## 维护
+这里的自旋/BdG 映射固定为开放边界；周期链需要按宇称选边界，未提供无条件 periodic 开关。J 与 h 为能量，gamma 无量纲。
 
-修改本模型首先编辑本目录 `model.py` 与 `run.py`，同步更新本 README 和 `CASE` 的参数、限制。独立检查位于 `validate.py` 的 `validate()` 函数。共用算法见 [common/](../common/README.md)，新增模型步骤见 [上级 README](../README.md#新增模型)。
+图轴按标签归一化，CSV 与配置保留实际模型数值。改变参数可能改变适用的物理解释；脚本只执行已实现的模型与计算协议。
 
-运行后执行 `npm run build` 和 `npm run check`，更新网页、图像及搜索索引。`catalog.json` 与运行清单由统一入口生成。
+## 结果与复现
+
+每次保存 `effective_config.json`、`run_manifest.json`、`data/`、`figures/` 和汇总指标。外层扫描的每个点在 `points/point_0000/` 等独立目录；总表为 `data/parameter_sweep_summary_metrics.csv`，完整索引为 `sweep_manifest.json`。一维、二维数值扫描轴还会生成参数依赖汇总图。
+
+复现时把该次 `effective_config.json` 传回 `--config`，并给出新的归档名。固定随机种子可重现采样序列。模型的固定基准验证不代表任意新参数组已完成物理验收；项目另有 `npm run check:parameters` 检查 14 个模型的非默认配置、二维扫描与复现接口。
+
+共用工具见 [common/README.md](../common/README.md)，全部命令见 [仿真总说明](../README.md)。

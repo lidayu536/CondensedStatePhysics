@@ -1,6 +1,6 @@
 {
   "reference_date": "2026-12-02",
-  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
   "software": {
     "python": "3.11.5",
     "numpy": "2.4.6",
@@ -11,8 +11,7 @@
     "key": "qwz_chern",
     "title": "QWZ：数值 Chern 数与边缘谱",
     "chapter": "35-chern-models",
-    "method": "周期网格 Wilson 链变量（FHS 结构）、两带解析曲率及开放条带对角化。",
-    "parameters": "H=sin kx σx+sin ky σy+(m+cos kx+cos ky)σz；C 网格 31 与 51；条带宽 24。",
+    "method": "Wilson 链变量、解析两带曲率与开放条带；比较不同 Chern 网格。",
     "reading": "相图中的整数由本征态重叠计算；曲率图说明拓扑信息分布在哪里；开放条带中的高边缘权重分支连接体带。",
     "limits": "约定 A=i⟨u|∂u⟩、kx/ky 正向；m=−2,0,2 处能隙闭合，C 未定义，明确不在这些点硬算整数。",
     "order": 12,
@@ -21,6 +20,44 @@
     "model_source": "simulations/qwz/model.py",
     "validation_source": "simulations/qwz/validate.py",
     "readme": "simulations/qwz/README.md",
+    "config_source": "simulations/qwz/config.json",
+    "parameters": "t=1.0; m=-3..3 (61 linear); chern_meshes=[31, 51]; curvature_mass=-1.0; curvature_mesh=101; strip_mass=-1.0; strip_width=24; strip_k=-3.14159..3.14159 (101 linear); edge_cells=2; gap_tolerance=1e-09",
+    "config": {
+      "t": 1.0,
+      "m": {
+        "start": -3,
+        "stop": 3,
+        "num": 61
+      },
+      "chern_meshes": [
+        31,
+        51
+      ],
+      "curvature_mass": -1.0,
+      "curvature_mesh": 101,
+      "strip_mass": -1.0,
+      "strip_width": 24,
+      "strip_k": {
+        "start": -3.141592653589793,
+        "stop": 3.141592653589793,
+        "num": 101
+      },
+      "edge_cells": 2,
+      "gap_tolerance": 1e-09
+    },
+    "effective_config": "simulations/qwz/results/20261202_classic_lattice_models/effective_config.json",
+    "manifest": "simulations/qwz/results/20261202_classic_lattice_models/run_manifest.json",
+    "arguments": [
+      "--model",
+      "qwz"
+    ],
+    "command": "python simulations/run.py --case qwz_chern",
+    "metrics": {
+      "min_bulk_gap": 0.0,
+      "max_chern_mesh_difference": 3.3306690738754696e-16,
+      "valid_chern_points": 58
+    },
+    "status": "complete",
     "figures": [
       "simulations/qwz/results/20261202_classic_lattice_models/figures/qwz_chern_curvature_strip_edge_spectrum.png",
       "simulations/qwz/results/20261202_classic_lattice_models/figures/qwz_chern_curvature_strip_edge_spectrum.svg"
@@ -29,8 +66,6 @@
       "simulations/qwz/results/20261202_classic_lattice_models/data/qwz_chern_mass_scan_metrics.csv",
       "simulations/qwz/results/20261202_classic_lattice_models/data/qwz_lower_band_berry_curvature_metrics.csv",
       "simulations/qwz/results/20261202_classic_lattice_models/data/qwz_strip_spectrum_edge_weight_metrics.csv"
-    ],
-    "manifest": "simulations/qwz/results/20261202_classic_lattice_models/run_manifest.json",
-    "command": "python simulations/run.py --case qwz_chern"
+    ]
   }
 }

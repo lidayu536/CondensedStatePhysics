@@ -1,6 +1,6 @@
 {
   "reference_date": "2026-12-02",
-  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
   "software": {
     "python": "3.11.5",
     "numpy": "2.4.6",
@@ -11,8 +11,7 @@
     "key": "xxz_ed",
     "title": "XXZ：基态能量与自旋关联",
     "chapter": "27-spin-chains",
-    "method": "在总 Sz=0 扇区构造稀疏矩阵并精确对角化。",
-    "parameters": "S=σ/2、J=1；周期 L=8,10；Δ=−0.8…2。",
+    "method": "在指定总 Sz 扇区构造稀疏矩阵，计算低能谱和关联。",
     "reading": "左图跟随基态能量，右图关联函数的交错符号反映反铁磁关联。",
     "limits": "只求一个磁化扇区，不扫描 Δ<−1 的铁磁基态；有限链的关联不等于无限链的长程序。",
     "order": 2,
@@ -21,6 +20,45 @@
     "model_source": "simulations/xxz/model.py",
     "validation_source": "simulations/xxz/validate.py",
     "readme": "simulations/xxz/README.md",
+    "config_source": "simulations/xxz/config.json",
+    "parameters": "J=1.0; h=0.0; periodic=true; sizes=[8, 10]; nup=null; delta=-0.8..2 (29 linear); correlation_size=10; correlation_delta=[0.0, 1.0, 2.0]; max_distance=null; solver={\"tol\": 1e-11, \"seed\": 137, \"dense_cutoff\": 32, \"maxiter\": null}",
+    "config": {
+      "J": 1.0,
+      "h": 0.0,
+      "periodic": true,
+      "sizes": [
+        8,
+        10
+      ],
+      "nup": null,
+      "delta": {
+        "start": -0.8,
+        "stop": 2,
+        "num": 29
+      },
+      "correlation_size": 10,
+      "correlation_delta": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "max_distance": null,
+      "solver": {
+        "tol": 1e-11,
+        "seed": 137,
+        "dense_cutoff": 32,
+        "maxiter": null
+      }
+    },
+    "effective_config": "simulations/xxz/results/20261202_classic_lattice_models/effective_config.json",
+    "manifest": "simulations/xxz/results/20261202_classic_lattice_models/run_manifest.json",
+    "arguments": [],
+    "command": "python simulations/run.py --case xxz_ed",
+    "metrics": {
+      "min_energy_per_site": -0.6299285879933908,
+      "nearest_neighbor_correlation": -0.10472135954998366
+    },
+    "status": "complete",
     "figures": [
       "simulations/xxz/results/20261202_classic_lattice_models/figures/xxz_energy_spin_correlations.png",
       "simulations/xxz/results/20261202_classic_lattice_models/figures/xxz_energy_spin_correlations.svg"
@@ -28,8 +66,6 @@
     "data": [
       "simulations/xxz/results/20261202_classic_lattice_models/data/xxz_ground_state_scan_metrics.csv",
       "simulations/xxz/results/20261202_classic_lattice_models/data/xxz_spin_correlations_metrics.csv"
-    ],
-    "manifest": "simulations/xxz/results/20261202_classic_lattice_models/run_manifest.json",
-    "command": "python simulations/run.py --case xxz_ed"
+    ]
   }
 }

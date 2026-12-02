@@ -1,6 +1,6 @@
 {
   "reference_date": "2026-12-02",
-  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
   "software": {
     "python": "3.11.5",
     "numpy": "2.4.6",
@@ -11,9 +11,8 @@
     "key": "xy_chain",
     "title": "XY 链：自旋矩阵与自由配对映射",
     "chapter": "27-spin-chains",
-    "method": "完整自旋基底与开放链 BdG 分别对角化，交叉核对基态能量。",
-    "parameters": "S=σ/2、J=1；开放 L=8,24；h=0.3、γ=0…1。",
-    "reading": "左图比较 XX 极限与 XY 配对各向异性的准粒子色散；右图实线为 BdG 基态能量，圆点为独立八点自旋对角化。",
+    "method": "开放链 BdG；在配置允许的尺寸内，用完整自旋矩阵独立核对。",
+    "reading": "左图比较 XX 极限与 XY 配对各向异性的准粒子色散；右图实线为 BdG 基态能量，圆点为独立小尺寸自旋对角化。",
     "limits": "XY 不守恒总 Sz，不能使用 XXZ 的固定磁化扇区；图中的 γ 是平面各向异性，区别于 XXZ 的 Δ。",
     "order": 3,
     "directory": "simulations/xy_chain",
@@ -21,6 +20,48 @@
     "model_source": "simulations/xy_chain/model.py",
     "validation_source": "simulations/xy_chain/validate.py",
     "readme": "simulations/xy_chain/README.md",
+    "config_source": "simulations/xy_chain/config.json",
+    "parameters": "J=1.0; h=0.3; sizes=[8, 24]; band_gammas=[0.0, 0.5, 1.0]; gamma=0..1 (21 linear); k=-3.14159..3.14159 (401 linear); spin_check_max_size=8; solver={\"tol\": 1e-11, \"seed\": 137, \"dense_cutoff\": 32, \"maxiter\": null}; check_tolerance=1e-08",
+    "config": {
+      "J": 1.0,
+      "h": 0.3,
+      "sizes": [
+        8,
+        24
+      ],
+      "band_gammas": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "gamma": {
+        "start": 0,
+        "stop": 1,
+        "num": 21
+      },
+      "k": {
+        "start": -3.141592653589793,
+        "stop": 3.141592653589793,
+        "num": 401
+      },
+      "spin_check_max_size": 8,
+      "solver": {
+        "tol": 1e-11,
+        "seed": 137,
+        "dense_cutoff": 32,
+        "maxiter": null
+      },
+      "check_tolerance": 1e-08
+    },
+    "effective_config": "simulations/xy_chain/results/20261202_classic_lattice_models/effective_config.json",
+    "manifest": "simulations/xy_chain/results/20261202_classic_lattice_models/run_manifest.json",
+    "arguments": [],
+    "command": "python simulations/run.py --case xy_chain",
+    "metrics": {
+      "min_positive_band_energy": 0.005959674767695877,
+      "min_ground_energy_per_site": -0.49142984462416955
+    },
+    "status": "complete",
     "figures": [
       "simulations/xy_chain/results/20261202_classic_lattice_models/figures/xy_anisotropy_bands_spin_bdg_comparison.png",
       "simulations/xy_chain/results/20261202_classic_lattice_models/figures/xy_anisotropy_bands_spin_bdg_comparison.svg"
@@ -28,8 +69,6 @@
     "data": [
       "simulations/xy_chain/results/20261202_classic_lattice_models/data/xy_anisotropy_quasiparticle_bands_metrics.csv",
       "simulations/xy_chain/results/20261202_classic_lattice_models/data/xy_spin_bdg_ground_energy_metrics.csv"
-    ],
-    "manifest": "simulations/xy_chain/results/20261202_classic_lattice_models/run_manifest.json",
-    "command": "python simulations/run.py --case xy_chain"
+    ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "reference_date": "2026-12-02",
-  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
   "software": {
     "python": "3.11.5",
     "numpy": "2.4.6",
@@ -11,8 +11,7 @@
     "key": "graphene",
     "title": "蜂窝模型：Dirac 锥与子格质量",
     "chapter": "32-honeycomb-graphene",
-    "method": "显式最近邻几何的 2×2 Bloch 矩阵；高对称路径与 K 点局域展开。",
-    "parameters": "最近邻距离 aCC=1、t=1；Γ→K→M→Γ；比较子格质量 m=0 与 0.3。",
+    "method": "显式三个最近邻键的两带模型；可配置各向异性与动量路径。",
     "reading": "左图看 K 点的线性交叉和质量开隙；右图用数值切线与 3t/2 的 Dirac 斜率核对。",
     "limits": "只含单层、无自旋最近邻轨道；没有把完整材料、zigzag/armchair 边缘或自旋轨道效应纳入。",
     "order": 9,
@@ -21,6 +20,48 @@
     "model_source": "simulations/graphene/model.py",
     "validation_source": "simulations/graphene/validate.py",
     "readme": "simulations/graphene/README.md",
+    "config_source": "simulations/graphene/config.json",
+    "parameters": "t=1.0; bond_length=1.0; hopping_ratios=[1.0, 1.0, 1.0]; masses=[0.0, 0.3]; path=[\"Gamma\", \"K\", \"M\", \"Gamma\"]; path_points=100; cut_node=\"K\"; cut_direction=[1.0, 0.0]; cut_q=-0.25..0.25 (301 linear); cut_mass=0.0",
+    "config": {
+      "t": 1.0,
+      "bond_length": 1.0,
+      "hopping_ratios": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "masses": [
+        0.0,
+        0.3
+      ],
+      "path": [
+        "Gamma",
+        "K",
+        "M",
+        "Gamma"
+      ],
+      "path_points": 100,
+      "cut_node": "K",
+      "cut_direction": [
+        1.0,
+        0.0
+      ],
+      "cut_q": {
+        "start": -0.25,
+        "stop": 0.25,
+        "num": 301
+      },
+      "cut_mass": 0.0
+    },
+    "effective_config": "simulations/graphene/results/20261202_classic_lattice_models/effective_config.json",
+    "manifest": "simulations/graphene/results/20261202_classic_lattice_models/run_manifest.json",
+    "arguments": [],
+    "command": "python simulations/run.py --case graphene",
+    "metrics": {
+      "min_cut_energy": 4.440892098500626e-16,
+      "max_path_energy": 3.014962686336267
+    },
+    "status": "complete",
     "figures": [
       "simulations/graphene/results/20261202_classic_lattice_models/figures/graphene_bands_dirac_cone_mass_gap.png",
       "simulations/graphene/results/20261202_classic_lattice_models/figures/graphene_bands_dirac_cone_mass_gap.svg"
@@ -28,8 +69,6 @@
     "data": [
       "simulations/graphene/results/20261202_classic_lattice_models/data/graphene_high_symmetry_bands_metrics.csv",
       "simulations/graphene/results/20261202_classic_lattice_models/data/graphene_dirac_velocity_cut_metrics.csv"
-    ],
-    "manifest": "simulations/graphene/results/20261202_classic_lattice_models/run_manifest.json",
-    "command": "python simulations/run.py --case graphene"
+    ]
   }
 }

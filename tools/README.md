@@ -15,3 +15,5 @@
 浏览器检查先另开终端启动 `npm run serve`，再执行 `npm run test:browser`。默认端口 8000；BASE_URL 和 BROWSER_CHANNEL 可覆盖地址、浏览器。检查后停止自己启动的服务。
 
 模型由 registry 自动发现；网页构建只读已生成索引，不重算仿真。流程见 [维护指南](../docs/README.md)。
+
+参数接口的端到端检查位于 [simulations/check_parameters.py](../simulations/check_parameters.py)，命令为 npm run check:parameters。它试跑全部非默认小系统和扫描，不改教学索引。

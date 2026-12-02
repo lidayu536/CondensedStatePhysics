@@ -1,0 +1,23 @@
+{
+  "t": 1.0,
+  "m": {
+    "start": -3,
+    "stop": 3,
+    "num": 61
+  },
+  "chern_meshes": [
+    31,
+    51
+  ],
+  "curvature_mass": -1.0,
+  "curvature_mesh": 101,
+  "strip_mass": -1.0,
+  "strip_width": 24,
+  "strip_k": {
+    "start": -3.141592653589793,
+    "stop": 3.141592653589793,
+    "num": 101
+  },
+  "edge_cells": 2,
+  "gap_tolerance": 1e-09
+}

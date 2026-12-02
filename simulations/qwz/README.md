@@ -1,47 +1,61 @@
 # QWZ：数值 Chern 数与边缘谱
 
-本目录集中管理模型定义、计算、验证与输出。教程对应 [第 35 章](../../chapters/35-chern-models.html)。
+教程对应 [第 35 章](../../chapters/35-chern-models.html)。本目录独立管理模型、默认配置、计算、验证与结果。
 
-## 文件与修改位置
+## 文件入口
 
-| 路径 | 用途 |
+| 文件 | 用途 |
 | --- | --- |
-| [model.py](model.py) | Hamiltonian、模型几何或可观测量定义 |
-| [run.py](run.py) | `CASE` 元数据、参数扫描、绘图与数据导出 |
-| [validate.py](validate.py) | 独立解析极限、对称性或小系统检查 |
-| [results/20261202_classic_lattice_models/](results/20261202_classic_lattice_models/run_manifest.json) | 本次教学运行的参数、软件版本与输出清单 |
-| `results/20261202_classic_lattice_models/figures/` | PNG 与同名 SVG |
-| `results/20261202_classic_lattice_models/data/` | 原始 CSV 表 |
-| `results/20261202_classic_lattice_models/validation.json` | 本模型已运行的验证结果 |
+| [config.json](config.json) | 统一入口使用的全部可调运行参数默认值 |
+| [model.py](model.py) | Hamiltonian 与模型可观测量；函数参数由运行配置传入 |
+| [run.py](run.py) | 参数校验、扫描、绘图、关键指标 |
+| [validate.py](validate.py) | 固定解析与小系统基准，独立于探索配置 |
+| [results/20261202_classic_lattice_models/run_manifest.json](results/20261202_classic_lattice_models/run_manifest.json) | 默认教学运行清单 |
+| `results/20261202_classic_lattice_models/effective_config.json` | 该次实际完整配置快照 |
+| `results/<日期_内容>/` | 单次探索或参数扫描的独立归档 |
 
-## 运行与验证
+## 运行、覆盖与扫描
 
-从仓库根目录运行，科学计算依赖见 [统一环境说明](../README.md)：
+以下命令从仓库根目录执行：
 
 ```powershell
+python simulations/run.py --model qwz --print-config
 python simulations/run.py --model qwz
+python simulations/run.py --model qwz --sweep t=[0.8,1.0,1.2]
 python simulations/validate.py --model qwz
 ```
 
-原有命令 `python simulations/run.py --case qwz_chern` 仍可使用。默认更新当前教学归档；改参数后若要保存另一轮结果：
+通过 `--config 路径.json` 加载部分或完整配置，`--set 参数=JSON值` 覆盖；嵌套参数写 `--set solver.tol=1e-10`（仅有 solver 的模型支持）。重复 `--sweep` 进行笛卡尔积扫描；尺寸列表等数组参数可直接用 `--set sizes=[...]` 修改，或用数组的数组作为外层扫描值。
 
-```powershell
-python simulations/run.py --model qwz --run-name 20261202_parameter_scan
-```
+参数优先级：本模型默认 JSON → `--config` 文件 → `--set` → 每个 `--sweep` 点。未知参数、类型错误、非有限值与不支持的配置在计算前拒绝。自定义参数默认创建上海时区时间戳归档；也可显式指定 `--run-name YYYYMMDD_内容英文名`。探索不会替换教程默认索引。
 
-新结果放在本目录的 `results/20261202_parameter_scan/`，保留运行清单，教程继续引用默认归档。验证脚本检查模型实现的解析基准，不自动为任意新参数扫描作物理验收。
+## 参数表
 
-## 方法、参数与读图
+扫描网格可用显式数组，或 `{"start":起点,"stop":终点,"num":点数,"scale":"linear或log","endpoint":true}`。可省略 scale、endpoint，分别默认为 linear、true。数值列表也可用范围对象；整数列表的网格必须生成整数。字符串、坐标矩阵等保持数组。
 
-- 方法：周期网格 Wilson 链变量（FHS 结构）、两带解析曲率及开放条带对角化。
-- 教学参数：H=sin kx σx+sin ky σy+(m+cos kx+cos ky)σz；C 网格 31 与 51；条带宽 24。
-- 读图：相图中的整数由本征态重叠计算；曲率图说明拓扑信息分布在哪里；开放条带中的高边缘权重分支连接体带。
-- 计算限制：约定 A=i⟨u|∂u⟩、kx/ky 正向；m=−2,0,2 处能隙闭合，C 未定义，明确不在这些点硬算整数。
+| 参数 | 默认值 | 含义 |
+| --- | --- | --- |
+| `t` | `1.0` | 最近邻跃迁能量；CSV 保留模型能量，图轴按标签归一化 |
+| `m` | `{"start":-3,"stop":3,"num":61}` | QWZ 质量扫描网格 |
+| `chern_meshes` | `[31,51]` | 独立计算 Chern 的二维网格大小列表；差异写入汇总指标 |
+| `curvature_mass` | `-1.0` | Berry 曲率图的质量参数，须保持能带孤立 |
+| `curvature_mesh` | `101` | 曲率图每方向的 k 点数 |
+| `strip_mass` | `-1.0` | 开放条带的质量参数 |
+| `strip_width` | `24` | 开放方向的晶胞宽度 |
+| `strip_k` | `{"start":-3.141592653589793,"stop":3.141592653589793,"num":101}` | 条带周期方向的动量网格 |
+| `edge_cells` | `2` | 每端计入条带边缘权重的晶胞数 |
+| `gap_tolerance` | `1e-09` | 闭隙排除的能量容差；不在闭隙点硬报整数 |
 
-- [qwz_chern_curvature_strip_edge_spectrum.png](results/20261202_classic_lattice_models/figures/qwz_chern_curvature_strip_edge_spectrum.png)
+## 物理约定与限制
 
-## 维护
+本模型把 sin/cos 项的共同能量尺度记为 t，m 为能量。闭隙点为 m=-2t,0,2t。Chern 网格差异作为指标保留，粗网格同整数也不自动证明收敛。
 
-修改本模型首先编辑本目录 `model.py` 与 `run.py`，同步更新本 README 和 `CASE` 的参数、限制。独立检查位于 `validate.py` 的 `validate()` 函数。共用算法见 [common/](../common/README.md)，新增模型步骤见 [上级 README](../README.md#新增模型)。
+图轴按标签归一化，CSV 与配置保留实际模型数值。改变参数可能改变适用的物理解释；脚本只执行已实现的模型与计算协议。
 
-运行后执行 `npm run build` 和 `npm run check`，更新网页、图像及搜索索引。`catalog.json` 与运行清单由统一入口生成。
+## 结果与复现
+
+每次保存 `effective_config.json`、`run_manifest.json`、`data/`、`figures/` 和汇总指标。外层扫描的每个点在 `points/point_0000/` 等独立目录；总表为 `data/parameter_sweep_summary_metrics.csv`，完整索引为 `sweep_manifest.json`。一维、二维数值扫描轴还会生成参数依赖汇总图。
+
+复现时把该次 `effective_config.json` 传回 `--config`，并给出新的归档名。固定随机种子可重现采样序列。模型的固定基准验证不代表任意新参数组已完成物理验收；项目另有 `npm run check:parameters` 检查 14 个模型的非默认配置、二维扫描与复现接口。
+
+共用工具见 [common/README.md](../common/README.md)，全部命令见 [仿真总说明](../README.md)。

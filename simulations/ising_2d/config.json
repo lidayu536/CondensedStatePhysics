@@ -1,0 +1,38 @@
+{
+  "J": 1.0,
+  "h": 0.0,
+  "periodic": true,
+  "sizes": [
+    12,
+    24
+  ],
+  "temperatures": [
+    1.5,
+    1.8,
+    2.05,
+    2.2,
+    2.269185314213022,
+    2.35,
+    2.5,
+    2.8,
+    3.2,
+    3.5
+  ],
+  "chains": 3,
+  "seed": 20261202,
+  "burn": 800,
+  "sweeps": 1600,
+  "thin": 4,
+  "block_size": 20,
+  "initial": "random",
+  "snapshot_size": null,
+  "snapshot_temperatures": [
+    1.5,
+    2.269185314213022,
+    3.5
+  ],
+  "reference_points": 200,
+  "max_lag": 100,
+  "window_fraction": 0.25,
+  "variance_floor": 1e-14
+}

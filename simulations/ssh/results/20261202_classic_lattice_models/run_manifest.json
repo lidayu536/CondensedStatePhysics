@@ -1,6 +1,6 @@
 {
   "reference_date": "2026-12-02",
-  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
   "software": {
     "python": "3.11.5",
     "numpy": "2.4.6",
@@ -11,8 +11,7 @@
     "key": "ssh_open",
     "title": "SSH 开链：端态与有限尺寸劈裂",
     "chapter": "28-ssh-boundaries",
-    "method": "开放 24 胞实空间矩阵对角化，按两端权重着色。",
-    "parameters": "t2=1；t1/t2=0.2…1.8；48 个无自旋轨道；无交错势。",
+    "method": "实空间矩阵对角化；边界、晶胞、交错势和选态由配置控制。",
     "reading": "左图中间隙内的分支在弱胞内键侧出现；右图比较最靠近零能的两态子空间密度，避免简并态基底任意性。",
     "limits": "固定截断 A1−B1…AN−BN；色彩只标边缘权重；小非零劈裂不是拓扑相消失的证据。",
     "order": 4,
@@ -21,6 +20,35 @@
     "model_source": "simulations/ssh/model.py",
     "validation_source": "simulations/ssh/validate.py",
     "readme": "simulations/ssh/README.md",
+    "config_source": "simulations/ssh/config.json",
+    "parameters": "cells=24; t2=1.0; staggered=0.0; periodic=false; ratios=0.2..1.8 (65 linear); density_ratios=[0.5, 1.5]; edge_orbitals=2; density_states=2; check_tolerance=1e-12",
+    "config": {
+      "cells": 24,
+      "t2": 1.0,
+      "staggered": 0.0,
+      "periodic": false,
+      "ratios": {
+        "start": 0.2,
+        "stop": 1.8,
+        "num": 65
+      },
+      "density_ratios": [
+        0.5,
+        1.5
+      ],
+      "edge_orbitals": 2,
+      "density_states": 2,
+      "check_tolerance": 1e-12
+    },
+    "effective_config": "simulations/ssh/results/20261202_classic_lattice_models/effective_config.json",
+    "manifest": "simulations/ssh/results/20261202_classic_lattice_models/run_manifest.json",
+    "arguments": [],
+    "command": "python simulations/run.py --case ssh_open",
+    "metrics": {
+      "min_abs_energy": 1.5458511760429397e-17,
+      "max_edge_weight": 0.9599999999999999
+    },
+    "status": "complete",
     "figures": [
       "simulations/ssh/results/20261202_classic_lattice_models/figures/ssh_open_spectrum_boundary_density.png",
       "simulations/ssh/results/20261202_classic_lattice_models/figures/ssh_open_spectrum_boundary_density.svg"
@@ -28,8 +56,6 @@
     "data": [
       "simulations/ssh/results/20261202_classic_lattice_models/data/ssh_open_spectrum_edge_weight_metrics.csv",
       "simulations/ssh/results/20261202_classic_lattice_models/data/ssh_near_zero_subspace_density_metrics.csv"
-    ],
-    "manifest": "simulations/ssh/results/20261202_classic_lattice_models/run_manifest.json",
-    "command": "python simulations/run.py --case ssh_open"
+    ]
   }
 }

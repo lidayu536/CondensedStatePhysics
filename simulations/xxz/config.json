@@ -1,0 +1,28 @@
+{
+  "J": 1.0,
+  "h": 0.0,
+  "periodic": true,
+  "sizes": [
+    8,
+    10
+  ],
+  "nup": null,
+  "delta": {
+    "start": -0.8,
+    "stop": 2,
+    "num": 29
+  },
+  "correlation_size": 10,
+  "correlation_delta": [
+    0.0,
+    1.0,
+    2.0
+  ],
+  "max_distance": null,
+  "solver": {
+    "tol": 1e-11,
+    "seed": 137,
+    "dense_cutoff": 32,
+    "maxiter": null
+  }
+}

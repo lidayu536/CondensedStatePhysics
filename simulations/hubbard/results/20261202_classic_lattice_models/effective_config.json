@@ -1,0 +1,30 @@
+{
+  "t": 1.0,
+  "L": 6,
+  "periodic": true,
+  "nup": 3,
+  "ndown": 3,
+  "add_spin": "up",
+  "remove_spin": "down",
+  "U": [
+    0.0,
+    1.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0,
+    12.0
+  ],
+  "dimer_U": {
+    "start": 0,
+    "stop": 12,
+    "num": 100
+  },
+  "strong_coupling_min_ratio": 1.0,
+  "solver": {
+    "tol": 1e-11,
+    "seed": 137,
+    "dense_cutoff": 32,
+    "maxiter": null
+  }
+}

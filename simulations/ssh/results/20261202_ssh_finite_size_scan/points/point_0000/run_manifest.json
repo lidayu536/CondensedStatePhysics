@@ -1,0 +1,67 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "ssh_open",
+    "title": "SSH 开链：端态与有限尺寸劈裂",
+    "chapter": "28-ssh-boundaries",
+    "method": "实空间矩阵对角化；边界、晶胞、交错势和选态由配置控制。",
+    "reading": "左图中间隙内的分支在弱胞内键侧出现；右图比较最靠近零能的两态子空间密度，避免简并态基底任意性。",
+    "limits": "固定截断 A1−B1…AN−BN；色彩只标边缘权重；小非零劈裂不是拓扑相消失的证据。",
+    "order": 4,
+    "directory": "simulations/ssh",
+    "source": "simulations/ssh/run.py",
+    "model_source": "simulations/ssh/model.py",
+    "validation_source": "simulations/ssh/validate.py",
+    "readme": "simulations/ssh/README.md",
+    "config_source": "simulations/ssh/config.json",
+    "parameters": "cells=8; t2=1.0; staggered=0.0; periodic=false; ratios=[0.6]; density_ratios=[0.6]; edge_orbitals=2; density_states=2; check_tolerance=1e-12",
+    "config": {
+      "cells": 8,
+      "t2": 1.0,
+      "staggered": 0.0,
+      "periodic": false,
+      "ratios": [
+        0.6
+      ],
+      "density_ratios": [
+        0.6
+      ],
+      "edge_orbitals": 2,
+      "density_states": 2,
+      "check_tolerance": 1e-12
+    },
+    "effective_config": "simulations/ssh/results/20261202_ssh_finite_size_scan/points/point_0000/effective_config.json",
+    "manifest": "simulations/ssh/results/20261202_ssh_finite_size_scan/points/point_0000/run_manifest.json",
+    "arguments": [
+      "--model",
+      "ssh",
+      "--config",
+      "simulations/ssh/configs/finite_size.json",
+      "--sweep",
+      "cells=[8,12,16]",
+      "--run-name",
+      "20261202_ssh_finite_size_scan"
+    ],
+    "command": "python simulations/run.py --case ssh_open --config simulations/ssh/results/20261202_ssh_finite_size_scan/points/point_0000/effective_config.json --run-name 20261202_replay",
+    "metrics": {
+      "min_abs_energy": 0.010764028719455023,
+      "max_edge_weight": 0.6416883095273918
+    },
+    "status": "complete",
+    "figures": [
+      "simulations/ssh/results/20261202_ssh_finite_size_scan/points/point_0000/figures/ssh_open_spectrum_boundary_density.png",
+      "simulations/ssh/results/20261202_ssh_finite_size_scan/points/point_0000/figures/ssh_open_spectrum_boundary_density.svg"
+    ],
+    "data": [
+      "simulations/ssh/results/20261202_ssh_finite_size_scan/points/point_0000/data/ssh_open_spectrum_edge_weight_metrics.csv",
+      "simulations/ssh/results/20261202_ssh_finite_size_scan/points/point_0000/data/ssh_near_zero_subspace_density_metrics.csv"
+    ]
+  }
+}

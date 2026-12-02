@@ -9,15 +9,15 @@ def blocked_estimate(chains,fn,block=20):
         leave.append(fn(np.concatenate([blocks[:i].reshape(-1,chains.shape[-1]),blocks[i+1:].reshape(-1,chains.shape[-1])],axis=0)))
     leave=np.array(leave)
     jackknife=np.sqrt((len(leave)-1)*np.mean((leave-leave.mean())**2))
-    run_values=np.array([fn(chain) for chain in chains]);between=np.std(run_values,ddof=1)/np.sqrt(len(chains))
+    run_values=np.array([fn(chain) for chain in chains]);between=np.std(run_values,ddof=1)/np.sqrt(len(chains)) if len(chains)>1 else 0.
     return float(estimate),float(max(jackknife,between))
 
 
-def tau_int(values):
+def tau_int(values,max_lag=100,window_fraction=.25,variance_floor=1e-14):
     x=values-values.mean();variance=np.dot(x,x)/len(x)
-    if variance<1e-14:return .5
+    if variance<variance_floor:return .5
     tau=.5
-    for lag in range(1,min(100,len(x)//4)):
+    for lag in range(1,min(max_lag,int(len(x)*window_fraction))):
         rho=np.dot(x[:-lag],x[lag:])/((len(x)-lag)*variance)
         if rho<=0:break
         tau+=rho

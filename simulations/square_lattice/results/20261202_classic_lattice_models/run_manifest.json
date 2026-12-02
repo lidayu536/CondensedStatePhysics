@@ -1,6 +1,6 @@
 {
   "reference_date": "2026-12-02",
-  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
   "software": {
     "python": "3.11.5",
     "numpy": "2.4.6",
@@ -11,8 +11,7 @@
     "key": "square_lattice",
     "title": "二维方格：费米面与 van Hove 峰",
     "chapter": "31-square-lattice",
-    "method": "均匀二维 k 网格能带、等能线与归一化直方图态密度。",
-    "parameters": "t=1；k 网格 512×512；每胞一个无自旋轨道；比较 t′=0 与 0.3；DOS 分箱宽约 0.04。",
+    "method": "完整二维 k 网格能带、等能线与保留全部态的归一化 DOS。",
     "reading": "左图颜色表示能量，不同等能线对应不同化学势；右图展示鞍点附近 DOS 峰，次近邻跃迁使峰偏离零能。",
     "limits": "DOS 峰高依赖网格和分箱，有限图中不是数学无穷；加自旋只改变计数，不改变这个色散形状。",
     "order": 8,
@@ -21,6 +20,40 @@
     "model_source": "simulations/square_lattice/model.py",
     "validation_source": "simulations/square_lattice/validate.py",
     "readme": "simulations/square_lattice/README.md",
+    "config_source": "simulations/square_lattice/config.json",
+    "parameters": "t=1.0; k_mesh=512; contour_tprime=0.0; tprime=[0.0, 0.3]; contour_levels=[-3.0, -1.0, 0.0, 1.0, 3.0]; dos_edges=-5.3..4.1 (236 linear); dos_auto_range=true; data_stride=8",
+    "config": {
+      "t": 1.0,
+      "k_mesh": 512,
+      "contour_tprime": 0.0,
+      "tprime": [
+        0.0,
+        0.3
+      ],
+      "contour_levels": [
+        -3.0,
+        -1.0,
+        0.0,
+        1.0,
+        3.0
+      ],
+      "dos_edges": {
+        "start": -5.3,
+        "stop": 4.1,
+        "num": 236
+      },
+      "dos_auto_range": true,
+      "data_stride": 8
+    },
+    "effective_config": "simulations/square_lattice/results/20261202_classic_lattice_models/effective_config.json",
+    "manifest": "simulations/square_lattice/results/20261202_classic_lattice_models/run_manifest.json",
+    "arguments": [],
+    "command": "python simulations/run.py --case square_lattice",
+    "metrics": {
+      "bandwidth": 8.0,
+      "peak_dos": 0.4709243774414058
+    },
+    "status": "complete",
     "figures": [
       "simulations/square_lattice/results/20261202_classic_lattice_models/figures/square_lattice_fermi_contours_density_of_states.png",
       "simulations/square_lattice/results/20261202_classic_lattice_models/figures/square_lattice_fermi_contours_density_of_states.svg"
@@ -28,8 +61,6 @@
     "data": [
       "simulations/square_lattice/results/20261202_classic_lattice_models/data/square_lattice_density_of_states_metrics.csv",
       "simulations/square_lattice/results/20261202_classic_lattice_models/data/square_lattice_energy_grid_metrics.csv"
-    ],
-    "manifest": "simulations/square_lattice/results/20261202_classic_lattice_models/run_manifest.json",
-    "command": "python simulations/run.py --case square_lattice"
+    ]
   }
 }

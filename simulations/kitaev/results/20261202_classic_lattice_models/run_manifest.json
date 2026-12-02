@@ -1,6 +1,6 @@
 {
   "reference_date": "2026-12-02",
-  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
   "software": {
     "python": "3.11.5",
     "numpy": "2.4.6",
@@ -11,8 +11,7 @@
     "key": "kitaev_bdg",
     "title": "Kitaev 链：BdG 谱与端部零模",
     "chapter": "29-kitaev-chain",
-    "method": "开放链 BdG 厄米对角化，并验证粒子—空穴对称性。",
-    "parameters": "L=48；t=1；Δ=0.7；μ=−3…3；Nambu 顺序为全部粒子分量后接全部空穴分量。",
+    "method": "可选开放或周期 BdG 矩阵的厄米对角化与近零密度。",
     "reading": "左图看到 |μ|<2 区间的近零能态，右图比较近零子空间在两端与平庸区中的分布。",
     "limits": "BdG 的正负能量是冗余表示，不是两倍的独立粒子数；端模的存在不自动意味着可容错的实际器件。",
     "order": 6,
@@ -21,6 +20,35 @@
     "model_source": "simulations/kitaev/model.py",
     "validation_source": "simulations/kitaev/validate.py",
     "readme": "simulations/kitaev/README.md",
+    "config_source": "simulations/kitaev/config.json",
+    "parameters": "L=48; t=1.0; delta=0.7; periodic=false; mu=-3..3 (81 linear); density_mu=[0.0, 2.7]; edge_sites=2; density_states=2; check_tolerance=1e-12",
+    "config": {
+      "L": 48,
+      "t": 1.0,
+      "delta": 0.7,
+      "periodic": false,
+      "mu": {
+        "start": -3,
+        "stop": 3,
+        "num": 81
+      },
+      "density_mu": [
+        0.0,
+        2.7
+      ],
+      "edge_sites": 2,
+      "density_states": 2,
+      "check_tolerance": 1e-12
+    },
+    "effective_config": "simulations/kitaev/results/20261202_classic_lattice_models/effective_config.json",
+    "manifest": "simulations/kitaev/results/20261202_classic_lattice_models/run_manifest.json",
+    "arguments": [],
+    "command": "python simulations/run.py --case kitaev_bdg",
+    "metrics": {
+      "min_abs_energy": 1.3131423635988807e-17,
+      "max_edge_weight": 0.9946693795572381
+    },
+    "status": "complete",
     "figures": [
       "simulations/kitaev/results/20261202_classic_lattice_models/figures/kitaev_bdg_spectrum_majorana_boundary_density.png",
       "simulations/kitaev/results/20261202_classic_lattice_models/figures/kitaev_bdg_spectrum_majorana_boundary_density.svg"
@@ -28,8 +56,6 @@
     "data": [
       "simulations/kitaev/results/20261202_classic_lattice_models/data/kitaev_bdg_spectrum_edge_weight_metrics.csv",
       "simulations/kitaev/results/20261202_classic_lattice_models/data/kitaev_near_zero_spatial_density_metrics.csv"
-    ],
-    "manifest": "simulations/kitaev/results/20261202_classic_lattice_models/run_manifest.json",
-    "command": "python simulations/run.py --case kitaev_bdg"
+    ]
   }
 }

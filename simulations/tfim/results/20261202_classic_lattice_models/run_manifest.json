@@ -1,6 +1,6 @@
 {
   "reference_date": "2026-12-02",
-  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
   "software": {
     "python": "3.11.5",
     "numpy": "2.4.6",
@@ -11,8 +11,7 @@
     "key": "tfim_ed",
     "title": "横场 Ising：有限链能隙与量子涨落",
     "chapter": "26-transverse-ising",
-    "method": "稀疏精确对角化；与周期链偶宇称自由费米能量比较。",
-    "parameters": "Pauli 约定；J=1；周期 L=6,8,10；h/J=0.2…1.8。",
+    "method": "低能精确对角化；适用的周期偶数链与有限 JW 能量比较。",
     "reading": "左图区分最低双态劈裂与更高激发；右图展示横向场极化。虚线 g=1 是无限链临界参考，不是有限链奇点。",
     "limits": "有序侧 E1−E0 可来自对称态双重态劈裂，不能当作体准粒子能隙；有限 L 只展示前兆。",
     "order": 1,
@@ -21,14 +20,47 @@
     "model_source": "simulations/tfim/model.py",
     "validation_source": "simulations/tfim/validate.py",
     "readme": "simulations/tfim/README.md",
+    "config_source": "simulations/tfim/config.json",
+    "parameters": "J=1.0; periodic=true; sizes=[6, 8, 10]; g=0.2..1.8 (33 linear); include_critical=true; levels=3; higher_gap_size=null; solver={\"tol\": 1e-11, \"seed\": 137, \"dense_cutoff\": 32, \"maxiter\": null}; check_tolerance=1e-08",
+    "config": {
+      "J": 1.0,
+      "periodic": true,
+      "sizes": [
+        6,
+        8,
+        10
+      ],
+      "g": {
+        "start": 0.2,
+        "stop": 1.8,
+        "num": 33
+      },
+      "include_critical": true,
+      "levels": 3,
+      "higher_gap_size": null,
+      "solver": {
+        "tol": 1e-11,
+        "seed": 137,
+        "dense_cutoff": 32,
+        "maxiter": null
+      },
+      "check_tolerance": 1e-08
+    },
+    "effective_config": "simulations/tfim/results/20261202_classic_lattice_models/effective_config.json",
+    "manifest": "simulations/tfim/results/20261202_classic_lattice_models/run_manifest.json",
+    "arguments": [],
+    "command": "python simulations/run.py --case tfim_ed",
+    "metrics": {
+      "min_finite_gap": 3.7322438473097463e-08,
+      "max_transverse_magnetization": 0.9172957128114891
+    },
+    "status": "complete",
     "figures": [
       "simulations/tfim/results/20261202_classic_lattice_models/figures/transverse_ising_gaps_polarization.png",
       "simulations/tfim/results/20261202_classic_lattice_models/figures/transverse_ising_gaps_polarization.svg"
     ],
     "data": [
       "simulations/tfim/results/20261202_classic_lattice_models/data/transverse_ising_finite_size_metrics.csv"
-    ],
-    "manifest": "simulations/tfim/results/20261202_classic_lattice_models/run_manifest.json",
-    "command": "python simulations/run.py --case tfim_ed"
+    ]
   }
 }

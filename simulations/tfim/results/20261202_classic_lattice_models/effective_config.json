@@ -1,0 +1,24 @@
+{
+  "J": 1.0,
+  "periodic": true,
+  "sizes": [
+    6,
+    8,
+    10
+  ],
+  "g": {
+    "start": 0.2,
+    "stop": 1.8,
+    "num": 33
+  },
+  "include_critical": true,
+  "levels": 3,
+  "higher_gap_size": null,
+  "solver": {
+    "tol": 1e-11,
+    "seed": 137,
+    "dense_cutoff": 32,
+    "maxiter": null
+  },
+  "check_tolerance": 1e-08
+}

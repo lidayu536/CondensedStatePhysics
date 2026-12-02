@@ -28,9 +28,12 @@
 | --- | --- |
 | 正文、引用 | npm run build → npm run check |
 | 单个模型 | 运行与验证该模型 → 重建与快速检查 |
+| 参数配置、扫描接口 | npm run check:parameters；检查实际配置快照与独立归档 |
 | 共用算法、输出 | 全量科学验证，重跑受影响模型，再重建与快速检查 |
 | 布局、导航、交互 | 快速检查，再运行 npm run test:browser |
 
 探索性扫描用新日期与内容归档名，放在所属模型内。保留参数、种子、软件版本和清单。目录迁移要同步链接、导入、命令、README。
 
 提交前检查 git diff 与 git diff --check，将源码与对应可阅读生成物一起提交。当前未配置远程仓库，提交只在本机。
+
+模型默认参数只维护在各自 config.json；探索配置放在所属模型 configs/，结果留在 results/。修改模型配置契约时同步模型 README，并提供 validate_config 与非默认检查。

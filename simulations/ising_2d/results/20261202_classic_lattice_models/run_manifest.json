@@ -1,6 +1,6 @@
 {
   "reference_date": "2026-12-02",
-  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
   "software": {
     "python": "3.11.5",
     "numpy": "2.4.6",
@@ -11,8 +11,7 @@
     "key": "ising_2d_mc",
     "title": "二维 Ising：真正运行 Monte Carlo",
     "chapter": "33-ising-monte-carlo",
-    "method": "周期偶数方格的棋盘 Metropolis；三条独立链；分块 jackknife 与链间误差比较。",
-    "parameters": "J=kB=1；L=12,24；10 个温度；每链热化 800 sweep，再测量 1600 sweep、每 4 sweep 记录；分块 20 个记录；3 个固定种子。",
+    "method": "棋盘 Metropolis，支持开放或偶数周期格子；独立链、分块与自相关检查。",
     "reading": "磁化绝对值在临界区随尺寸平滑变化，比热出现有限峰；构型图展示低温磁畴、中间临界纹理与高温无序。",
     "limits": "有限网格无真正非解析相变；误差条是有限采样估计，临界慢化可能使其偏小，不能用两种尺寸和短链精确拟合 Tc 或临界指数。",
     "order": 10,
@@ -21,6 +20,55 @@
     "model_source": "simulations/ising_2d/model.py",
     "validation_source": "simulations/ising_2d/validate.py",
     "readme": "simulations/ising_2d/README.md",
+    "config_source": "simulations/ising_2d/config.json",
+    "parameters": "J=1.0; h=0.0; periodic=true; sizes=[12, 24]; temperatures=[1.5, 1.8] ... [3.2, 3.5] (10 values); chains=3; seed=20261202; burn=800; sweeps=1600; thin=4; block_size=20; initial=\"random\"; snapshot_size=null; snapshot_temperatures=[1.5, 2.269185314213022, 3.5]; reference_points=200; max_lag=100; window_fraction=0.25; variance_floor=1e-14",
+    "config": {
+      "J": 1.0,
+      "h": 0.0,
+      "periodic": true,
+      "sizes": [
+        12,
+        24
+      ],
+      "temperatures": [
+        1.5,
+        1.8,
+        2.05,
+        2.2,
+        2.269185314213022,
+        2.35,
+        2.5,
+        2.8,
+        3.2,
+        3.5
+      ],
+      "chains": 3,
+      "seed": 20261202,
+      "burn": 800,
+      "sweeps": 1600,
+      "thin": 4,
+      "block_size": 20,
+      "initial": "random",
+      "snapshot_size": null,
+      "snapshot_temperatures": [
+        1.5,
+        2.269185314213022,
+        3.5
+      ],
+      "reference_points": 200,
+      "max_lag": 100,
+      "window_fraction": 0.25,
+      "variance_floor": 1e-14
+    },
+    "effective_config": "simulations/ising_2d/results/20261202_classic_lattice_models/effective_config.json",
+    "manifest": "simulations/ising_2d/results/20261202_classic_lattice_models/run_manifest.json",
+    "arguments": [],
+    "command": "python simulations/run.py --case ising_2d_mc",
+    "metrics": {
+      "peak_specific_heat": 1.8135235464609563,
+      "mean_abs_magnetization": 0.5763635706018518
+    },
+    "status": "complete",
     "figures": [
       "simulations/ising_2d/results/20261202_classic_lattice_models/figures/ising_2d_magnetization_heat_capacity.png",
       "simulations/ising_2d/results/20261202_classic_lattice_models/figures/ising_2d_magnetization_heat_capacity.svg",
@@ -31,8 +79,6 @@
       "simulations/ising_2d/results/20261202_classic_lattice_models/data/ising_2d_monte_carlo_observables_metrics.csv",
       "simulations/ising_2d/results/20261202_classic_lattice_models/data/ising_2d_monte_carlo_samples_metrics.csv",
       "simulations/ising_2d/results/20261202_classic_lattice_models/data/ising_2d_spin_configuration_snapshots_metrics.csv"
-    ],
-    "manifest": "simulations/ising_2d/results/20261202_classic_lattice_models/run_manifest.json",
-    "command": "python simulations/run.py --case ising_2d_mc"
+    ]
   }
 }

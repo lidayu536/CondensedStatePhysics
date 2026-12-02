@@ -13,6 +13,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from simulations.common.registry import DEFAULT_RUN, choices, discover_cases, selected_cases, write_json
+from simulations.common.configuration import compatible,read_json
 
 
 def check_outputs(cases):
@@ -22,9 +23,13 @@ def check_outputs(cases):
     for case in catalog["cases"]:
         assert case["limits"] and case["parameters"] and case["command"]
         model_dir = (ROOT / case["directory"]).resolve()
-        for field in ("source", "model_source", "validation_source", "readme", "manifest"):
+        for field in ("source", "model_source", "validation_source", "readme", "manifest","config_source","effective_config"):
             target = (ROOT / case[field]).resolve()
             assert target.is_relative_to(model_dir) and target.is_file(), target
+        config=read_json(ROOT/case["effective_config"])
+        assert config==case["config"]
+        default=read_json(ROOT/case["config_source"])
+        compatible(default,config);cases[case["key"]]["validate_config"](config)
         for filename in case["figures"]:
             path = (ROOT / filename).resolve()
             assert path.is_relative_to(model_dir / "results")

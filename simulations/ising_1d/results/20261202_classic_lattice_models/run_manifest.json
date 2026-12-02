@@ -1,6 +1,6 @@
 {
   "reference_date": "2026-12-02",
-  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
   "software": {
     "python": "3.11.5",
     "numpy": "2.4.6",
@@ -11,8 +11,7 @@
     "key": "ising_transfer",
     "title": "一维 Ising：转移矩阵、热容与关联",
     "chapter": "25-ising-transfer",
-    "method": "2×2 转移矩阵与零场解析热力学；有限 8 点全枚举交叉验证。",
-    "parameters": "J=kB=1；h=0；T=0.3…4；关联距离 r=0…20。",
+    "method": "无限链转移矩阵；零场解析式与非零场本征值导数。",
     "reading": "左图把能量和热容随温度的变化分开读，右图看关联长度随降温增长；有限温度没有奇异点。",
     "limits": "展示零场无限链解析结果，不是二维相变，也不把关联长度增长误认为有限温自发磁化。",
     "order": 0,
@@ -21,6 +20,32 @@
     "model_source": "simulations/ising_1d/model.py",
     "validation_source": "simulations/ising_1d/validate.py",
     "readme": "simulations/ising_1d/README.md",
+    "config_source": "simulations/ising_1d/config.json",
+    "parameters": "J=1.0; h=0.0; temperatures=0.3..4 (180 linear); correlation_temperatures=[0.5, 1.0, 2.0]; max_distance=20",
+    "config": {
+      "J": 1.0,
+      "h": 0.0,
+      "temperatures": {
+        "start": 0.3,
+        "stop": 4,
+        "num": 180
+      },
+      "correlation_temperatures": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "max_distance": 20
+    },
+    "effective_config": "simulations/ising_1d/results/20261202_classic_lattice_models/effective_config.json",
+    "manifest": "simulations/ising_1d/results/20261202_classic_lattice_models/run_manifest.json",
+    "arguments": [],
+    "command": "python simulations/run.py --case ising_transfer",
+    "metrics": {
+      "min_energy_per_site": -0.9974579674738373,
+      "peak_specific_heat": 0.4392152727203029
+    },
+    "status": "complete",
     "figures": [
       "simulations/ising_1d/results/20261202_classic_lattice_models/figures/ising_transfer_thermodynamics_correlations.png",
       "simulations/ising_1d/results/20261202_classic_lattice_models/figures/ising_transfer_thermodynamics_correlations.svg"
@@ -28,8 +53,6 @@
     "data": [
       "simulations/ising_1d/results/20261202_classic_lattice_models/data/ising_1d_thermodynamics_metrics.csv",
       "simulations/ising_1d/results/20261202_classic_lattice_models/data/ising_1d_correlations_metrics.csv"
-    ],
-    "manifest": "simulations/ising_1d/results/20261202_classic_lattice_models/run_manifest.json",
-    "command": "python simulations/run.py --case ising_transfer"
+    ]
   }
 }

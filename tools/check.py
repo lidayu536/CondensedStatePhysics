@@ -63,7 +63,7 @@ def main():
             if key not in known:errors.append(f'{c["slug"]}: missing simulation {key}')
     for c in catalog['cases']:
         model_dir=(ROOT/c['directory']).resolve()
-        for field in ('source','model_source','validation_source','readme','manifest'):
+        for field in ('source','model_source','validation_source','readme','manifest','config_source','effective_config'):
             target=(ROOT/c[field]).resolve()
             if not target.is_relative_to(model_dir) or not target.is_file():
                 errors.append(f'{c["key"]}: missing or misplaced {field}')
@@ -75,7 +75,8 @@ def main():
     readmes=[ROOT/p for p in ('README.md','docs/README.md','course/README.md',
         'chapters/README.md','assets/README.md','assets/vendor/README.md','tools/README.md',
         'test-results/README.md','simulations/README.md','simulations/common/README.md')]
-    readmes.extend(ROOT/c['readme'] for c in catalog['cases'])
+    for case in catalog['cases']:
+        readmes.extend((ROOT/case['directory']).rglob('README.md'))
     for readme in readmes:
         if not readme.is_file():
             errors.append('Missing directory guide '+str(readme.relative_to(ROOT)))

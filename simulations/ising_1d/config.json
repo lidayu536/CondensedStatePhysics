@@ -1,0 +1,15 @@
+{
+  "J": 1.0,
+  "h": 0.0,
+  "temperatures": {
+    "start": 0.3,
+    "stop": 4,
+    "num": 180
+  },
+  "correlation_temperatures": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "max_distance": 20
+}

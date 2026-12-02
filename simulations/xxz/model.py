@@ -3,12 +3,13 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from simulations.common.lattice import bonds, bit_basis
 
-def xxz(L,delta,nup=None,periodic=True,J=1.):
-    basis=bit_basis(L,L//2 if nup is None else nup)
+def xxz(L,delta,nup=None,periodic=True,J=1.,h=0.):
+    # Bit 0 has Sz=+1/2, so a sector with nup up-spins has L-nup set bits.
+    basis=bit_basis(L,L-(L//2 if nup is None else nup))
     index={s:i for i,s in enumerate(basis)}
     rows=[];cols=[];vals=[]
     for col,s in enumerate(basis):
-        diagonal=0.
+        diagonal=-h*sum(.5-((s>>j)&1) for j in range(L))
         for i,j in bonds(L,periodic):
             zi=.5-((s>>i)&1);zj=.5-((s>>j)&1)
             diagonal+=J*delta*zi*zj

@@ -1,0 +1,31 @@
+{
+  "J": 1.0,
+  "h": 0.3,
+  "sizes": [
+    8,
+    24
+  ],
+  "band_gammas": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "gamma": {
+    "start": 0,
+    "stop": 1,
+    "num": 21
+  },
+  "k": {
+    "start": -3.141592653589793,
+    "stop": 3.141592653589793,
+    "num": 401
+  },
+  "spin_check_max_size": 8,
+  "solver": {
+    "tol": 1e-11,
+    "seed": 137,
+    "dense_cutoff": 32,
+    "maxiter": null
+  },
+  "check_tolerance": 1e-08
+}

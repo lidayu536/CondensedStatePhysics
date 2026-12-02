@@ -1,0 +1,18 @@
+{
+  "cells": 24,
+  "t2": 1.0,
+  "staggered": 0.0,
+  "periodic": false,
+  "ratios": {
+    "start": 0.2,
+    "stop": 1.8,
+    "num": 65
+  },
+  "density_ratios": [
+    0.5,
+    1.5
+  ],
+  "edge_orbitals": 2,
+  "density_states": 2,
+  "check_tolerance": 1e-12
+}

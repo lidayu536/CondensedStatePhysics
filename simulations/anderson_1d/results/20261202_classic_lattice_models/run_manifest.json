@@ -1,6 +1,6 @@
 {
   "reference_date": "2026-12-02",
-  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "units": "Model energy/length units; k_B=1. See effective_config.json and model README.",
   "software": {
     "python": "3.11.5",
     "numpy": "2.4.6",
@@ -11,8 +11,7 @@
     "key": "anderson_1d",
     "title": "Anderson 链：随机波函数与 IPR",
     "chapter": "19-disorder",
-    "method": "三对角本征求解；32 个独立无序样本并比较三个尺寸。",
-    "parameters": "t=1；开链 L=64,128,256；W=0,0.5,1,2,4,6；wj 均匀分布于 [−W/2,W/2]；种子 41000+1000L+100W+sample。",
+    "method": "三对角本征求解；按目标能量选态，对独立无序样本统计。",
     "reading": "左图是单个样本带中心附近态的对数概率；右图是带中心附近 8 个态的平均 IPR，再对样本平均。误差条为样本均值标准误。",
     "limits": "有限尺寸和有限样本仅展示局域化趋势，不从这张图拟合普遍临界点或声称发现一维金属相。左图概率在 10⁻¹⁶ 处设置显示下限，CSV 中保留未裁剪数值。",
     "order": 5,
@@ -21,6 +20,45 @@
     "model_source": "simulations/anderson_1d/model.py",
     "validation_source": "simulations/anderson_1d/validate.py",
     "readme": "simulations/anderson_1d/README.md",
+    "config_source": "simulations/anderson_1d/config.json",
+    "parameters": "t=1.0; sizes=[64, 128, 256]; disorder=[0.0, 0.5] ... [4.0, 6.0] (6 values); samples=32; states_per_sample=8; seed=41000; wave_size=128; wave_disorder=[0.5, 2.0, 6.0]; wave_seed=42128; target_energy=0.0; display_probability_floor=1e-16",
+    "config": {
+      "t": 1.0,
+      "sizes": [
+        64,
+        128,
+        256
+      ],
+      "disorder": [
+        0.0,
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        6.0
+      ],
+      "samples": 32,
+      "states_per_sample": 8,
+      "seed": 41000,
+      "wave_size": 128,
+      "wave_disorder": [
+        0.5,
+        2.0,
+        6.0
+      ],
+      "wave_seed": 42128,
+      "target_energy": 0.0,
+      "display_probability_floor": 1e-16
+    },
+    "effective_config": "simulations/anderson_1d/results/20261202_classic_lattice_models/effective_config.json",
+    "manifest": "simulations/anderson_1d/results/20261202_classic_lattice_models/run_manifest.json",
+    "arguments": [],
+    "command": "python simulations/run.py --case anderson_1d",
+    "metrics": {
+      "min_mean_ipr": 0.0058365758754863935,
+      "max_mean_ipr": 0.2680295999013621
+    },
+    "status": "complete",
     "figures": [
       "simulations/anderson_1d/results/20261202_classic_lattice_models/figures/anderson_wavefunctions_ipr_size_scaling.png",
       "simulations/anderson_1d/results/20261202_classic_lattice_models/figures/anderson_wavefunctions_ipr_size_scaling.svg"
@@ -28,8 +66,6 @@
     "data": [
       "simulations/anderson_1d/results/20261202_classic_lattice_models/data/anderson_sample_wavefunctions_metrics.csv",
       "simulations/anderson_1d/results/20261202_classic_lattice_models/data/anderson_ipr_disorder_samples_metrics.csv"
-    ],
-    "manifest": "simulations/anderson_1d/results/20261202_classic_lattice_models/run_manifest.json",
-    "command": "python simulations/run.py --case anderson_1d"
+    ]
   }
 }

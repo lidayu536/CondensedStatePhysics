@@ -17,7 +17,7 @@ def xy_spin(L,gamma,h=.3,J=1.):
 
 def xy_bdg(L,gamma,h=.3,J=1.):
     """Open XY Jordan-Wigner matrix; particles first, then holes."""
-    normal=np.diag(np.full(L,-h))
+    normal=np.diag(np.full(L,-h,dtype=float))
     pairing=np.zeros((L,L))
     for j in range(L-1):
         normal[j,j+1]=normal[j+1,j]=J/2

@@ -18,7 +18,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - **36 章**：概念解释、模型假设、关键推导、算例、常见误区、章节总结与延伸阅读。
 - **108 道练习**：每题都有折叠提示与参考解答；另有 **36 道选择自测**。
-- **14 个可复现数值实例、15 组教学图像**：PNG 与 SVG、31 个原始数据表、参数、固定种子与科学检查记录。入口为 **models.html**。
+- **14 个可复现数值实例、15 组默认教学图像**：PNG 与 SVG、31 个原始数据表、参数、固定种子与科学检查记录。入口为 **models.html**。
 - **6 个交互实验**：紧束缚能带、单原子链声子、费米分布、Landau 自由能、SSH 色散与绕行、有限链衍射。
 - **57 个中英术语、30 条公式速查**，附常用符号、单位和适用条件。
 - **12 周主线加 6—8 周模型专题建议路线**与 **3 个综合项目**，可按基础调整进度。
@@ -59,7 +59,7 @@ labs.html              交互实验
 models.html            经典模型、仿真图像与复现入口
 simulations/           模型、绘图、验证、环境与运行清单
 simulations/<model>/   每个模型的定义、运行、验证与 README
-simulations/<model>/results/  模型按日期归档的图像与数据
+simulations/<model>/results/  模型按日期归档的图像、数据与有效配置
 simulations/common/    多模型共用算法与输出约定
 docs/README.md         文件归属与维护入口
 test-results/          本地检查截图与临时诊断
@@ -87,6 +87,8 @@ npm run simulate
 npm run check:simulations
 npm run build
 ```
+
+每个模型的默认参数位于自身的 `config.json`；可用 `--config`、`--set` 与 `--sweep` 配置及扫描，实际参数随结果保存。`npm run check:parameters` 检查非默认配置与扫描接口。
 
 只运行一个模型可用 `python simulations/run.py --model ssh`；已有 `--case ssh_open` 写法继续可用。详细参数、模型约定、随机种子、Monte Carlo 误差与计算限制见 [simulations/README.md](simulations/README.md)。常规 HTML 构建与快速检查仍只使用 Python 标准库，不会自动重新运行仿真。
 

@@ -1,0 +1,35 @@
+{
+  "J": 1.0,
+  "pair_radius": 24,
+  "positions": [
+    [
+      -8.5,
+      0.5
+    ],
+    [
+      8.5,
+      0.5
+    ]
+  ],
+  "charges": [
+    1,
+    -1
+  ],
+  "phase_offset": 0.0,
+  "quiver_stride": 3,
+  "sizes": [
+    16,
+    24,
+    32,
+    48,
+    64,
+    96,
+    128
+  ],
+  "single_charge": 1,
+  "single_offset": [
+    0.0,
+    0.0
+  ],
+  "fit_last_points": 4
+}
