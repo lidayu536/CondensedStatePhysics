@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.html text working-tree-encoding=UTF-8
+*.py text working-tree-encoding=UTF-8
+*.js text working-tree-encoding=UTF-8
