@@ -1,0 +1,103 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "transfer matrix versus full enumeration",
+      "passed": true,
+      "metrics": {
+        "partition_relative_error": 5.551115123125783e-16
+      }
+    },
+    {
+      "name": "TFIM Pauli construction and finite JW energy",
+      "passed": true,
+      "metrics": {
+        "Pauli_kronecker_matrix_error": 0.0,
+        "critical_finite_energy_error": 7.105427357601002e-15
+      }
+    },
+    {
+      "name": "spin normalization and XX free-fermion limit",
+      "passed": true,
+      "metrics": {
+        "open_XX_free_fermion_energy_error": 3.9968028886505635e-15,
+        "XY_full_spectrum_spin_BdG_error": 2.1094237467877974e-15
+      }
+    },
+    {
+      "name": "SSH symmetry, exact limit and length dependence",
+      "passed": true,
+      "metrics": {
+        "minimum_abs_energies_L8_L12_L16": [
+          0.010764028719454904,
+          0.0013931890203977362,
+          0.00018055117604711142
+        ]
+      }
+    },
+    {
+      "name": "BdG Hermiticity, particle-hole and exact Majorana point",
+      "passed": true,
+      "metrics": {
+        "hermiticity_error": 0.0,
+        "particle_hole_error": 0.0
+      }
+    },
+    {
+      "name": "Hubbard dimer and free finite ring",
+      "passed": true,
+      "metrics": {
+        "max_dimer_energy_error": 2.220446049250313e-16,
+        "free_ring_charge_cost": 1.9999999999999947
+      }
+    },
+    {
+      "name": "square and honeycomb geometry limits",
+      "passed": true,
+      "metrics": {
+        "Dirac_cut_slope": 1.49999962473224
+      }
+    },
+    {
+      "name": "Chern sign, gauge, mesh and analytic curvature",
+      "passed": true,
+      "metrics": {
+        "qwz_chern_values": [
+          -1.1043592643970545e-18,
+          1.0,
+          -1.0000000000000002,
+          1.4467106363601413e-16
+        ],
+        "haldane_chern_values": [
+          -1.0000000000000002,
+          1.0,
+          -1.7669748230352872e-16
+        ],
+        "random_gauge_error": 7.771561172376096e-16,
+        "curvature_integral": 1.0000000000000002
+      }
+    },
+    {
+      "name": "Metropolis versus exact 4x4 enumeration",
+      "passed": true,
+      "metrics": {
+        "exact_4x4_energy": -1.3791164822593607,
+        "sampled_4x4_energy": -1.3845,
+        "exact_abs_m": 0.7647123932217013,
+        "sampled_abs_m": 0.7665,
+        "saved_records": 6000
+      }
+    },
+    {
+      "name": "exported figures, raw data and vortex scaling",
+      "passed": true,
+      "metrics": {
+        "cases": 13,
+        "figures_png_svg": 30,
+        "data_tables": 31,
+        "single_vortex_log_slope": 3.1489448788723347
+      }
+    }
+  ]
+}

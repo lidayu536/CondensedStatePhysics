@@ -4,10 +4,11 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import re
 import sys
+import json
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from course import foundations,lattices,electrons,collective,modern,practice
+from course import foundations,lattices,electrons,collective,modern,practice,chains,lattice_models
 from course.common import CHAPTERS
 
 class Page(HTMLParser):
@@ -51,13 +52,22 @@ def main():
     for css in (ROOT/'assets').rglob('*.css'):
         for value in re.findall(r'url\([\'"]?([^\)\'\"]+)',css.read_text(encoding='utf-8')):
             if not value.startswith('data:') and not (css.parent/value).exists():errors.append(f'{css.name}: missing asset {value}')
-    if len(CHAPTERS)!=25 or len({c['slug'] for c in CHAPTERS})!=25:errors.append('Chapter count or unique slug count is incorrect')
-    if sum(len(c['exercises']) for c in CHAPTERS)!=75:errors.append('Exercise count is incorrect')
+    if len(CHAPTERS)!=36 or len({c['slug'] for c in CHAPTERS})!=len(CHAPTERS):errors.append('Chapter count or unique slug count is incorrect')
+    if sum(len(c['exercises']) for c in CHAPTERS)!=3*len(CHAPTERS):errors.append('Exercise count is incorrect')
     if not all(len(c['sections'])>=4 and c.get('quiz') and len(c['goals'])==3 for c in CHAPTERS):errors.append('Incomplete chapter')
-    if len(files)!=31:errors.append(f'Expected 31 HTML files, got {len(files)}')
+    if len(files)!=len(CHAPTERS)+7:errors.append(f'Expected {len(CHAPTERS)+7} HTML files, got {len(files)}')
+    catalog=json.loads((ROOT/'simulations/catalog.json').read_text(encoding='utf-8'))
+    known={c['key'] for c in catalog['cases']}
+    for c in CHAPTERS:
+        for key in c.get('simulations',[]):
+            if key not in known:errors.append(f'{c["slug"]}: missing simulation {key}')
+    for c in catalog['cases']:
+        for filename in c['figures']+c['data']:
+            if not (ROOT/filename).is_file():errors.append('Missing simulation asset '+filename)
+        if not (ROOT/'chapters'/f'{c["chapter"]}.html').is_file():errors.append('Missing simulation chapter '+c['chapter'])
     if errors:
         print('\n'.join(errors));raise SystemExit(1)
     chinese=sum(len(re.findall(r'[\u4e00-\u9fff]',str(c))) for c in CHAPTERS)
-    print(f'PASS: {len(files)} HTML pages; {links} local links; {sum(p.math for p in pages.values())} rendered formulas; 25 complete chapters; 75 exercises; about {chinese:,} Chinese characters in chapter sources.')
+    print(f'PASS: {len(files)} HTML pages; {links} local links; {sum(p.math for p in pages.values())} rendered formulas; {len(CHAPTERS)} complete chapters; {3*len(CHAPTERS)} exercises; {len(known)} numerical cases; about {chinese:,} Chinese characters in chapter sources.')
 
 if __name__=='__main__':main()

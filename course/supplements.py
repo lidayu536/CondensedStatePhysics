@@ -1,4 +1,16 @@
 GLOSSARY = [
+    ("转移矩阵", "Transfer matrix", "将局域 Boltzmann 权重写成矩阵，通过乘法与迹压缩周期系统的配置求和。", "25-ising-transfer"),
+    ("Jordan—Wigner 变换", "Jordan-Wigner transformation", "加入占据奇偶性字符串，将一维自旋算符映射为满足反对易关系的费米算符。", "26-transverse-ising"),
+    ("费米宇称", "Fermion parity", "粒子数的奇偶性 (−1)^N；即使配对破坏粒子数守恒，也常保留这一量。", "29-kitaev-chain"),
+    ("BdG", "Bogoliubov-de Gennes", "在粒子与空穴 Nambu 表示中求解二次配对哈密顿量，需注意正负能冗余。", "29-kitaev-chain"),
+    ("Majorana 端模", "Majorana boundary mode", "Kitaev 等有效拓扑配对模型中的边界低能厄米准粒子自由度。", "29-kitaev-chain"),
+    ("van Hove 奇点", "van Hove singularity", "色散驻点引起的态密度非光滑结构，二维鞍点常产生对数型峰。", "31-square-lattice"),
+    ("Metropolis 更新", "Metropolis update", "以 min(1,exp(−ΔE/kBT)) 接受试探翻转的平衡 Markov 采样规则。", "33-ising-monte-carlo"),
+    ("临界慢化", "Critical slowing down", "接近临界点时相关尺度增长，使局域更新采样的自相关时间变长。", "33-ising-monte-carlo"),
+    ("棋盘更新", "Checkerboard update", "将二分格点按颜色成批更新；周期方格的简单实现要求偶数边长。", "33-ising-monte-carlo"),
+    ("相位刚度", "Phase stiffness", "长波相位梯度的能量系数，BKT 跳变涉及重整化后的刚度。", "34-xy-bkt"),
+    ("格点涡旋电荷", "Plaquette vorticity", "小回路主值相位差之和除以 2π，识别局域相位绕行。", "34-xy-bkt"),
+    ("Chern 链变量", "Discrete Berry link variable", "归一化相邻本征态内积；闭合网格回路积抵消任意局域相位规范。", "35-chern-models"),
     ("哈密顿量", "Hamiltonian", "描述能量与时间演化的算符；模型的自由度和假设应体现在各项中。", "02-quantum"),
     ("本征态", "Eigenstate", "算符作用后只乘上一个本征值的态；能量本征态满足 H|n⟩=En|n⟩。", "02-quantum"),
     ("化学势 μ", "Chemical potential", "固定温度、体积下增加粒子的自由能代价；由粒子数条件约束。", "03-statistics"),
@@ -61,6 +73,15 @@ SYMBOLS = [
 ]
 
 FORMULAS = [
+    ("一维 Ising 转移", r"Z_L=\operatorname{Tr}T^L,\quad T_{ss'}=e^{\beta[Jss'+h(s+s')/2]}", "最近邻经典周期链；场对相邻键各分一半。", "25-ising-transfer"),
+    ("Ising 零场关联", r"\langle s_0s_r\rangle=\tanh^r(\beta J),\quad\xi=-1/\ln\tanh(\beta J)", "无限一维铁磁链、T>0；ξ 以格点为单位。", "25-ising-transfer"),
+    ("横场 Ising 体谱", r"\epsilon_k=2J\sqrt{(h/J-\cos k)^2+\sin^2k}", "Pauli 约定；有限环需宇称相关波矢。", "26-transverse-ising"),
+    ("SSH 端态长度", r"\xi_{\rm edge}=1/\ln|t_2/t_1|", "指定截断、半无限链、|t1|<|t2|；长度单位为胞。", "28-ssh-boundaries"),
+    ("Kitaev 体谱", r"E_k=\sqrt{(\mu+2t\cos k)^2+4\Delta^2\sin^2k}", "实跃迁与 p 波配对；Δ≠0 时相界 μ=±2t。", "29-kitaev-chain"),
+    ("方格能带", r"E=-2t(\cos k_xa+\cos k_ya)-4t'\cos k_xa\cos k_ya", "二维单轨道、最近邻与对角次近邻。", "31-square-lattice"),
+    ("蜂窝 Dirac 速度", r"v_F=3ta_{\rm CC}/(2\hbar)", "最近邻、K 点局域线性化；aCC 为键长。", "32-honeycomb-graphene"),
+    ("Metropolis 规则", r"P_{\rm accept}=\min(1,e^{-\Delta E/(k_BT)})", "局域试探满足相应提议规则下的详细平衡。", "33-ising-monte-carlo"),
+    ("BKT 刚度跳变", r"\rho_s(T_{\rm BKT}^-)=2k_BT_{\rm BKT}/\pi", "二维适用相位模型的长波重整化刚度，不是任意裸 J。", "34-xy-bkt"),
     ("热能与占据", r"k_BT;\quad f(\varepsilon)=[e^{(\varepsilon-\mu)/(k_BT)}+1]^{-1}", "平衡费米子，每个完整单粒子态占据≤1。", "03-statistics"),
     ("倒格子", r"\mathbf a_i\cdot\mathbf b_j=2\pi\delta_{ij}", "本教程采用含 2π 的倒格矢约定。", "05-reciprocal"),
     ("布拉格条件", r"2d\sin\theta=n\lambda", "θ 为与晶面夹角；仪器常记录 2θ。", "05-reciprocal"),

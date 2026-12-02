@@ -1,11 +1,13 @@
 {
   "name": "condensed-state-physics-primer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "可离线阅读的中文凝聚态物理理论入门教程",
   "scripts": {
     "build": "python tools/build.py && node tools/render-math.cjs",
     "check": "python tools/check.py && node tools/model-check.cjs",
+    "simulate": "python simulations/run.py",
+    "check:simulations": "python simulations/validate.py",
     "test:browser": "node tools/browser-check.cjs",
     "serve": "python -m http.server 8000 --bind 127.0.0.1"
   },

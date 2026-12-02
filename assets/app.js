@@ -17,7 +17,7 @@
   if(start && slugs.has(last)){start.href=root+'chapters/'+last+'.html';start.textContent='继续上次阅读';}
   function paintProgress(){
     $$('[data-progress]').forEach(el=>el.classList.toggle('is-complete',completed.has(el.dataset.progress)));
-    $('#progress-label').textContent=completed.size+' / 25';
+    $('#progress-label').textContent=completed.size+' / '+chapters.length;
     $('#course-progress').value=completed.size;
     $$('.mark-complete').forEach(button=>{const done=completed.has(button.dataset.slug);button.setAttribute('aria-pressed',String(done));button.textContent=done?'已学完 · 点击撤销':'标记已学';});
   }
