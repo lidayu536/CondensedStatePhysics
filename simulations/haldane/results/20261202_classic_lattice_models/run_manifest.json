@@ -1,0 +1,36 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "haldane_chern",
+    "title": "Haldane：谷质量与拓扑相图",
+    "chapter": "35-chern-models",
+    "method": "蜂窝周期胞规范的 2×2 Bloch 本征态；数值链变量 Chern 与谷质量相界比较。",
+    "parameters": "t1=1、t2=0.15；φ=π/2 时扫描子格势 M；C 网格 39 与 63，均为 3 的倍数以包含 K 点。",
+    "reading": "左图是谷质量给出的相图，标记是独立本征态计算；右图比较质量变号、直接隙闭合与数值 Chern 的改变。",
+    "limits": "相图颜色来自解析谷质量判据，标记和右图离散点才是数值 Chern；d0 在 φ=π/2 为零，符号由本教程明确的次近邻方向与 Berry 约定固定。",
+    "order": 13,
+    "directory": "simulations/haldane",
+    "source": "simulations/haldane/run.py",
+    "model_source": "simulations/haldane/model.py",
+    "validation_source": "simulations/haldane/validate.py",
+    "readme": "simulations/haldane/README.md",
+    "figures": [
+      "simulations/haldane/results/20261202_classic_lattice_models/figures/haldane_valley_mass_chern_phase_diagram.png",
+      "simulations/haldane/results/20261202_classic_lattice_models/figures/haldane_valley_mass_chern_phase_diagram.svg"
+    ],
+    "data": [
+      "simulations/haldane/results/20261202_classic_lattice_models/data/haldane_chern_sublattice_mass_metrics.csv",
+      "simulations/haldane/results/20261202_classic_lattice_models/data/haldane_chern_phase_checks_metrics.csv",
+      "simulations/haldane/results/20261202_classic_lattice_models/data/haldane_valley_mass_phase_map_metrics.csv"
+    ],
+    "manifest": "simulations/haldane/results/20261202_classic_lattice_models/run_manifest.json",
+    "command": "python simulations/run.py --case haldane_chern"
+  }
+}

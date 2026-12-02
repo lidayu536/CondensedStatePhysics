@@ -1,0 +1,15 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Kitaev 链：BdG 谱与端部零模",
+      "model": "kitaev",
+      "passed": true,
+      "metrics": {
+        "hermiticity_error": 0.0,
+        "particle_hole_error": 0.0
+      }
+    }
+  ]
+}

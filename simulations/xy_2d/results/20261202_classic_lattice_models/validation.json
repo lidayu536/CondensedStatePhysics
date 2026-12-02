@@ -1,0 +1,14 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "二维 XY：涡旋对与对数能量",
+      "model": "xy_2d",
+      "passed": true,
+      "metrics": {
+        "single_vortex_log_slope": 3.1489448788723347
+      }
+    }
+  ]
+}

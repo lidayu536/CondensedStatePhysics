@@ -1,0 +1,35 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "graphene",
+    "title": "蜂窝模型：Dirac 锥与子格质量",
+    "chapter": "32-honeycomb-graphene",
+    "method": "显式最近邻几何的 2×2 Bloch 矩阵；高对称路径与 K 点局域展开。",
+    "parameters": "最近邻距离 aCC=1、t=1；Γ→K→M→Γ；比较子格质量 m=0 与 0.3。",
+    "reading": "左图看 K 点的线性交叉和质量开隙；右图用数值切线与 3t/2 的 Dirac 斜率核对。",
+    "limits": "只含单层、无自旋最近邻轨道；没有把完整材料、zigzag/armchair 边缘或自旋轨道效应纳入。",
+    "order": 9,
+    "directory": "simulations/graphene",
+    "source": "simulations/graphene/run.py",
+    "model_source": "simulations/graphene/model.py",
+    "validation_source": "simulations/graphene/validate.py",
+    "readme": "simulations/graphene/README.md",
+    "figures": [
+      "simulations/graphene/results/20261202_classic_lattice_models/figures/graphene_bands_dirac_cone_mass_gap.png",
+      "simulations/graphene/results/20261202_classic_lattice_models/figures/graphene_bands_dirac_cone_mass_gap.svg"
+    ],
+    "data": [
+      "simulations/graphene/results/20261202_classic_lattice_models/data/graphene_high_symmetry_bands_metrics.csv",
+      "simulations/graphene/results/20261202_classic_lattice_models/data/graphene_dirac_velocity_cut_metrics.csv"
+    ],
+    "manifest": "simulations/graphene/results/20261202_classic_lattice_models/run_manifest.json",
+    "command": "python simulations/run.py --case graphene"
+  }
+}

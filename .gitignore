@@ -4,5 +4,6 @@ __pycache__/
 .venv/
 .DS_Store
 Thumbs.db
-test-results/
+test-results/*
+!test-results/README.md
 *.log

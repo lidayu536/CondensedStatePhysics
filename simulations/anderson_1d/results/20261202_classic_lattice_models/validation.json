@@ -1,0 +1,14 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Anderson 链：随机波函数与 IPR",
+      "model": "anderson_1d",
+      "passed": true,
+      "metrics": {
+        "clean_open_chain_spectrum_error": 6.661338147750939e-16
+      }
+    }
+  ]
+}

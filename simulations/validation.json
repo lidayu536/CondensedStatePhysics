@@ -3,14 +3,16 @@
   "passed": true,
   "checks": [
     {
-      "name": "transfer matrix versus full enumeration",
+      "name": "一维 Ising：转移矩阵、热容与关联",
+      "model": "ising_1d",
       "passed": true,
       "metrics": {
         "partition_relative_error": 5.551115123125783e-16
       }
     },
     {
-      "name": "TFIM Pauli construction and finite JW energy",
+      "name": "横场 Ising：有限链能隙与量子涨落",
+      "model": "tfim",
       "passed": true,
       "metrics": {
         "Pauli_kronecker_matrix_error": 0.0,
@@ -18,15 +20,24 @@
       }
     },
     {
-      "name": "spin normalization and XX free-fermion limit",
+      "name": "XXZ：基态能量与自旋关联",
+      "model": "xxz",
       "passed": true,
       "metrics": {
-        "open_XX_free_fermion_energy_error": 3.9968028886505635e-15,
+        "open_XX_free_fermion_energy_error": 3.9968028886505635e-15
+      }
+    },
+    {
+      "name": "XY 链：自旋矩阵与自由配对映射",
+      "model": "xy_chain",
+      "passed": true,
+      "metrics": {
         "XY_full_spectrum_spin_BdG_error": 2.1094237467877974e-15
       }
     },
     {
-      "name": "SSH symmetry, exact limit and length dependence",
+      "name": "SSH 开链：端态与有限尺寸劈裂",
+      "model": "ssh",
       "passed": true,
       "metrics": {
         "minimum_abs_energies_L8_L12_L16": [
@@ -37,7 +48,16 @@
       }
     },
     {
-      "name": "BdG Hermiticity, particle-hole and exact Majorana point",
+      "name": "Anderson 链：随机波函数与 IPR",
+      "model": "anderson_1d",
+      "passed": true,
+      "metrics": {
+        "clean_open_chain_spectrum_error": 6.661338147750939e-16
+      }
+    },
+    {
+      "name": "Kitaev 链：BdG 谱与端部零模",
+      "model": "kitaev",
       "passed": true,
       "metrics": {
         "hermiticity_error": 0.0,
@@ -45,7 +65,8 @@
       }
     },
     {
-      "name": "Hubbard dimer and free finite ring",
+      "name": "Hubbard：二聚体与六点链的电荷代价",
+      "model": "hubbard",
       "passed": true,
       "metrics": {
         "max_dimer_energy_error": 2.220446049250313e-16,
@@ -53,33 +74,24 @@
       }
     },
     {
-      "name": "square and honeycomb geometry limits",
+      "name": "二维方格：费米面与 van Hove 峰",
+      "model": "square_lattice",
+      "passed": true,
+      "metrics": {
+        "DOS_integral_error": 0.0
+      }
+    },
+    {
+      "name": "蜂窝模型：Dirac 锥与子格质量",
+      "model": "graphene",
       "passed": true,
       "metrics": {
         "Dirac_cut_slope": 1.49999962473224
       }
     },
     {
-      "name": "Chern sign, gauge, mesh and analytic curvature",
-      "passed": true,
-      "metrics": {
-        "qwz_chern_values": [
-          -1.1043592643970545e-18,
-          1.0,
-          -1.0000000000000002,
-          1.4467106363601413e-16
-        ],
-        "haldane_chern_values": [
-          -1.0000000000000002,
-          1.0,
-          -1.7669748230352872e-16
-        ],
-        "random_gauge_error": 7.771561172376096e-16,
-        "curvature_integral": 1.0000000000000002
-      }
-    },
-    {
-      "name": "Metropolis versus exact 4x4 enumeration",
+      "name": "二维 Ising：真正运行 Monte Carlo",
+      "model": "ising_2d",
       "passed": true,
       "metrics": {
         "exact_4x4_energy": -1.3791164822593607,
@@ -90,13 +102,47 @@
       }
     },
     {
-      "name": "exported figures, raw data and vortex scaling",
+      "name": "二维 XY：涡旋对与对数能量",
+      "model": "xy_2d",
       "passed": true,
       "metrics": {
-        "cases": 13,
-        "figures_png_svg": 30,
-        "data_tables": 31,
         "single_vortex_log_slope": 3.1489448788723347
+      }
+    },
+    {
+      "name": "QWZ：数值 Chern 数与边缘谱",
+      "model": "qwz",
+      "passed": true,
+      "metrics": {
+        "qwz_chern_values": [
+          -1.1043592643970545e-18,
+          1.0,
+          -1.0000000000000002,
+          1.4467106363601413e-16
+        ],
+        "random_gauge_error": 7.771561172376096e-16,
+        "curvature_integral": 1.0000000000000002
+      }
+    },
+    {
+      "name": "Haldane：谷质量与拓扑相图",
+      "model": "haldane",
+      "passed": true,
+      "metrics": {
+        "haldane_chern_values": [
+          -1.0000000000000002,
+          1.0,
+          -1.7669748230352872e-16
+        ]
+      }
+    },
+    {
+      "name": "model folders, exported figures and raw data",
+      "passed": true,
+      "metrics": {
+        "cases": 14,
+        "figures_png_svg": 30,
+        "data_tables": 31
       }
     }
   ]

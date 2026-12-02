@@ -1,0 +1,35 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "kitaev_bdg",
+    "title": "Kitaev 链：BdG 谱与端部零模",
+    "chapter": "29-kitaev-chain",
+    "method": "开放链 BdG 厄米对角化，并验证粒子—空穴对称性。",
+    "parameters": "L=48；t=1；Δ=0.7；μ=−3…3；Nambu 顺序为全部粒子分量后接全部空穴分量。",
+    "reading": "左图看到 |μ|<2 区间的近零能态，右图比较近零子空间在两端与平庸区中的分布。",
+    "limits": "BdG 的正负能量是冗余表示，不是两倍的独立粒子数；端模的存在不自动意味着可容错的实际器件。",
+    "order": 6,
+    "directory": "simulations/kitaev",
+    "source": "simulations/kitaev/run.py",
+    "model_source": "simulations/kitaev/model.py",
+    "validation_source": "simulations/kitaev/validate.py",
+    "readme": "simulations/kitaev/README.md",
+    "figures": [
+      "simulations/kitaev/results/20261202_classic_lattice_models/figures/kitaev_bdg_spectrum_majorana_boundary_density.png",
+      "simulations/kitaev/results/20261202_classic_lattice_models/figures/kitaev_bdg_spectrum_majorana_boundary_density.svg"
+    ],
+    "data": [
+      "simulations/kitaev/results/20261202_classic_lattice_models/data/kitaev_bdg_spectrum_edge_weight_metrics.csv",
+      "simulations/kitaev/results/20261202_classic_lattice_models/data/kitaev_near_zero_spatial_density_metrics.csv"
+    ],
+    "manifest": "simulations/kitaev/results/20261202_classic_lattice_models/run_manifest.json",
+    "command": "python simulations/run.py --case kitaev_bdg"
+  }
+}

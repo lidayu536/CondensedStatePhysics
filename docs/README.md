@@ -1,0 +1,36 @@
+# 目录与维护指南
+
+## 按工作找到文件
+
+| 工作 | 位置与说明 |
+| --- | --- |
+| 阅读教程 | 根目录 index.html、models.html、book.html；[项目说明](../README.md) |
+| 修改章节、习题、引用 | [course/README.md](../course/README.md) |
+| 查看生成的章节 | [chapters/README.md](../chapters/README.md) |
+| 调整样式或交互 | [assets/README.md](../assets/README.md) |
+| 修改构建与检查 | [tools/README.md](../tools/README.md) |
+| 修改或新增具体模型 | [simulations/README.md](../simulations/README.md) |
+| 修改共用计算算法 | [common/README.md](../simulations/common/README.md) |
+| 查看截图、临时诊断 | [test-results/README.md](../test-results/README.md) |
+
+## 文件归属
+
+- 源码：课程、样式、交互函数、模型定义、绘图与验证。优先修改源码。
+- 可阅读生成物：HTML、搜索索引、默认仿真结果、运行清单、索引与科学验证报告。随 Git 保存。
+- 缓存：node_modules/、__pycache__/、.venv/，由 Git 忽略。
+- 截图和临时诊断：集中放在 test-results/，只保留目录 README 到 Git。
+
+根目录保留阅读入口、项目级配置与总 README。新增功能放在所属目录；新子系统附 README。正式图像、数据和模型专用代码不跨目录复制。
+
+## 修改后的验证
+
+| 范围 | 操作 |
+| --- | --- |
+| 正文、引用 | npm run build → npm run check |
+| 单个模型 | 运行与验证该模型 → 重建与快速检查 |
+| 共用算法、输出 | 全量科学验证，重跑受影响模型，再重建与快速检查 |
+| 布局、导航、交互 | 快速检查，再运行 npm run test:browser |
+
+探索性扫描用新日期与内容归档名，放在所属模型内。保留参数、种子、软件版本和清单。目录迁移要同步链接、导入、命令、README。
+
+提交前检查 git diff 与 git diff --check，将源码与对应可阅读生成物一起提交。当前未配置远程仓库，提交只在本机。

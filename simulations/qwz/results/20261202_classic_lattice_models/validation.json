@@ -1,0 +1,21 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "QWZ：数值 Chern 数与边缘谱",
+      "model": "qwz",
+      "passed": true,
+      "metrics": {
+        "qwz_chern_values": [
+          -1.1043592643970545e-18,
+          1.0,
+          -1.0000000000000002,
+          1.4467106363601413e-16
+        ],
+        "random_gauge_error": 7.771561172376096e-16,
+        "curvature_integral": 1.0000000000000002
+      }
+    }
+  ]
+}

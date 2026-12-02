@@ -1,0 +1,35 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "ssh_open",
+    "title": "SSH 开链：端态与有限尺寸劈裂",
+    "chapter": "28-ssh-boundaries",
+    "method": "开放 24 胞实空间矩阵对角化，按两端权重着色。",
+    "parameters": "t2=1；t1/t2=0.2…1.8；48 个无自旋轨道；无交错势。",
+    "reading": "左图中间隙内的分支在弱胞内键侧出现；右图比较最靠近零能的两态子空间密度，避免简并态基底任意性。",
+    "limits": "固定截断 A1−B1…AN−BN；色彩只标边缘权重；小非零劈裂不是拓扑相消失的证据。",
+    "order": 4,
+    "directory": "simulations/ssh",
+    "source": "simulations/ssh/run.py",
+    "model_source": "simulations/ssh/model.py",
+    "validation_source": "simulations/ssh/validate.py",
+    "readme": "simulations/ssh/README.md",
+    "figures": [
+      "simulations/ssh/results/20261202_classic_lattice_models/figures/ssh_open_spectrum_boundary_density.png",
+      "simulations/ssh/results/20261202_classic_lattice_models/figures/ssh_open_spectrum_boundary_density.svg"
+    ],
+    "data": [
+      "simulations/ssh/results/20261202_classic_lattice_models/data/ssh_open_spectrum_edge_weight_metrics.csv",
+      "simulations/ssh/results/20261202_classic_lattice_models/data/ssh_near_zero_subspace_density_metrics.csv"
+    ],
+    "manifest": "simulations/ssh/results/20261202_classic_lattice_models/run_manifest.json",
+    "command": "python simulations/run.py --case ssh_open"
+  }
+}

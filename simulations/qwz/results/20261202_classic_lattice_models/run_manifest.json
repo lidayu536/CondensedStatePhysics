@@ -1,0 +1,36 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "qwz_chern",
+    "title": "QWZ：数值 Chern 数与边缘谱",
+    "chapter": "35-chern-models",
+    "method": "周期网格 Wilson 链变量（FHS 结构）、两带解析曲率及开放条带对角化。",
+    "parameters": "H=sin kx σx+sin ky σy+(m+cos kx+cos ky)σz；C 网格 31 与 51；条带宽 24。",
+    "reading": "相图中的整数由本征态重叠计算；曲率图说明拓扑信息分布在哪里；开放条带中的高边缘权重分支连接体带。",
+    "limits": "约定 A=i⟨u|∂u⟩、kx/ky 正向；m=−2,0,2 处能隙闭合，C 未定义，明确不在这些点硬算整数。",
+    "order": 12,
+    "directory": "simulations/qwz",
+    "source": "simulations/qwz/run.py",
+    "model_source": "simulations/qwz/model.py",
+    "validation_source": "simulations/qwz/validate.py",
+    "readme": "simulations/qwz/README.md",
+    "figures": [
+      "simulations/qwz/results/20261202_classic_lattice_models/figures/qwz_chern_curvature_strip_edge_spectrum.png",
+      "simulations/qwz/results/20261202_classic_lattice_models/figures/qwz_chern_curvature_strip_edge_spectrum.svg"
+    ],
+    "data": [
+      "simulations/qwz/results/20261202_classic_lattice_models/data/qwz_chern_mass_scan_metrics.csv",
+      "simulations/qwz/results/20261202_classic_lattice_models/data/qwz_lower_band_berry_curvature_metrics.csv",
+      "simulations/qwz/results/20261202_classic_lattice_models/data/qwz_strip_spectrum_edge_weight_metrics.csv"
+    ],
+    "manifest": "simulations/qwz/results/20261202_classic_lattice_models/run_manifest.json",
+    "command": "python simulations/run.py --case qwz_chern"
+  }
+}

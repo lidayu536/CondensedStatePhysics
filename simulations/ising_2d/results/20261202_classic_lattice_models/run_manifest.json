@@ -1,0 +1,38 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "ising_2d_mc",
+    "title": "二维 Ising：真正运行 Monte Carlo",
+    "chapter": "33-ising-monte-carlo",
+    "method": "周期偶数方格的棋盘 Metropolis；三条独立链；分块 jackknife 与链间误差比较。",
+    "parameters": "J=kB=1；L=12,24；10 个温度；每链热化 800 sweep，再测量 1600 sweep、每 4 sweep 记录；分块 20 个记录；3 个固定种子。",
+    "reading": "磁化绝对值在临界区随尺寸平滑变化，比热出现有限峰；构型图展示低温磁畴、中间临界纹理与高温无序。",
+    "limits": "有限网格无真正非解析相变；误差条是有限采样估计，临界慢化可能使其偏小，不能用两种尺寸和短链精确拟合 Tc 或临界指数。",
+    "order": 10,
+    "directory": "simulations/ising_2d",
+    "source": "simulations/ising_2d/run.py",
+    "model_source": "simulations/ising_2d/model.py",
+    "validation_source": "simulations/ising_2d/validate.py",
+    "readme": "simulations/ising_2d/README.md",
+    "figures": [
+      "simulations/ising_2d/results/20261202_classic_lattice_models/figures/ising_2d_magnetization_heat_capacity.png",
+      "simulations/ising_2d/results/20261202_classic_lattice_models/figures/ising_2d_magnetization_heat_capacity.svg",
+      "simulations/ising_2d/results/20261202_classic_lattice_models/figures/ising_2d_spin_snapshots_temperature.png",
+      "simulations/ising_2d/results/20261202_classic_lattice_models/figures/ising_2d_spin_snapshots_temperature.svg"
+    ],
+    "data": [
+      "simulations/ising_2d/results/20261202_classic_lattice_models/data/ising_2d_monte_carlo_observables_metrics.csv",
+      "simulations/ising_2d/results/20261202_classic_lattice_models/data/ising_2d_monte_carlo_samples_metrics.csv",
+      "simulations/ising_2d/results/20261202_classic_lattice_models/data/ising_2d_spin_configuration_snapshots_metrics.csv"
+    ],
+    "manifest": "simulations/ising_2d/results/20261202_classic_lattice_models/run_manifest.json",
+    "command": "python simulations/run.py --case ising_2d_mc"
+  }
+}

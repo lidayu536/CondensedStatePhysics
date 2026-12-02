@@ -1,0 +1,15 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "横场 Ising：有限链能隙与量子涨落",
+      "model": "tfim",
+      "passed": true,
+      "metrics": {
+        "Pauli_kronecker_matrix_error": 0.0,
+        "critical_finite_energy_error": 7.105427357601002e-15
+      }
+    }
+  ]
+}

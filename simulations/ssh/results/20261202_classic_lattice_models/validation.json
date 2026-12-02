@@ -1,0 +1,18 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "SSH 开链：端态与有限尺寸劈裂",
+      "model": "ssh",
+      "passed": true,
+      "metrics": {
+        "minimum_abs_energies_L8_L12_L16": [
+          0.010764028719454904,
+          0.0013931890203977362,
+          0.00018055117604711142
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "xxz_ed",
+    "title": "XXZ：基态能量与自旋关联",
+    "chapter": "27-spin-chains",
+    "method": "在总 Sz=0 扇区构造稀疏矩阵并精确对角化。",
+    "parameters": "S=σ/2、J=1；周期 L=8,10；Δ=−0.8…2。",
+    "reading": "左图跟随基态能量，右图关联函数的交错符号反映反铁磁关联。",
+    "limits": "只求一个磁化扇区，不扫描 Δ<−1 的铁磁基态；有限链的关联不等于无限链的长程序。",
+    "order": 2,
+    "directory": "simulations/xxz",
+    "source": "simulations/xxz/run.py",
+    "model_source": "simulations/xxz/model.py",
+    "validation_source": "simulations/xxz/validate.py",
+    "readme": "simulations/xxz/README.md",
+    "figures": [
+      "simulations/xxz/results/20261202_classic_lattice_models/figures/xxz_energy_spin_correlations.png",
+      "simulations/xxz/results/20261202_classic_lattice_models/figures/xxz_energy_spin_correlations.svg"
+    ],
+    "data": [
+      "simulations/xxz/results/20261202_classic_lattice_models/data/xxz_ground_state_scan_metrics.csv",
+      "simulations/xxz/results/20261202_classic_lattice_models/data/xxz_spin_correlations_metrics.csv"
+    ],
+    "manifest": "simulations/xxz/results/20261202_classic_lattice_models/run_manifest.json",
+    "command": "python simulations/run.py --case xxz_ed"
+  }
+}

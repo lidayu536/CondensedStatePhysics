@@ -1,0 +1,14 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "二维方格：费米面与 van Hove 峰",
+      "model": "square_lattice",
+      "passed": true,
+      "metrics": {
+        "DOS_integral_error": 0.0
+      }
+    }
+  ]
+}

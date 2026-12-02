@@ -1,0 +1,18 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Haldane：谷质量与拓扑相图",
+      "model": "haldane",
+      "passed": true,
+      "metrics": {
+        "haldane_chern_values": [
+          -1.0000000000000002,
+          1.0,
+          -1.7669748230352872e-16
+        ]
+      }
+    }
+  ]
+}

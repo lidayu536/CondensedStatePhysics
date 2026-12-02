@@ -1,10 +1,38 @@
 # 一维、二维经典格点模型数值实例
 
-这是教程随附的教学计算。所有图像确实由本目录脚本运行产生，PNG、SVG、CSV 和元数据均纳入 Git。无需安装 Python 包就能在 HTML 中阅读；安装环境仅用于重跑和修改参数。
+每个模型有独立子目录，代码、README 与结果放在一起；多个模型共用的算法放进 `common/`。目前 **14 个模型实例、15 组 PNG/SVG 图像、31 个 CSV 数据表**均已实际运行并纳入 Git。离线阅读无需安装科学计算环境。
+
+## 目录约定
+
+```text
+simulations/
+├── README.md              总入口、模型索引、新增模型方法
+├── run.py                 自动发现并运行模型
+├── validate.py            自动发现检查，验证全量输出
+├── catalog.json           教程默认运行索引（生成）
+├── validation.json        全量验证报告（生成）
+├── requirements.txt       共用的锁定依赖
+├── common/                通用输出、线性代数、几何和统计
+├── ssh/                   具体模型；其他目录结构相同
+│   ├── README.md
+│   ├── __init__.py
+│   ├── model.py           模型定义
+│   ├── run.py             CASE 元数据与 run(output)
+│   ├── validate.py        validate() 独立科学检查
+│   └── results/
+│       └── 20261202_classic_lattice_models/
+│           ├── figures/   PNG 与同名 SVG
+│           ├── data/      原始 CSV
+│           ├── run_manifest.json
+│           └── validation.json
+└── …                      其余模型见下表
+```
+
+结果始终放在所属模型 `results/` 内，归档名为 `YYYYMMDD[_HHMMSS]_english_content_label`。仿真根目录不混放不同模型的图像和数据。
 
 ## 运行
 
-重跑需要 Python 3.11+（本次环境为 3.11.5）。在仓库根目录运行：
+需要 Python 3.11+；本次使用 Python 3.11.5。以下命令从仓库根目录运行：
 
 ```powershell
 python -m pip install -r simulations/requirements.txt
@@ -13,34 +41,56 @@ python simulations/validate.py
 npm run build
 ```
 
-单独重跑一个实例：
+只运行、验证一个模型：
 
 ```powershell
-python simulations/run.py --case ssh_open
-python simulations/run.py --case ising_2d_mc
+python simulations/run.py --model ssh
+python simulations/validate.py --model ssh
 ```
 
-`python simulations/run.py --help` 列出全部 13 个案例名称。参数写在各函数附近和 `catalog.json` 中，默认结果目录为 `results/20261202_classic_lattice_models/`，包含描述性英文命名的 `figures/`、`data/` 与运行清单。需要保存另一轮结果，可传 `--output simulations/results/日期_内容说明`；目录必须位于 simulations/ 内。
+`--model` 接受目录名；`--case` 为同一选项的别名，继续接受原有案例名称，例如 `--case ssh_open`。`--help` 列出自动发现的全部模型。
 
-每次运行保留固定种子、算法参数和库版本；脚本重跑会更新所选案例的输出及清单，不删除其他案例。图像使用 Matplotlib 绘制，配中文 HTML 说明、英文轴标签，方便矢量导出和离线放大。字体或浮点库版本不同可能影响图形字节与最后几位数值，解析检查使用容差。
+保存另一轮扫描：
 
-## 案例与方法
+```powershell
+python simulations/run.py --model ssh --run-name 20261202_boundary_scan
+```
 
-| 名称 | 方法与输出 | 特别要检查 |
+结果写入 `ssh/results/20261202_boundary_scan/`，不切换教程默认索引。默认归档的重跑会更新该模型清单与 `catalog.json`，保留其他模型结果。旧版全局 `--output` 参数由 `--run-name` 代替。
+
+图像由 Matplotlib 生成，英文轴标签配中文网页读图说明。参数、种子、软件版本及输出列表保存在模型归档清单中。图形字节或浮点末位可能随环境改变；物理检查使用数值容差。
+
+## 模型索引
+
+XXZ 与 XY 链各自独立，便于分别扩充。
+
+| 模型目录与说明 | 兼容案例名称 | 内容 |
 | --- | --- | --- |
-| `ising_transfer` | 转移矩阵、无限链热容和关联 | 有限环与无限链不同 |
-| `tfim_ed` | L=6,8,10 稀疏对角化，有限谱和极化 | Pauli 约定、宇称、双态劈裂 |
-| `xxz_ed` | XXZ 固定 Sz 关联及 XY 完整自旋/BdG 对照 | S=σ/2、磁化扇区 |
-| `ssh_open` | 开链谱、端部权重、近零子空间密度 | 晶胞截断与简并换基底 |
-| `anderson_1d` | 三尺寸、32 随机样本的 IPR | 随机分布、有限尺寸与样本误差 |
-| `kitaev_bdg` | BdG 谱与端模密度 | Nambu 排序、厄米和粒子空穴对称 |
-| `hubbard_ed` | 二聚体解析间隔、六点环电荷代价 | 费米符号、自由环壳层基准 |
-| `square_lattice` | 二维等能线与 DOS | 分箱、k 网格与归一化 |
-| `graphene` | 完整高对称路径和 K 点斜率 | 键长、布拉菲常数、胞内规范 |
-| `ising_2d_mc` | Metropolis 磁化、比热与构型 | 热化、分块、自相关、有限尺寸 |
-| `xy_vortices` | 指定构型的整数涡旋与能量标度 | 不把静态能量图当温扫相图 |
-| `qwz_chern` | Chern、曲率与开放条带边缘谱 | 符号约定、随机相位、网格与闭隙点 |
-| `haldane_chern` | 谷质量相界和数值 Chern | 有向次近邻、周期胞规范与谷点 |
+| [ising_1d](ising_1d/README.md) | `ising_transfer` | 一维 Ising：转移矩阵、热容与关联 |
+| [tfim](tfim/README.md) | `tfim_ed` | 横场 Ising：有限链能隙与量子涨落 |
+| [xxz](xxz/README.md) | `xxz_ed` | XXZ：基态能量与自旋关联 |
+| [xy_chain](xy_chain/README.md) | `xy_chain` | XY 链：自旋矩阵与自由配对映射 |
+| [ssh](ssh/README.md) | `ssh_open` | SSH 开链：端态与有限尺寸劈裂 |
+| [anderson_1d](anderson_1d/README.md) | `anderson_1d` | Anderson 链：随机波函数与 IPR |
+| [kitaev](kitaev/README.md) | `kitaev_bdg` | Kitaev 链：BdG 谱与端部零模 |
+| [hubbard](hubbard/README.md) | `hubbard_ed` | Hubbard：二聚体与六点链的电荷代价 |
+| [square_lattice](square_lattice/README.md) | `square_lattice` | 二维方格：费米面与 van Hove 峰 |
+| [graphene](graphene/README.md) | `graphene` | 蜂窝模型：Dirac 锥与子格质量 |
+| [ising_2d](ising_2d/README.md) | `ising_2d_mc` | 二维 Ising：真正运行 Monte Carlo |
+| [xy_2d](xy_2d/README.md) | `xy_vortices` | 二维 XY：涡旋对与对数能量 |
+| [qwz](qwz/README.md) | `qwz_chern` | QWZ：数值 Chern 数与边缘谱 |
+| [haldane](haldane/README.md) | `haldane_chern` | Haldane：谷质量与拓扑相图 |
+
+## 新增模型
+
+1. 新建 `simulations/<english_model_name>/`，添加 `README.md` 与 `__init__.py`。
+2. 在 `model.py` 定义模型和可观测量。专属物理代码留在模型内；通用算法可从 `simulations.common` 导入。
+3. 在 `run.py` 导出 `CASE` 字典及 `run(output)` 函数，参照 [SSH 实例](ssh/run.py)。元数据包括唯一 `key`、`title`、`chapter`、`method`、`parameters`、`reading`、`limits`，可用 `order` 控制顺序。
+4. 用 `output.data(name, header, rows)` 写 CSV、`output.figure(name, figure)` 保存 PNG/SVG。文件名描述具体物理内容，路径由统一入口按模型分配。
+5. 在 `validate.py` 导出 `validate()`，通过解析极限、独立构造或对称性检查返回指标字典，失败时抛出异常。
+6. 执行 `python simulations/run.py --model <english_model_name>` 和对应验证。目录自动发现，**无需修改中心模型列表**。为教学模型提供对应章节，在 `course/` 章节的 `simulations` 列表中加入案例 key，再全量验证、重建和检查。
+
+共用工具见 [common/README.md](common/README.md)，项目职责见 [维护指南](../docs/README.md)。
 
 ## 数值约定
 
@@ -60,6 +110,6 @@ XY 案例计算的是指定涡旋构型的离散键能与绕行数，没有进�
 
 ## 独立验证
 
-`validate.py` 检查 10 组物理关系并写入 `validation.json`：转移矩阵对全枚举、TFIM 对 Kronecker/有限 JW、XX 自由极限、SSH 特殊点、BdG 对称与零模、Hubbard 精确二聚体/自由环、蜂窝几何、Chern 的符号/规范/解析曲率、Metropolis 对 4×4 精确枚举，以及全部数据和图像完整性。
+统一入口自动发现模型的 `validate.py` 并运行 `validate()`。当前为 **14 组模型检查与 1 组输出检查，共 15 组**。全量报告写到 [validation.json](validation.json)，模型检查同时写入各自默认归档的 `validation.json`。单独验证一个模型不覆盖全量报告。
 
-图像的生成不等于推导出了实际材料结论。对应章节逐一解释可以读出什么、哪些推断需要更多计算。参考资料位于教程各章和 `resources.html`。
+包括 Ising 全枚举、有限 JW、自旋/BdG 完整谱、SSH 特殊点、BdG 对称、Hubbard 二聚体、蜂窝几何、Chern 符号/规范/网格、Monte Carlo 小系统基准，以及结果路径和原始数据完整性。

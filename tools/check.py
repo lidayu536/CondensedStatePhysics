@@ -62,9 +62,30 @@ def main():
         for key in c.get('simulations',[]):
             if key not in known:errors.append(f'{c["slug"]}: missing simulation {key}')
     for c in catalog['cases']:
+        model_dir=(ROOT/c['directory']).resolve()
+        for field in ('source','model_source','validation_source','readme','manifest'):
+            target=(ROOT/c[field]).resolve()
+            if not target.is_relative_to(model_dir) or not target.is_file():
+                errors.append(f'{c["key"]}: missing or misplaced {field}')
         for filename in c['figures']+c['data']:
             if not (ROOT/filename).is_file():errors.append('Missing simulation asset '+filename)
+            elif not (ROOT/filename).resolve().is_relative_to(model_dir/'results'):
+                errors.append('Simulation output outside its model directory '+filename)
         if not (ROOT/'chapters'/f'{c["chapter"]}.html').is_file():errors.append('Missing simulation chapter '+c['chapter'])
+    readmes=[ROOT/p for p in ('README.md','docs/README.md','course/README.md',
+        'chapters/README.md','assets/README.md','assets/vendor/README.md','tools/README.md',
+        'test-results/README.md','simulations/README.md','simulations/common/README.md')]
+    readmes.extend(ROOT/c['readme'] for c in catalog['cases'])
+    for readme in readmes:
+        if not readme.is_file():
+            errors.append('Missing directory guide '+str(readme.relative_to(ROOT)))
+            continue
+        for link in re.findall(r'\[[^\]]*\]\(([^)]+)\)',readme.read_text(encoding='utf-8')):
+            u=urlsplit(link)
+            if u.scheme or u.netloc or not u.path:continue
+            target=(readme.parent/unquote(u.path)).resolve()
+            if not target.is_relative_to(ROOT) or not target.exists():
+                errors.append(f'{readme.relative_to(ROOT)}: missing README target {link}')
     if errors:
         print('\n'.join(errors));raise SystemExit(1)
     chinese=sum(len(re.findall(r'[\u4e00-\u9fff]',str(c))) for c in CHAPTERS)

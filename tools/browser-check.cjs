@@ -5,6 +5,7 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const assert = require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
+const simulationCatalog=JSON.parse(fs.readFileSync(path.join(root,'simulations/catalog.json'),'utf8'));
 const base=process.env.BASE_URL || 'http://127.0.0.1:8000';
 const output=path.join(root,'test-results');
 fs.mkdirSync(output,{recursive:true});
@@ -83,7 +84,7 @@ async function run(){
     await page.screenshot({path:path.join(output,'labs-desktop.png'),fullPage:true});
     console.log('PASS: six SVG experiments update and reset; SSH closing point reports undefined winding.');
     await page.goto(base+'/models.html');
-    assert.equal(await page.locator('.model-gallery-card').count(),13);
+    assert.equal(await page.locator('.model-gallery-card').count(),simulationCatalog.cases.length);
     assert.equal(await page.locator('.model-topic-list li').count(),11);
     await page.screenshot({path:path.join(output,'models-gallery-desktop.png')});
     for(const file of files.filter(f=>f.startsWith('chapters/'))){
@@ -101,7 +102,7 @@ async function run(){
     await page.screenshot({path:path.join(output,'ssh-numerical-chapter.png')});
     const raw=await page.request.get(base+'/simulations/validation.json');
     assert.equal((await raw.json()).passed,true);
-    console.log('PASS: 11 model topics, 13 numerical cases and all chapter figures, captions and reproducibility links.');
+    console.log('PASS: 11 model topics, '+simulationCatalog.cases.length+' numerical cases and all chapter figures, captions and reproducibility links.');
     await page.goto(base+'/book.html');
     await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
     assert.equal(await page.locator('details:not([open])').count(),0);

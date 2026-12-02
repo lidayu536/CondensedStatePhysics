@@ -1,0 +1,17 @@
+# 构建与检查工具
+
+所有命令从仓库根目录运行；这里不保存正文或数值输出。
+
+| 文件 | 入口 | 作用 |
+| --- | --- | --- |
+| `build.py` | npm run build 第一步 | 从 course/ 与仿真索引生成 HTML、搜索索引 |
+| `render-math.cjs` | npm run build 第二步 | 严格排版公式，复制本地 KaTeX 样式和字体 |
+| `check.py` | npm run check 第一步 | 检查页面、链接/锚点、公式、章节与模型组织 |
+| `model-check.cjs` | npm run check 第二步 | 六个交互模型的解析极限和数值关系 |
+| `browser-check.cjs` | npm run test:browser | 桌面/手机、交互、打印及断网检查，截图进 test-results/ |
+
+构建需要 Python 3.9+、Node.js 22+ 和 `npm ci`，无需科学计算依赖。模型运行环境另见 [simulations/README.md](../simulations/README.md)。
+
+浏览器检查先另开终端启动 `npm run serve`，再执行 `npm run test:browser`。默认端口 8000；BASE_URL 和 BROWSER_CHANNEL 可覆盖地址、浏览器。检查后停止自己启动的服务。
+
+模型由 registry 自动发现；网页构建只读已生成索引，不重算仿真。流程见 [维护指南](../docs/README.md)。

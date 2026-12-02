@@ -1,0 +1,36 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "xy_vortices",
+    "title": "二维 XY：涡旋对与对数能量",
+    "chapter": "34-xy-bkt",
+    "method": "显式离散相位构型、键能求和和闭合回路绕行数。",
+    "parameters": "J=1；开放边界；涡旋对放在半整数坐标；单涡旋 L=16…128。",
+    "reading": "左图箭头是自旋方向，圆圈标出由相位绕行算出的正负涡旋；右图对比能量与 lnL 的近线性关系。",
+    "limits": "这是指定构型的能量计算，不是热平衡 Monte Carlo；它解释 BKT 的能熵竞争，不从这些静态图确定 TBKT。",
+    "order": 11,
+    "directory": "simulations/xy_2d",
+    "source": "simulations/xy_2d/run.py",
+    "model_source": "simulations/xy_2d/model.py",
+    "validation_source": "simulations/xy_2d/validate.py",
+    "readme": "simulations/xy_2d/README.md",
+    "figures": [
+      "simulations/xy_2d/results/20261202_classic_lattice_models/figures/xy_vortex_pair_logarithmic_energy.png",
+      "simulations/xy_2d/results/20261202_classic_lattice_models/figures/xy_vortex_pair_logarithmic_energy.svg"
+    ],
+    "data": [
+      "simulations/xy_2d/results/20261202_classic_lattice_models/data/xy_single_vortex_energy_size_metrics.csv",
+      "simulations/xy_2d/results/20261202_classic_lattice_models/data/xy_vortex_pair_phase_field_metrics.csv",
+      "simulations/xy_2d/results/20261202_classic_lattice_models/data/xy_vortex_pair_plaquette_charge_metrics.csv"
+    ],
+    "manifest": "simulations/xy_2d/results/20261202_classic_lattice_models/run_manifest.json",
+    "command": "python simulations/run.py --case xy_vortices"
+  }
+}

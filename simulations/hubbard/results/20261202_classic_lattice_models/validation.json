@@ -1,0 +1,15 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Hubbard：二聚体与六点链的电荷代价",
+      "model": "hubbard",
+      "passed": true,
+      "metrics": {
+        "max_dimer_energy_error": 2.220446049250313e-16,
+        "free_ring_charge_cost": 1.9999999999999947
+      }
+    }
+  ]
+}

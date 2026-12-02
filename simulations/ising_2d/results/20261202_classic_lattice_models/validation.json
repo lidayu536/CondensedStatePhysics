@@ -1,0 +1,18 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "二维 Ising：真正运行 Monte Carlo",
+      "model": "ising_2d",
+      "passed": true,
+      "metrics": {
+        "exact_4x4_energy": -1.3791164822593607,
+        "sampled_4x4_energy": -1.3845,
+        "exact_abs_m": 0.7647123932217013,
+        "sampled_abs_m": 0.7665,
+        "saved_records": 6000
+      }
+    }
+  ]
+}

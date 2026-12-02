@@ -1,0 +1,35 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "hubbard_ed",
+    "title": "Hubbard：二聚体与六点链的电荷代价",
+    "chapter": "30-hubbard-chain",
+    "method": "固定 Nup、Ndown 的费米 Fock 基底精确对角化；二聚体解析式交叉验证。",
+    "parameters": "t=1；二聚体开边界、N=2；六点环 N=5,6,7；U=0,1,2,4,6,8,12。",
+    "reading": "左图比较二聚体精确自旋隙和强耦合 4t²/U；右图比较有限六点链的加减粒子代价与双占据。",
+    "limits": "六点环在 U=0 就有壳层间隔；有限 Δc 不是直接证明无限链 Mott 隙，也不能用二聚体替代整条链。",
+    "order": 7,
+    "directory": "simulations/hubbard",
+    "source": "simulations/hubbard/run.py",
+    "model_source": "simulations/hubbard/model.py",
+    "validation_source": "simulations/hubbard/validate.py",
+    "readme": "simulations/hubbard/README.md",
+    "figures": [
+      "simulations/hubbard/results/20261202_classic_lattice_models/figures/hubbard_dimer_exchange_chain_charge_cost.png",
+      "simulations/hubbard/results/20261202_classic_lattice_models/figures/hubbard_dimer_exchange_chain_charge_cost.svg"
+    ],
+    "data": [
+      "simulations/hubbard/results/20261202_classic_lattice_models/data/hubbard_dimer_exact_exchange_metrics.csv",
+      "simulations/hubbard/results/20261202_classic_lattice_models/data/hubbard_six_site_charge_cost_metrics.csv"
+    ],
+    "manifest": "simulations/hubbard/results/20261202_classic_lattice_models/run_manifest.json",
+    "command": "python simulations/run.py --case hubbard_ed"
+  }
+}

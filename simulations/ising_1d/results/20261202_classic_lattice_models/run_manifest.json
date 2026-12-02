@@ -1,0 +1,35 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "ising_transfer",
+    "title": "一维 Ising：转移矩阵、热容与关联",
+    "chapter": "25-ising-transfer",
+    "method": "2×2 转移矩阵与零场解析热力学；有限 8 点全枚举交叉验证。",
+    "parameters": "J=kB=1；h=0；T=0.3…4；关联距离 r=0…20。",
+    "reading": "左图把能量和热容随温度的变化分开读，右图看关联长度随降温增长；有限温度没有奇异点。",
+    "limits": "展示零场无限链解析结果，不是二维相变，也不把关联长度增长误认为有限温自发磁化。",
+    "order": 0,
+    "directory": "simulations/ising_1d",
+    "source": "simulations/ising_1d/run.py",
+    "model_source": "simulations/ising_1d/model.py",
+    "validation_source": "simulations/ising_1d/validate.py",
+    "readme": "simulations/ising_1d/README.md",
+    "figures": [
+      "simulations/ising_1d/results/20261202_classic_lattice_models/figures/ising_transfer_thermodynamics_correlations.png",
+      "simulations/ising_1d/results/20261202_classic_lattice_models/figures/ising_transfer_thermodynamics_correlations.svg"
+    ],
+    "data": [
+      "simulations/ising_1d/results/20261202_classic_lattice_models/data/ising_1d_thermodynamics_metrics.csv",
+      "simulations/ising_1d/results/20261202_classic_lattice_models/data/ising_1d_correlations_metrics.csv"
+    ],
+    "manifest": "simulations/ising_1d/results/20261202_classic_lattice_models/run_manifest.json",
+    "command": "python simulations/run.py --case ising_transfer"
+  }
+}

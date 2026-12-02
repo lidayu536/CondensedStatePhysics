@@ -1,0 +1,35 @@
+{
+  "reference_date": "2026-12-02",
+  "units": "Dimensionless; J or t and k_B are set to 1 unless noted.",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "case": {
+    "key": "square_lattice",
+    "title": "二维方格：费米面与 van Hove 峰",
+    "chapter": "31-square-lattice",
+    "method": "均匀二维 k 网格能带、等能线与归一化直方图态密度。",
+    "parameters": "t=1；k 网格 512×512；每胞一个无自旋轨道；比较 t′=0 与 0.3；DOS 分箱宽约 0.04。",
+    "reading": "左图颜色表示能量，不同等能线对应不同化学势；右图展示鞍点附近 DOS 峰，次近邻跃迁使峰偏离零能。",
+    "limits": "DOS 峰高依赖网格和分箱，有限图中不是数学无穷；加自旋只改变计数，不改变这个色散形状。",
+    "order": 8,
+    "directory": "simulations/square_lattice",
+    "source": "simulations/square_lattice/run.py",
+    "model_source": "simulations/square_lattice/model.py",
+    "validation_source": "simulations/square_lattice/validate.py",
+    "readme": "simulations/square_lattice/README.md",
+    "figures": [
+      "simulations/square_lattice/results/20261202_classic_lattice_models/figures/square_lattice_fermi_contours_density_of_states.png",
+      "simulations/square_lattice/results/20261202_classic_lattice_models/figures/square_lattice_fermi_contours_density_of_states.svg"
+    ],
+    "data": [
+      "simulations/square_lattice/results/20261202_classic_lattice_models/data/square_lattice_density_of_states_metrics.csv",
+      "simulations/square_lattice/results/20261202_classic_lattice_models/data/square_lattice_energy_grid_metrics.csv"
+    ],
+    "manifest": "simulations/square_lattice/results/20261202_classic_lattice_models/run_manifest.json",
+    "command": "python simulations/run.py --case square_lattice"
+  }
+}

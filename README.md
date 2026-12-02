@@ -18,7 +18,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - **36 章**：概念解释、模型假设、关键推导、算例、常见误区、章节总结与延伸阅读。
 - **108 道练习**：每题都有折叠提示与参考解答；另有 **36 道选择自测**。
-- **13 个可复现数值实例、15 组教学图像**：PNG 与 SVG、31 个原始数据表、参数、固定种子与科学检查记录。入口为 **models.html**。
+- **14 个可复现数值实例、15 组教学图像**：PNG 与 SVG、31 个原始数据表、参数、固定种子与科学检查记录。入口为 **models.html**。
 - **6 个交互实验**：紧束缚能带、单原子链声子、费米分布、Landau 自由能、SSH 色散与绕行、有限链衍射。
 - **57 个中英术语、30 条公式速查**，附常用符号、单位和适用条件。
 - **12 周主线加 6—8 周模型专题建议路线**与 **3 个综合项目**，可按基础调整进度。
@@ -41,7 +41,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 修改与重建
 
-源文件与生成页面都纳入 Git，便于直接阅读并追踪修改：
+源文件与生成页面都纳入 Git，便于直接阅读并追踪修改。各主要目录与每个模型均有 README，维护入口见 [docs/README.md](docs/README.md)：
 
 ```text
 course/                中文课程源文件（Python 中的结构化 HTML / LaTeX）
@@ -58,7 +58,11 @@ reference.html         概念、符号、公式
 labs.html              交互实验
 models.html            经典模型、仿真图像与复现入口
 simulations/           模型、绘图、验证、环境与运行清单
-simulations/results/   带日期和内容说明的图像与原始数据
+simulations/<model>/   每个模型的定义、运行、验证与 README
+simulations/<model>/results/  模型按日期归档的图像与数据
+simulations/common/    多模型共用算法与输出约定
+docs/README.md         文件归属与维护入口
+test-results/          本地检查截图与临时诊断
 resources.html         原始参考资料和范围说明
 book.html              整本连续阅读，可打印为 PDF
 ```
@@ -84,7 +88,7 @@ npm run check:simulations
 npm run build
 ```
 
-只运行一例可用 `python simulations/run.py --case ssh_open`。详细参数、模型约定、随机种子、Monte Carlo 误差与计算限制见 [simulations/README.md](simulations/README.md)。常规 HTML 构建与快速检查仍只使用 Python 标准库，不会自动重新运行仿真。
+只运行一个模型可用 `python simulations/run.py --model ssh`；已有 `--case ssh_open` 写法继续可用。详细参数、模型约定、随机种子、Monte Carlo 误差与计算限制见 [simulations/README.md](simulations/README.md)。常规 HTML 构建与快速检查仍只使用 Python 标准库，不会自动重新运行仿真。
 
 ## 检查
 
@@ -126,7 +130,7 @@ KaTeX 0.19.1 及随附字体按 MIT 许可证分发，许可证保存在 `assets
 - 43 个 HTML 页面及全部本地资源、页面链接和锚点完整性检查。
 - 全部 LaTeX 公式构建时严格排版，包含可访问的 MathML；读取时无外部脚本或字体依赖。
 - 六个交互模型的解析极限、对称性、归一化、带隙与部分 SI 数值算例检查。
-- 13 个实际运行的经典模型实例与 10 组独立科学验证，包含 Ising 全枚举、有限 JW、XX 自由极限、Hubbard 二聚体、BdG 粒子空穴对称、Chern 规范及网格和 Monte Carlo 小系统基准。
+- 14 个实际运行的经典模型实例与 15 组模型及输出验证，包含 Ising 全枚举、有限 JW、XX 自由极限、Hubbard 二聚体、BdG 粒子空穴对称、Chern 规范及网格和 Monte Carlo 小系统基准。
 - 1440×1000 桌面及 390×844 手机布局、搜索、测验、折叠解答、学习进度、主题、菜单和整本打印样式检查。
 - 浏览器设置为断网后，以 `file://` 加载正文、公式、搜索和交互图。
 

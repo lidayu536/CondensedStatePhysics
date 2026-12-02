@@ -1,0 +1,14 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "蜂窝模型：Dirac 锥与子格质量",
+      "model": "graphene",
+      "passed": true,
+      "metrics": {
+        "Dirac_cut_slope": 1.49999962473224
+      }
+    }
+  ]
+}

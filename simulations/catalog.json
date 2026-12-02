@@ -16,14 +16,21 @@
       "parameters": "J=kB=1；h=0；T=0.3…4；关联距离 r=0…20。",
       "reading": "左图把能量和热容随温度的变化分开读，右图看关联长度随降温增长；有限温度没有奇异点。",
       "limits": "展示零场无限链解析结果，不是二维相变，也不把关联长度增长误认为有限温自发磁化。",
+      "order": 0,
+      "directory": "simulations/ising_1d",
+      "source": "simulations/ising_1d/run.py",
+      "model_source": "simulations/ising_1d/model.py",
+      "validation_source": "simulations/ising_1d/validate.py",
+      "readme": "simulations/ising_1d/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/ising_transfer_thermodynamics_correlations.png",
-        "simulations/results/20261202_classic_lattice_models/figures/ising_transfer_thermodynamics_correlations.svg"
+        "simulations/ising_1d/results/20261202_classic_lattice_models/figures/ising_transfer_thermodynamics_correlations.png",
+        "simulations/ising_1d/results/20261202_classic_lattice_models/figures/ising_transfer_thermodynamics_correlations.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/ising_1d_thermodynamics_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/ising_1d_correlations_metrics.csv"
+        "simulations/ising_1d/results/20261202_classic_lattice_models/data/ising_1d_thermodynamics_metrics.csv",
+        "simulations/ising_1d/results/20261202_classic_lattice_models/data/ising_1d_correlations_metrics.csv"
       ],
+      "manifest": "simulations/ising_1d/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case ising_transfer"
     },
     {
@@ -34,36 +41,71 @@
       "parameters": "Pauli 约定；J=1；周期 L=6,8,10；h/J=0.2…1.8。",
       "reading": "左图区分最低双态劈裂与更高激发；右图展示横向场极化。虚线 g=1 是无限链临界参考，不是有限链奇点。",
       "limits": "有序侧 E1−E0 可来自对称态双重态劈裂，不能当作体准粒子能隙；有限 L 只展示前兆。",
+      "order": 1,
+      "directory": "simulations/tfim",
+      "source": "simulations/tfim/run.py",
+      "model_source": "simulations/tfim/model.py",
+      "validation_source": "simulations/tfim/validate.py",
+      "readme": "simulations/tfim/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/transverse_ising_gaps_polarization.png",
-        "simulations/results/20261202_classic_lattice_models/figures/transverse_ising_gaps_polarization.svg"
+        "simulations/tfim/results/20261202_classic_lattice_models/figures/transverse_ising_gaps_polarization.png",
+        "simulations/tfim/results/20261202_classic_lattice_models/figures/transverse_ising_gaps_polarization.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/transverse_ising_finite_size_metrics.csv"
+        "simulations/tfim/results/20261202_classic_lattice_models/data/transverse_ising_finite_size_metrics.csv"
       ],
+      "manifest": "simulations/tfim/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case tfim_ed"
     },
     {
       "key": "xxz_ed",
-      "title": "XXZ 与 XY：自旋关联和自由配对映射",
+      "title": "XXZ：基态能量与自旋关联",
       "chapter": "27-spin-chains",
-      "method": "XXZ 在总 Sz=0 扇区稀疏对角化；XY 用完整自旋矩阵与等价开放 BdG 矩阵交叉核对。",
-      "parameters": "S=σ/2、J=1；XXZ 周期 L=8,10、Δ=−0.8…2；XY 开放 L=8,24、h=0.3、γ=0…1。",
-      "reading": "XXZ 图左侧跟随基态能量，右侧交错符号反映反铁磁关联；另一组 XY 图对比体准粒子色散和独立自旋/BdG 计算的基态能量。",
-      "limits": "XXZ 只求一个磁化扇区，不扫描 Δ<−1 的铁磁基态；XY 不守恒 Sz，使用完整基底。两种各向异性 Δ 与 γ 不能混同。",
+      "method": "在总 Sz=0 扇区构造稀疏矩阵并精确对角化。",
+      "parameters": "S=σ/2、J=1；周期 L=8,10；Δ=−0.8…2。",
+      "reading": "左图跟随基态能量，右图关联函数的交错符号反映反铁磁关联。",
+      "limits": "只求一个磁化扇区，不扫描 Δ<−1 的铁磁基态；有限链的关联不等于无限链的长程序。",
+      "order": 2,
+      "directory": "simulations/xxz",
+      "source": "simulations/xxz/run.py",
+      "model_source": "simulations/xxz/model.py",
+      "validation_source": "simulations/xxz/validate.py",
+      "readme": "simulations/xxz/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/xxz_energy_spin_correlations.png",
-        "simulations/results/20261202_classic_lattice_models/figures/xxz_energy_spin_correlations.svg",
-        "simulations/results/20261202_classic_lattice_models/figures/xy_anisotropy_bands_spin_bdg_comparison.png",
-        "simulations/results/20261202_classic_lattice_models/figures/xy_anisotropy_bands_spin_bdg_comparison.svg"
+        "simulations/xxz/results/20261202_classic_lattice_models/figures/xxz_energy_spin_correlations.png",
+        "simulations/xxz/results/20261202_classic_lattice_models/figures/xxz_energy_spin_correlations.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/xxz_ground_state_scan_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/xxz_spin_correlations_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/xy_anisotropy_quasiparticle_bands_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/xy_spin_bdg_ground_energy_metrics.csv"
+        "simulations/xxz/results/20261202_classic_lattice_models/data/xxz_ground_state_scan_metrics.csv",
+        "simulations/xxz/results/20261202_classic_lattice_models/data/xxz_spin_correlations_metrics.csv"
       ],
+      "manifest": "simulations/xxz/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case xxz_ed"
+    },
+    {
+      "key": "xy_chain",
+      "title": "XY 链：自旋矩阵与自由配对映射",
+      "chapter": "27-spin-chains",
+      "method": "完整自旋基底与开放链 BdG 分别对角化，交叉核对基态能量。",
+      "parameters": "S=σ/2、J=1；开放 L=8,24；h=0.3、γ=0…1。",
+      "reading": "左图比较 XX 极限与 XY 配对各向异性的准粒子色散；右图实线为 BdG 基态能量，圆点为独立八点自旋对角化。",
+      "limits": "XY 不守恒总 Sz，不能使用 XXZ 的固定磁化扇区；图中的 γ 是平面各向异性，区别于 XXZ 的 Δ。",
+      "order": 3,
+      "directory": "simulations/xy_chain",
+      "source": "simulations/xy_chain/run.py",
+      "model_source": "simulations/xy_chain/model.py",
+      "validation_source": "simulations/xy_chain/validate.py",
+      "readme": "simulations/xy_chain/README.md",
+      "figures": [
+        "simulations/xy_chain/results/20261202_classic_lattice_models/figures/xy_anisotropy_bands_spin_bdg_comparison.png",
+        "simulations/xy_chain/results/20261202_classic_lattice_models/figures/xy_anisotropy_bands_spin_bdg_comparison.svg"
+      ],
+      "data": [
+        "simulations/xy_chain/results/20261202_classic_lattice_models/data/xy_anisotropy_quasiparticle_bands_metrics.csv",
+        "simulations/xy_chain/results/20261202_classic_lattice_models/data/xy_spin_bdg_ground_energy_metrics.csv"
+      ],
+      "manifest": "simulations/xy_chain/results/20261202_classic_lattice_models/run_manifest.json",
+      "command": "python simulations/run.py --case xy_chain"
     },
     {
       "key": "ssh_open",
@@ -73,14 +115,21 @@
       "parameters": "t2=1；t1/t2=0.2…1.8；48 个无自旋轨道；无交错势。",
       "reading": "左图中间隙内的分支在弱胞内键侧出现；右图比较最靠近零能的两态子空间密度，避免简并态基底任意性。",
       "limits": "固定截断 A1−B1…AN−BN；色彩只标边缘权重；小非零劈裂不是拓扑相消失的证据。",
+      "order": 4,
+      "directory": "simulations/ssh",
+      "source": "simulations/ssh/run.py",
+      "model_source": "simulations/ssh/model.py",
+      "validation_source": "simulations/ssh/validate.py",
+      "readme": "simulations/ssh/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/ssh_open_spectrum_boundary_density.png",
-        "simulations/results/20261202_classic_lattice_models/figures/ssh_open_spectrum_boundary_density.svg"
+        "simulations/ssh/results/20261202_classic_lattice_models/figures/ssh_open_spectrum_boundary_density.png",
+        "simulations/ssh/results/20261202_classic_lattice_models/figures/ssh_open_spectrum_boundary_density.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/ssh_open_spectrum_edge_weight_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/ssh_near_zero_subspace_density_metrics.csv"
+        "simulations/ssh/results/20261202_classic_lattice_models/data/ssh_open_spectrum_edge_weight_metrics.csv",
+        "simulations/ssh/results/20261202_classic_lattice_models/data/ssh_near_zero_subspace_density_metrics.csv"
       ],
+      "manifest": "simulations/ssh/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case ssh_open"
     },
     {
@@ -91,14 +140,21 @@
       "parameters": "t=1；开链 L=64,128,256；W=0,0.5,1,2,4,6；wj 均匀分布于 [−W/2,W/2]；种子 41000+1000L+100W+sample。",
       "reading": "左图是单个样本带中心附近态的对数概率；右图是带中心附近 8 个态的平均 IPR，再对样本平均。误差条为样本均值标准误。",
       "limits": "有限尺寸和有限样本仅展示局域化趋势，不从这张图拟合普遍临界点或声称发现一维金属相。左图概率在 10⁻¹⁶ 处设置显示下限，CSV 中保留未裁剪数值。",
+      "order": 5,
+      "directory": "simulations/anderson_1d",
+      "source": "simulations/anderson_1d/run.py",
+      "model_source": "simulations/anderson_1d/model.py",
+      "validation_source": "simulations/anderson_1d/validate.py",
+      "readme": "simulations/anderson_1d/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/anderson_wavefunctions_ipr_size_scaling.png",
-        "simulations/results/20261202_classic_lattice_models/figures/anderson_wavefunctions_ipr_size_scaling.svg"
+        "simulations/anderson_1d/results/20261202_classic_lattice_models/figures/anderson_wavefunctions_ipr_size_scaling.png",
+        "simulations/anderson_1d/results/20261202_classic_lattice_models/figures/anderson_wavefunctions_ipr_size_scaling.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/anderson_sample_wavefunctions_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/anderson_ipr_disorder_samples_metrics.csv"
+        "simulations/anderson_1d/results/20261202_classic_lattice_models/data/anderson_sample_wavefunctions_metrics.csv",
+        "simulations/anderson_1d/results/20261202_classic_lattice_models/data/anderson_ipr_disorder_samples_metrics.csv"
       ],
+      "manifest": "simulations/anderson_1d/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case anderson_1d"
     },
     {
@@ -109,14 +165,21 @@
       "parameters": "L=48；t=1；Δ=0.7；μ=−3…3；Nambu 顺序为全部粒子分量后接全部空穴分量。",
       "reading": "左图看到 |μ|<2 区间的近零能态，右图比较近零子空间在两端与平庸区中的分布。",
       "limits": "BdG 的正负能量是冗余表示，不是两倍的独立粒子数；端模的存在不自动意味着可容错的实际器件。",
+      "order": 6,
+      "directory": "simulations/kitaev",
+      "source": "simulations/kitaev/run.py",
+      "model_source": "simulations/kitaev/model.py",
+      "validation_source": "simulations/kitaev/validate.py",
+      "readme": "simulations/kitaev/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/kitaev_bdg_spectrum_majorana_boundary_density.png",
-        "simulations/results/20261202_classic_lattice_models/figures/kitaev_bdg_spectrum_majorana_boundary_density.svg"
+        "simulations/kitaev/results/20261202_classic_lattice_models/figures/kitaev_bdg_spectrum_majorana_boundary_density.png",
+        "simulations/kitaev/results/20261202_classic_lattice_models/figures/kitaev_bdg_spectrum_majorana_boundary_density.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/kitaev_bdg_spectrum_edge_weight_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/kitaev_near_zero_spatial_density_metrics.csv"
+        "simulations/kitaev/results/20261202_classic_lattice_models/data/kitaev_bdg_spectrum_edge_weight_metrics.csv",
+        "simulations/kitaev/results/20261202_classic_lattice_models/data/kitaev_near_zero_spatial_density_metrics.csv"
       ],
+      "manifest": "simulations/kitaev/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case kitaev_bdg"
     },
     {
@@ -127,14 +190,21 @@
       "parameters": "t=1；二聚体开边界、N=2；六点环 N=5,6,7；U=0,1,2,4,6,8,12。",
       "reading": "左图比较二聚体精确自旋隙和强耦合 4t²/U；右图比较有限六点链的加减粒子代价与双占据。",
       "limits": "六点环在 U=0 就有壳层间隔；有限 Δc 不是直接证明无限链 Mott 隙，也不能用二聚体替代整条链。",
+      "order": 7,
+      "directory": "simulations/hubbard",
+      "source": "simulations/hubbard/run.py",
+      "model_source": "simulations/hubbard/model.py",
+      "validation_source": "simulations/hubbard/validate.py",
+      "readme": "simulations/hubbard/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/hubbard_dimer_exchange_chain_charge_cost.png",
-        "simulations/results/20261202_classic_lattice_models/figures/hubbard_dimer_exchange_chain_charge_cost.svg"
+        "simulations/hubbard/results/20261202_classic_lattice_models/figures/hubbard_dimer_exchange_chain_charge_cost.png",
+        "simulations/hubbard/results/20261202_classic_lattice_models/figures/hubbard_dimer_exchange_chain_charge_cost.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/hubbard_dimer_exact_exchange_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/hubbard_six_site_charge_cost_metrics.csv"
+        "simulations/hubbard/results/20261202_classic_lattice_models/data/hubbard_dimer_exact_exchange_metrics.csv",
+        "simulations/hubbard/results/20261202_classic_lattice_models/data/hubbard_six_site_charge_cost_metrics.csv"
       ],
+      "manifest": "simulations/hubbard/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case hubbard_ed"
     },
     {
@@ -145,14 +215,21 @@
       "parameters": "t=1；k 网格 512×512；每胞一个无自旋轨道；比较 t′=0 与 0.3；DOS 分箱宽约 0.04。",
       "reading": "左图颜色表示能量，不同等能线对应不同化学势；右图展示鞍点附近 DOS 峰，次近邻跃迁使峰偏离零能。",
       "limits": "DOS 峰高依赖网格和分箱，有限图中不是数学无穷；加自旋只改变计数，不改变这个色散形状。",
+      "order": 8,
+      "directory": "simulations/square_lattice",
+      "source": "simulations/square_lattice/run.py",
+      "model_source": "simulations/square_lattice/model.py",
+      "validation_source": "simulations/square_lattice/validate.py",
+      "readme": "simulations/square_lattice/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/square_lattice_fermi_contours_density_of_states.png",
-        "simulations/results/20261202_classic_lattice_models/figures/square_lattice_fermi_contours_density_of_states.svg"
+        "simulations/square_lattice/results/20261202_classic_lattice_models/figures/square_lattice_fermi_contours_density_of_states.png",
+        "simulations/square_lattice/results/20261202_classic_lattice_models/figures/square_lattice_fermi_contours_density_of_states.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/square_lattice_density_of_states_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/square_lattice_energy_grid_metrics.csv"
+        "simulations/square_lattice/results/20261202_classic_lattice_models/data/square_lattice_density_of_states_metrics.csv",
+        "simulations/square_lattice/results/20261202_classic_lattice_models/data/square_lattice_energy_grid_metrics.csv"
       ],
+      "manifest": "simulations/square_lattice/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case square_lattice"
     },
     {
@@ -163,14 +240,21 @@
       "parameters": "最近邻距离 aCC=1、t=1；Γ→K→M→Γ；比较子格质量 m=0 与 0.3。",
       "reading": "左图看 K 点的线性交叉和质量开隙；右图用数值切线与 3t/2 的 Dirac 斜率核对。",
       "limits": "只含单层、无自旋最近邻轨道；没有把完整材料、zigzag/armchair 边缘或自旋轨道效应纳入。",
+      "order": 9,
+      "directory": "simulations/graphene",
+      "source": "simulations/graphene/run.py",
+      "model_source": "simulations/graphene/model.py",
+      "validation_source": "simulations/graphene/validate.py",
+      "readme": "simulations/graphene/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/graphene_bands_dirac_cone_mass_gap.png",
-        "simulations/results/20261202_classic_lattice_models/figures/graphene_bands_dirac_cone_mass_gap.svg"
+        "simulations/graphene/results/20261202_classic_lattice_models/figures/graphene_bands_dirac_cone_mass_gap.png",
+        "simulations/graphene/results/20261202_classic_lattice_models/figures/graphene_bands_dirac_cone_mass_gap.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/graphene_high_symmetry_bands_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/graphene_dirac_velocity_cut_metrics.csv"
+        "simulations/graphene/results/20261202_classic_lattice_models/data/graphene_high_symmetry_bands_metrics.csv",
+        "simulations/graphene/results/20261202_classic_lattice_models/data/graphene_dirac_velocity_cut_metrics.csv"
       ],
+      "manifest": "simulations/graphene/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case graphene"
     },
     {
@@ -181,17 +265,24 @@
       "parameters": "J=kB=1；L=12,24；10 个温度；每链热化 800 sweep，再测量 1600 sweep、每 4 sweep 记录；分块 20 个记录；3 个固定种子。",
       "reading": "磁化绝对值在临界区随尺寸平滑变化，比热出现有限峰；构型图展示低温磁畴、中间临界纹理与高温无序。",
       "limits": "有限网格无真正非解析相变；误差条是有限采样估计，临界慢化可能使其偏小，不能用两种尺寸和短链精确拟合 Tc 或临界指数。",
+      "order": 10,
+      "directory": "simulations/ising_2d",
+      "source": "simulations/ising_2d/run.py",
+      "model_source": "simulations/ising_2d/model.py",
+      "validation_source": "simulations/ising_2d/validate.py",
+      "readme": "simulations/ising_2d/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/ising_2d_magnetization_heat_capacity.png",
-        "simulations/results/20261202_classic_lattice_models/figures/ising_2d_magnetization_heat_capacity.svg",
-        "simulations/results/20261202_classic_lattice_models/figures/ising_2d_spin_snapshots_temperature.png",
-        "simulations/results/20261202_classic_lattice_models/figures/ising_2d_spin_snapshots_temperature.svg"
+        "simulations/ising_2d/results/20261202_classic_lattice_models/figures/ising_2d_magnetization_heat_capacity.png",
+        "simulations/ising_2d/results/20261202_classic_lattice_models/figures/ising_2d_magnetization_heat_capacity.svg",
+        "simulations/ising_2d/results/20261202_classic_lattice_models/figures/ising_2d_spin_snapshots_temperature.png",
+        "simulations/ising_2d/results/20261202_classic_lattice_models/figures/ising_2d_spin_snapshots_temperature.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/ising_2d_monte_carlo_observables_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/ising_2d_monte_carlo_samples_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/ising_2d_spin_configuration_snapshots_metrics.csv"
+        "simulations/ising_2d/results/20261202_classic_lattice_models/data/ising_2d_monte_carlo_observables_metrics.csv",
+        "simulations/ising_2d/results/20261202_classic_lattice_models/data/ising_2d_monte_carlo_samples_metrics.csv",
+        "simulations/ising_2d/results/20261202_classic_lattice_models/data/ising_2d_spin_configuration_snapshots_metrics.csv"
       ],
+      "manifest": "simulations/ising_2d/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case ising_2d_mc"
     },
     {
@@ -202,15 +293,22 @@
       "parameters": "J=1；开放边界；涡旋对放在半整数坐标；单涡旋 L=16…128。",
       "reading": "左图箭头是自旋方向，圆圈标出由相位绕行算出的正负涡旋；右图对比能量与 lnL 的近线性关系。",
       "limits": "这是指定构型的能量计算，不是热平衡 Monte Carlo；它解释 BKT 的能熵竞争，不从这些静态图确定 TBKT。",
+      "order": 11,
+      "directory": "simulations/xy_2d",
+      "source": "simulations/xy_2d/run.py",
+      "model_source": "simulations/xy_2d/model.py",
+      "validation_source": "simulations/xy_2d/validate.py",
+      "readme": "simulations/xy_2d/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/xy_vortex_pair_logarithmic_energy.png",
-        "simulations/results/20261202_classic_lattice_models/figures/xy_vortex_pair_logarithmic_energy.svg"
+        "simulations/xy_2d/results/20261202_classic_lattice_models/figures/xy_vortex_pair_logarithmic_energy.png",
+        "simulations/xy_2d/results/20261202_classic_lattice_models/figures/xy_vortex_pair_logarithmic_energy.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/xy_single_vortex_energy_size_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/xy_vortex_pair_phase_field_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/xy_vortex_pair_plaquette_charge_metrics.csv"
+        "simulations/xy_2d/results/20261202_classic_lattice_models/data/xy_single_vortex_energy_size_metrics.csv",
+        "simulations/xy_2d/results/20261202_classic_lattice_models/data/xy_vortex_pair_phase_field_metrics.csv",
+        "simulations/xy_2d/results/20261202_classic_lattice_models/data/xy_vortex_pair_plaquette_charge_metrics.csv"
       ],
+      "manifest": "simulations/xy_2d/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case xy_vortices"
     },
     {
@@ -221,15 +319,22 @@
       "parameters": "H=sin kx σx+sin ky σy+(m+cos kx+cos ky)σz；C 网格 31 与 51；条带宽 24。",
       "reading": "相图中的整数由本征态重叠计算；曲率图说明拓扑信息分布在哪里；开放条带中的高边缘权重分支连接体带。",
       "limits": "约定 A=i⟨u|∂u⟩、kx/ky 正向；m=−2,0,2 处能隙闭合，C 未定义，明确不在这些点硬算整数。",
+      "order": 12,
+      "directory": "simulations/qwz",
+      "source": "simulations/qwz/run.py",
+      "model_source": "simulations/qwz/model.py",
+      "validation_source": "simulations/qwz/validate.py",
+      "readme": "simulations/qwz/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/qwz_chern_curvature_strip_edge_spectrum.png",
-        "simulations/results/20261202_classic_lattice_models/figures/qwz_chern_curvature_strip_edge_spectrum.svg"
+        "simulations/qwz/results/20261202_classic_lattice_models/figures/qwz_chern_curvature_strip_edge_spectrum.png",
+        "simulations/qwz/results/20261202_classic_lattice_models/figures/qwz_chern_curvature_strip_edge_spectrum.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/qwz_chern_mass_scan_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/qwz_lower_band_berry_curvature_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/qwz_strip_spectrum_edge_weight_metrics.csv"
+        "simulations/qwz/results/20261202_classic_lattice_models/data/qwz_chern_mass_scan_metrics.csv",
+        "simulations/qwz/results/20261202_classic_lattice_models/data/qwz_lower_band_berry_curvature_metrics.csv",
+        "simulations/qwz/results/20261202_classic_lattice_models/data/qwz_strip_spectrum_edge_weight_metrics.csv"
       ],
+      "manifest": "simulations/qwz/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case qwz_chern"
     },
     {
@@ -240,15 +345,22 @@
       "parameters": "t1=1、t2=0.15；φ=π/2 时扫描子格势 M；C 网格 39 与 63，均为 3 的倍数以包含 K 点。",
       "reading": "左图是谷质量给出的相图，标记是独立本征态计算；右图比较质量变号、直接隙闭合与数值 Chern 的改变。",
       "limits": "相图颜色来自解析谷质量判据，标记和右图离散点才是数值 Chern；d0 在 φ=π/2 为零，符号由本教程明确的次近邻方向与 Berry 约定固定。",
+      "order": 13,
+      "directory": "simulations/haldane",
+      "source": "simulations/haldane/run.py",
+      "model_source": "simulations/haldane/model.py",
+      "validation_source": "simulations/haldane/validate.py",
+      "readme": "simulations/haldane/README.md",
       "figures": [
-        "simulations/results/20261202_classic_lattice_models/figures/haldane_valley_mass_chern_phase_diagram.png",
-        "simulations/results/20261202_classic_lattice_models/figures/haldane_valley_mass_chern_phase_diagram.svg"
+        "simulations/haldane/results/20261202_classic_lattice_models/figures/haldane_valley_mass_chern_phase_diagram.png",
+        "simulations/haldane/results/20261202_classic_lattice_models/figures/haldane_valley_mass_chern_phase_diagram.svg"
       ],
       "data": [
-        "simulations/results/20261202_classic_lattice_models/data/haldane_chern_sublattice_mass_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/haldane_chern_phase_checks_metrics.csv",
-        "simulations/results/20261202_classic_lattice_models/data/haldane_valley_mass_phase_map_metrics.csv"
+        "simulations/haldane/results/20261202_classic_lattice_models/data/haldane_chern_sublattice_mass_metrics.csv",
+        "simulations/haldane/results/20261202_classic_lattice_models/data/haldane_chern_phase_checks_metrics.csv",
+        "simulations/haldane/results/20261202_classic_lattice_models/data/haldane_valley_mass_phase_map_metrics.csv"
       ],
+      "manifest": "simulations/haldane/results/20261202_classic_lattice_models/run_manifest.json",
       "command": "python simulations/run.py --case haldane_chern"
     }
   ]

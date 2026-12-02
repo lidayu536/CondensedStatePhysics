@@ -1,0 +1,14 @@
+{
+  "reference_date": "2026-12-02",
+  "passed": true,
+  "checks": [
+    {
+      "name": "XY 链：自旋矩阵与自由配对映射",
+      "model": "xy_chain",
+      "passed": true,
+      "metrics": {
+        "XY_full_spectrum_spin_BdG_error": 2.1094237467877974e-15
+      }
+    }
+  ]
+}
