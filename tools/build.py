@@ -90,7 +90,8 @@ def labs():
 def write(path,text):
     target=ROOT/path
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(text,encoding='utf-8')
+    with target.open('w',encoding='utf-8',newline='\n') as handle:
+        handle.write(text)
 
 def build():
     assert len(CHAPTERS)==25

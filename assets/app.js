@@ -83,7 +83,8 @@
     svg.innerHTML=text;
   }
   function drawSSH(svg,t1,t2){
-    const X=v=>42+(v+2.2)/6.5*285,Y=v=>245-(v+2.2)/4.4*210;
+    // Equal units on both axes preserve the circular d-vector trajectory.
+    const X=v=>120+48*v,Y=v=>150-48*v;
     const points=P.samples(k=>0,-pi,pi,201).map(([k])=>[t1+t2*Math.cos(k),t2*Math.sin(k)]);
     const d=points.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(2)+' '+Y(y).toFixed(2)).join(' ');
     svg.innerHTML=`<path d="M32 ${Y(0)}H340M${X(0)} 25V255" class="plot-axis"/><path d="${d}Z" class="plot-curve"/><circle cx="${X(0)}" cy="${Y(0)}" r="4" fill="var(--ink)"/><text x="${X(0)-8}" y="${Y(0)+20}" class="plot-label">0</text><text x="330" y="${Y(0)-10}" class="plot-label">dx</text><text x="${X(0)+8}" y="30" class="plot-label">dy</text><text x="180" y="288" text-anchor="middle" class="plot-label">固定晶胞约定的 d 平面轨迹</text>`;
