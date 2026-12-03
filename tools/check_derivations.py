@@ -9,6 +9,7 @@ import cmath
 import json
 import math
 import sys
+from html.parser import HTMLParser
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -19,11 +20,22 @@ from course.derivations.reference import REFERENCE_TARGETS
 from course.supplements import FORMULAS
 from tools.derivations import origin_inventory,DISPLAY
 
+class InlinePositions(HTMLParser):
+    def __init__(self):
+        super().__init__();self.sections=[];self.cards=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='section':self.sections.append(a.get('id'))
+        if tag=='details' and a.get('class')=='derivation-card':
+            self.cards.append((self.sections[-1] if self.sections else None,a))
+    def handle_endtag(self,tag):
+        if tag=='section':self.sections.pop()
 
 def coverage():
     slugs={c['slug'] for c in CHAPTERS}
     assert set(DERIVATIONS)==set(BINDINGS)==slugs
-    units=steps=formulas=sections=0
+    units=steps=formulas=sections=instances=0
+    inventory=origin_inventory()
     for c in CHAPTERS:
         slug=c['slug'];ds=DERIVATIONS[slug];b=BINDINGS[slug]
         assert len(b['sections'])==len(c['sections']),slug
@@ -44,12 +56,18 @@ def coverage():
             steps+=len(d['steps']);units+=1
         text=(ROOT/'chapters'/f'{slug}.html').read_text(encoding='utf-8')
         blocks=sum(len(DISPLAY.findall(t)) for _,t in c['sections'])+len(DISPLAY.findall(c['example'][1]))
-        expected=blocks+len(c['sections'])+1
-        assert text.count('class="derivation-source"')==expected,(slug,'unlinked source')
-        assert text.count('class="derivation-card"')==len(ds)
+        expected=[(row['section'],item) for row in inventory['sections'] if row['chapter']==slug for group in row['inline'] for item in group['units']]
+        positions=InlinePositions();positions.feed(text)
+        assert 'class="derivation-gallery"' not in text,(slug,'chapter-end gallery')
+        assert len(positions.cards)==len(expected),(slug,'missing inline cards')
+        for (owner,attrs),(section,item) in zip(positions.cards,expected):
+            wanted='example' if section=='example' else f'section-{section}'
+            assert owner==wanted,(slug,attrs['id'],'card outside its result section')
+            assert attrs['id']==item['anchor'] and attrs['data-derivation-unit']==item['key']
+        assert text.count('data-derivation-primary="true"')==len(ds)
         for key in ds:
             assert f'id="derive-{key}"' in text
-        formulas+=blocks;sections+=len(c['sections'])+1
+        formulas+=blocks;sections+=len(c['sections'])+1;instances+=len(expected)
     assert set(REFERENCE_TARGETS)=={t for t,_,_,_ in FORMULAS}
     ref=(ROOT/'reference.html').read_text(encoding='utf-8')
     for title,_,_,slug in FORMULAS:
@@ -57,11 +75,13 @@ def coverage():
         assert key in DERIVATIONS[slug]
         assert f'chapters/{slug}.html#derive-{key}' in ref
     book=(ROOT/'book.html').read_text(encoding='utf-8')
-    assert book.count('class="derivation-card"')==units
+    assert book.count('class="derivation-card"')==instances
+    assert book.count('data-derivation-primary="true"')==units
+    assert 'class="derivation-gallery"' not in book
     for slug,ds in DERIVATIONS.items():
         for key in ds:assert f'id="{slug}-derive-{key}"' in book
-    assert json.loads((ROOT/'docs/formula-origins.json').read_text(encoding='utf-8'))==origin_inventory()
-    print(f'PASS: {units} derivations, {steps} authored steps, {sections} sections/examples, {formulas} displayed source formulas, {len(FORMULAS)} exact reference links and complete book coverage.')
+    assert json.loads((ROOT/'docs/formula-origins.json').read_text(encoding='utf-8'))==inventory
+    print(f'PASS: {units} unique derivations, {steps} authored steps, {instances} in-place cards in {sections} sections/examples, {formulas} displayed source formulas, {len(FORMULAS)} exact reference links and complete inline book coverage.')
 
 
 def integrate(f,a,b,n=16000):

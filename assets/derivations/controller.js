@@ -27,15 +27,16 @@
     states.set(card,{state,paint});
     paint();
   });
-  document.querySelectorAll('.derivation-gallery').forEach(gallery=>{
-    gallery.querySelector('.derivation-gallery-tools').hidden=false;
-    gallery.querySelector('[data-derive-expand]').addEventListener('click',()=>{
-      gallery.querySelectorAll('.derivation-card').forEach(card=>{
+  document.querySelectorAll('.derivation-toolbar').forEach(toolbar=>{
+    const chapter=toolbar.closest('.lesson, .book-chapter');
+    toolbar.querySelector('.derivation-controls').hidden=false;
+    toolbar.querySelector('[data-derive-expand]').addEventListener('click',()=>{
+      chapter.querySelectorAll('.derivation-card').forEach(card=>{
         card.open=true;const {state,paint}=states.get(card);state.sequential=false;paint();
       });
     });
-    gallery.querySelector('[data-derive-collapse]').addEventListener('click',()=>{
-      gallery.querySelectorAll('.derivation-card').forEach(card=>{card.open=false;});
+    toolbar.querySelector('[data-derive-collapse]').addEventListener('click',()=>{
+      chapter.querySelectorAll('.derivation-card').forEach(card=>{card.open=false;});
     });
   });
   function revealTarget(){

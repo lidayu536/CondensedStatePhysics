@@ -17,7 +17,7 @@ from course.explorations import INVESTIGATIONS, TASKS_BY_KEY, WORKSHOP_SECTIONS,
 from course.assessments import SOLUTIONS
 from course.derivations import DERIVATIONS,BINDINGS
 from course.derivations.reference import REFERENCE_TARGETS
-from tools.derivations import explained_text,source_links,gallery,index_page,origin_inventory
+from tools.derivations import InlineDerivations,controls,index_page,origin_inventory
 
 esc = html.escape
 TOTAL=len(CHAPTERS)
@@ -112,9 +112,10 @@ def chapter_body(c, number, book=False):
     prefix=slug+'-' if book else ''
     solutions=SOLUTIONS[slug]
     bindings=BINDINGS[slug]
-    sections=''.join(f'<section id="{prefix}section-{i}"><h2>{esc(t)}</h2>{explained_text(slug,text,bindings["sections"][i],prefix)}{source_links(slug,bindings["sections"][i],prefix)}</section>' for i,(t,text) in enumerate(c['sections']))
-    derivations=gallery(slug,prefix,'' if book else '../')
-    example=explained_text(slug,c['example'][1],bindings['example'],prefix)+source_links(slug,bindings['example'],prefix,'算例的依据')
+    inline=InlineDerivations(slug,prefix,'' if book else '../')
+    sections=''.join(f'<section id="{prefix}section-{i}"><h2>{esc(t)}</h2>{inline.explain(text,bindings["sections"][i],i)}</section>' for i,(t,text) in enumerate(c['sections']))
+    derivations=controls(prefix,'' if book else '../')
+    example=inline.explain(c['example'][1],bindings['example'],'example')
     goals=''.join(f'<li>{esc(g)}</li>' for g in c['goals'])
     problems=''.join(f'<div class="exercise"><h3>练习 {j+1} · {esc(q)}</h3><details><summary>一点提示</summary><p>{esc(h)}</p></details><details class="answer"><summary>展开详细解答：思路、推导与检查</summary><p class="solution-conclusion">结论：{esc(a)}</p>{solutions["exercises"][j]}<p class="solution-visual-link"><a href="#{prefix}selftest">结合本章自测图解继续探索</a></p></details></div>' for j,(q,h,a) in enumerate(c['exercises']))
     refs=''.join(f'<li><a href="{REFERENCES[r][1]}" target="_blank" rel="noopener noreferrer">{esc(REFERENCES[r][0])}</a></li>' for r in c['refs'])
@@ -132,7 +133,7 @@ def chapter_body(c, number, book=False):
         sections+=f'<p class="exploration-link"><a href="{"" if book else "../"}explore.html">进入参数探索教程：SSH 完整算例与 14 项逐模型任务 →</a></p>'
     prerequisites=f'<div class="prereq"><strong>先备知识</strong><span>{esc(c["prereq"])}</span></div>'
     heading='h2' if book else 'h1'
-    return f'''<header class="lesson-header"><p class="eyebrow">{PARTS[c['part']][0]} / 第 {number:02} 章</p><{heading}>{c['title']}</{heading}><p class="lead">{c['intro']}</p><div class="lesson-meta"><span>概念 · 推导 · 算例</span><span>3 道练习 + 1 道自测</span></div></header>{prerequisites}<div class="learning-goals"><h2>本章你将学会</h2><ul>{goals}</ul></div>{sections}{derivations}<section class="worked-example" id="{prefix}example"><p class="eyebrow">WORKED EXAMPLE · 算一遍</p><h2>{c['example'][0]}</h2>{example}</section>{lab}{numerical}<section class="pitfalls" id="{prefix}pitfalls"><h2>常见误区</h2><ul>{''.join('<li>'+esc(p)+'</li>' for p in c['pitfalls'])}</ul></section><section id="{prefix}exercises"><h2>停下来，自己做</h2><p class="muted">先独立推理，再展开提示与解答。</p>{problems}</section>{quiz}<aside class="takeaway"><strong>带走这一句</strong><p>{c['takeaway']}</p><a href="#{prefix}derivations">回看本章论证过程</a></aside><section class="chapter-refs" id="{prefix}reading"><h2>继续读什么</h2><p>下面是拓展与核对用的原始课程资料，不是正文的逐句来源。</p><ul>{refs}</ul></section>'''
+    return f'''<header class="lesson-header"><p class="eyebrow">{PARTS[c['part']][0]} / 第 {number:02} 章</p><{heading}>{c['title']}</{heading}><p class="lead">{c['intro']}</p><div class="lesson-meta"><span>概念 · 推导 · 算例</span><span>3 道练习 + 1 道自测</span></div></header>{prerequisites}<div class="learning-goals"><h2>本章你将学会</h2><ul>{goals}</ul></div>{derivations}{sections}<section class="worked-example" id="{prefix}example"><p class="eyebrow">WORKED EXAMPLE · 算一遍</p><h2>{c['example'][0]}</h2>{example}</section>{lab}{numerical}<section class="pitfalls" id="{prefix}pitfalls"><h2>常见误区</h2><ul>{''.join('<li>'+esc(p)+'</li>' for p in c['pitfalls'])}</ul></section><section id="{prefix}exercises"><h2>停下来，自己做</h2><p class="muted">先独立推理，再展开提示与解答。</p>{problems}</section>{quiz}<aside class="takeaway"><strong>带走这一句</strong><p>{c['takeaway']}</p><a href="#{prefix}section-0">回看正文中的推导</a></aside><section class="chapter-refs" id="{prefix}reading"><h2>继续读什么</h2><p>下面是拓展与核对用的原始课程资料，不是正文的逐句来源。</p><ul>{refs}</ul></section>'''
 
 def home():
     lattice='<svg viewBox="0 0 420 340" role="img" aria-labelledby="lattice-title"><title id="lattice-title">方格布拉菲格子：相邻基矢与一个高亮原胞</title><defs><pattern id="grid" x="42" y="42" width="84" height="84" patternUnits="userSpaceOnUse"><path d="M84 0H0V84" fill="none" stroke="currentColor" opacity=".12"/></pattern></defs><rect x="20" y="20" width="378" height="294" fill="url(#grid)"/>'
@@ -195,7 +196,7 @@ def build():
         prev=CHAPTERS[i-1] if i>0 else None
         nxt=CHAPTERS[i+1] if i<len(CHAPTERS)-1 else None
         navigation='<nav class="chapter-pagination" aria-label="章节切换">'+(f'<a href="{prev["slug"]}.html"><small>上一章</small>{prev["title"]}</a>' if prev else '<a href="../index.html"><small>返回</small>课程首页</a>')+(f'<a href="{nxt["slug"]}.html"><small>下一章</small>{nxt["title"]}</a>' if nxt else '<a href="../resources.html"><small>接下来</small>延伸阅读</a>')+'</nav>'
-        body=f'<div class="reading-layout"><article class="lesson">{chapter_body(c,i)}<div class="lesson-completion"><button class="button mark-complete" data-slug="{c["slug"]}" aria-pressed="false">标记已学</button><span class="muted">进度保存在本机浏览器</span></div>{navigation}</article><aside class="page-toc" aria-label="本章目录"><p>本章内容</p>{toc}<a href="#derivations">推导与依据</a><a href="#example">算例</a>{numerical_toc}<a href="#exercises">章末练习</a><a href="#selftest">自测与交互图解</a><button class="text-button print-page" type="button">打印 / 保存 PDF</button></aside></div>'
+        body=f'<div class="reading-layout"><article class="lesson">{chapter_body(c,i)}<div class="lesson-completion"><button class="button mark-complete" data-slug="{c["slug"]}" aria-pressed="false">标记已学</button><span class="muted">进度保存在本机浏览器</span></div>{navigation}</article><aside class="page-toc" aria-label="本章目录"><p>本章内容</p>{toc}<a href="#derivations">正文推导的展开与收起</a><a href="#example">算例</a>{numerical_toc}<a href="#exercises">章末练习</a><a href="#selftest">自测与交互图解</a><button class="text-button print-page" type="button">打印 / 保存 PDF</button></aside></div>'
         write(Path('chapters')/(c['slug']+'.html'),layout(c['title'],c['intro'],body,'../',c['slug']))
     book=f'<div class="page-wrap narrow book"><header><p class="eyebrow">THE COMPLETE PRIMER</p><h1>凝聚态物理理论入门</h1><p class="lead">{TOTAL} 章与参数探索附录连续阅读版，含 {sum(map(len,DERIVATIONS.values()))} 个推导单元、144 道详细解答、36 组自测图解与 14 项逐模型探究。打印时自动展开习题提示、详细解答、图解与任务命令，建议选择 A4 并关闭浏览器页眉页脚。</p><button class="button print-page" type="button">打印 / 保存整本 PDF</button></header>'+''.join('<article class="book-chapter">'+chapter_body(c,i,True)+'</article>' for i,c in enumerate(CHAPTERS))+'<article class="book-chapter">'+exploration_content(book=True)+'</article></div>'
     write('book.html',layout('整本连续阅读',f'凝聚态物理入门全部 {TOTAL} 章，适合打印与连续阅读。',book,current='book'))

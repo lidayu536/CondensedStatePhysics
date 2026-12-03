@@ -10,6 +10,19 @@
       "formulas": [],
       "derivations": [
         "chapters/00-orientation.html#derive-question"
+      ],
+      "inline": [
+        {
+          "location": "section-0-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "question",
+              "anchor": "derive-question",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -19,6 +32,19 @@
       "formulas": [],
       "derivations": [
         "chapters/00-orientation.html#derive-scales"
+      ],
+      "inline": [
+        {
+          "location": "section-1-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "scales",
+              "anchor": "derive-scales",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -28,6 +54,19 @@
       "formulas": [],
       "derivations": [
         "chapters/00-orientation.html#derive-question"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "question",
+              "anchor": "derive-question-at-section-2-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -37,6 +76,19 @@
       "formulas": [],
       "derivations": [
         "chapters/00-orientation.html#derive-question"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-2",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "question",
+              "anchor": "derive-question-at-section-3-paragraph-2",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -48,6 +100,19 @@
       ],
       "derivations": [
         "chapters/00-orientation.html#derive-scales"
+      ],
+      "inline": [
+        {
+          "location": "example-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "scales",
+              "anchor": "derive-scales-at-example-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -59,6 +124,19 @@
       ],
       "derivations": [
         "chapters/01-math.html#derive-eigen"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "eigen",
+              "anchor": "derive-eigen",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -70,6 +148,19 @@
       ],
       "derivations": [
         "chapters/01-math.html#derive-complex"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "complex",
+              "anchor": "derive-complex",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -82,6 +173,30 @@
       ],
       "derivations": [
         "chapters/01-math.html#derive-fourier"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "fourier",
+              "anchor": "derive-fourier",
+              "primary": true
+            }
+          ]
+        },
+        {
+          "location": "section-2-formula-1",
+          "after": "formula",
+          "units": [
+            {
+              "key": "fourier",
+              "anchor": "derive-fourier-at-section-2-formula-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -93,6 +208,19 @@
       ],
       "derivations": [
         "chapters/01-math.html#derive-integral"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "integral",
+              "anchor": "derive-integral",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -104,6 +232,19 @@
       ],
       "derivations": [
         "chapters/01-math.html#derive-eigen"
+      ],
+      "inline": [
+        {
+          "location": "example-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "eigen",
+              "anchor": "derive-eigen-at-example-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -115,6 +256,19 @@
       ],
       "derivations": [
         "chapters/02-quantum.html#derive-postulates"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "postulates",
+              "anchor": "derive-postulates",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -126,6 +280,19 @@
       ],
       "derivations": [
         "chapters/02-quantum.html#derive-oscillator"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "oscillator",
+              "anchor": "derive-oscillator",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -137,6 +304,19 @@
       ],
       "derivations": [
         "chapters/02-quantum.html#derive-mixing"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "mixing",
+              "anchor": "derive-mixing",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -146,6 +326,19 @@
       "formulas": [],
       "derivations": [
         "chapters/02-quantum.html#derive-spin"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "spin",
+              "anchor": "derive-spin",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -155,6 +348,19 @@
       "formulas": [],
       "derivations": [
         "chapters/02-quantum.html#derive-mixing"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "mixing",
+              "anchor": "derive-mixing-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -166,6 +372,19 @@
       ],
       "derivations": [
         "chapters/03-statistics.html#derive-canonical"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "canonical",
+              "anchor": "derive-canonical",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -177,6 +396,19 @@
       ],
       "derivations": [
         "chapters/03-statistics.html#derive-grand"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "grand",
+              "anchor": "derive-grand",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -188,6 +420,19 @@
       ],
       "derivations": [
         "chapters/03-statistics.html#derive-occupation"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "occupation",
+              "anchor": "derive-occupation",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -199,6 +444,19 @@
       ],
       "derivations": [
         "chapters/03-statistics.html#derive-thermal"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "thermal",
+              "anchor": "derive-thermal",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -210,6 +468,19 @@
       ],
       "derivations": [
         "chapters/03-statistics.html#derive-thermal"
+      ],
+      "inline": [
+        {
+          "location": "example-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "thermal",
+              "anchor": "derive-thermal-at-example-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -219,6 +490,19 @@
       "formulas": [],
       "derivations": [
         "chapters/04-crystals.html#derive-binding"
+      ],
+      "inline": [
+        {
+          "location": "section-0-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "binding",
+              "anchor": "derive-binding",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -230,6 +514,19 @@
       ],
       "derivations": [
         "chapters/04-crystals.html#derive-counting"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "counting",
+              "anchor": "derive-counting",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -239,6 +536,19 @@
       "formulas": [],
       "derivations": [
         "chapters/04-crystals.html#derive-counting"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "counting",
+              "anchor": "derive-counting-at-section-2-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -248,6 +558,19 @@
       "formulas": [],
       "derivations": [
         "chapters/04-crystals.html#derive-symmetry"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "symmetry",
+              "anchor": "derive-symmetry",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -257,6 +580,19 @@
       "formulas": [],
       "derivations": [
         "chapters/04-crystals.html#derive-counting"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "counting",
+              "anchor": "derive-counting-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -268,6 +604,19 @@
       ],
       "derivations": [
         "chapters/05-reciprocal.html#derive-dual"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "dual",
+              "anchor": "derive-dual",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -279,6 +628,19 @@
       ],
       "derivations": [
         "chapters/05-reciprocal.html#derive-interference"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "interference",
+              "anchor": "derive-interference",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -290,6 +652,19 @@
       ],
       "derivations": [
         "chapters/05-reciprocal.html#derive-bragg"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "bragg",
+              "anchor": "derive-bragg",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -299,6 +674,19 @@
       "formulas": [],
       "derivations": [
         "chapters/05-reciprocal.html#derive-bragg"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "bragg",
+              "anchor": "derive-bragg-at-section-3-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -308,6 +696,19 @@
       "formulas": [],
       "derivations": [
         "chapters/05-reciprocal.html#derive-interference"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "interference",
+              "anchor": "derive-interference-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -319,6 +720,19 @@
       ],
       "derivations": [
         "chapters/06-vibrations.html#derive-mono"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "mono",
+              "anchor": "derive-mono",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -331,6 +745,19 @@
       ],
       "derivations": [
         "chapters/06-vibrations.html#derive-mono"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "mono",
+              "anchor": "derive-mono-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -342,6 +769,19 @@
       ],
       "derivations": [
         "chapters/06-vibrations.html#derive-diatomic"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "diatomic",
+              "anchor": "derive-diatomic",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -351,6 +791,19 @@
       "formulas": [],
       "derivations": [
         "chapters/06-vibrations.html#derive-modes"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "modes",
+              "anchor": "derive-modes",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -360,6 +813,19 @@
       "formulas": [],
       "derivations": [
         "chapters/06-vibrations.html#derive-mono"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "mono",
+              "anchor": "derive-mono-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -371,6 +837,19 @@
       ],
       "derivations": [
         "chapters/07-phonons.html#derive-quantize"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "quantize",
+              "anchor": "derive-quantize",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -382,6 +861,19 @@
       ],
       "derivations": [
         "chapters/07-phonons.html#derive-quantize"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "quantize",
+              "anchor": "derive-quantize-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -394,6 +886,30 @@
       ],
       "derivations": [
         "chapters/07-phonons.html#derive-debye"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "debye",
+              "anchor": "derive-debye",
+              "primary": true
+            }
+          ]
+        },
+        {
+          "location": "section-2-formula-1",
+          "after": "formula",
+          "units": [
+            {
+              "key": "debye",
+              "anchor": "derive-debye-at-section-2-formula-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -403,6 +919,19 @@
       "formulas": [],
       "derivations": [
         "chapters/07-phonons.html#derive-limits"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "limits",
+              "anchor": "derive-limits",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -412,6 +941,19 @@
       "formulas": [],
       "derivations": [
         "chapters/07-phonons.html#derive-limits"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "limits",
+              "anchor": "derive-limits-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -424,6 +966,19 @@
       ],
       "derivations": [
         "chapters/08-fermi-gas.html#derive-count"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "count",
+              "anchor": "derive-count",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -435,6 +990,19 @@
       ],
       "derivations": [
         "chapters/08-fermi-gas.html#derive-count"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "count",
+              "anchor": "derive-count-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -444,6 +1012,19 @@
       "formulas": [],
       "derivations": [
         "chapters/08-fermi-gas.html#derive-count"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "count",
+              "anchor": "derive-count-at-section-2-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -455,6 +1036,19 @@
       ],
       "derivations": [
         "chapters/08-fermi-gas.html#derive-sommerfeld"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "sommerfeld",
+              "anchor": "derive-sommerfeld",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -464,6 +1058,19 @@
       "formulas": [],
       "derivations": [
         "chapters/08-fermi-gas.html#derive-count"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "count",
+              "anchor": "derive-count-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -475,6 +1082,19 @@
       ],
       "derivations": [
         "chapters/09-bloch.html#derive-translation"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "translation",
+              "anchor": "derive-translation",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -486,6 +1106,19 @@
       ],
       "derivations": [
         "chapters/09-bloch.html#derive-gap"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "gap",
+              "anchor": "derive-gap",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -495,6 +1128,19 @@
       "formulas": [],
       "derivations": [
         "chapters/09-bloch.html#derive-translation"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "translation",
+              "anchor": "derive-translation-at-section-2-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -504,6 +1150,19 @@
       "formulas": [],
       "derivations": [
         "chapters/09-bloch.html#derive-translation"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "translation",
+              "anchor": "derive-translation-at-section-3-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -513,6 +1172,19 @@
       "formulas": [],
       "derivations": [
         "chapters/09-bloch.html#derive-gap"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "gap",
+              "anchor": "derive-gap-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -524,6 +1196,19 @@
       ],
       "derivations": [
         "chapters/10-tight-binding.html#derive-projection"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "projection",
+              "anchor": "derive-projection",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -535,6 +1220,19 @@
       ],
       "derivations": [
         "chapters/10-tight-binding.html#derive-projection"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "projection",
+              "anchor": "derive-projection-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -546,6 +1244,19 @@
       ],
       "derivations": [
         "chapters/10-tight-binding.html#derive-mass"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "mass",
+              "anchor": "derive-mass",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -555,6 +1266,19 @@
       "formulas": [],
       "derivations": [
         "chapters/10-tight-binding.html#derive-projection"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "projection",
+              "anchor": "derive-projection-at-section-3-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -564,6 +1288,19 @@
       "formulas": [],
       "derivations": [
         "chapters/10-tight-binding.html#derive-mass"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "mass",
+              "anchor": "derive-mass-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -573,6 +1310,19 @@
       "formulas": [],
       "derivations": [
         "chapters/11-semiconductors.html#derive-holes"
+      ],
+      "inline": [
+        {
+          "location": "section-0-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "holes",
+              "anchor": "derive-holes",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -582,6 +1332,19 @@
       "formulas": [],
       "derivations": [
         "chapters/11-semiconductors.html#derive-holes"
+      ],
+      "inline": [
+        {
+          "location": "section-1-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "holes",
+              "anchor": "derive-holes-at-section-1-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -593,6 +1356,19 @@
       ],
       "derivations": [
         "chapters/11-semiconductors.html#derive-carriers"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "carriers",
+              "anchor": "derive-carriers",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -602,6 +1378,19 @@
       "formulas": [],
       "derivations": [
         "chapters/11-semiconductors.html#derive-doping"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "doping",
+              "anchor": "derive-doping",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -611,6 +1400,19 @@
       "formulas": [],
       "derivations": [
         "chapters/11-semiconductors.html#derive-carriers"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "carriers",
+              "anchor": "derive-carriers-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -622,6 +1424,19 @@
       ],
       "derivations": [
         "chapters/12-transport.html#derive-drude"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "drude",
+              "anchor": "derive-drude",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -633,6 +1448,19 @@
       ],
       "derivations": [
         "chapters/12-transport.html#derive-boltzmann"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "boltzmann",
+              "anchor": "derive-boltzmann",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -642,6 +1470,19 @@
       "formulas": [],
       "derivations": [
         "chapters/12-transport.html#derive-drude"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "drude",
+              "anchor": "derive-drude-at-section-2-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -653,6 +1494,19 @@
       ],
       "derivations": [
         "chapters/12-transport.html#derive-hall"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "hall",
+              "anchor": "derive-hall",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -662,6 +1516,19 @@
       "formulas": [],
       "derivations": [
         "chapters/12-transport.html#derive-drude"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "drude",
+              "anchor": "derive-drude-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -671,6 +1538,19 @@
       "formulas": [],
       "derivations": [
         "chapters/13-second-quantization.html#derive-fock"
+      ],
+      "inline": [
+        {
+          "location": "section-0-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "fock",
+              "anchor": "derive-fock",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -683,6 +1563,30 @@
       ],
       "derivations": [
         "chapters/13-second-quantization.html#derive-fock"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "fock",
+              "anchor": "derive-fock-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        },
+        {
+          "location": "section-1-formula-1",
+          "after": "formula",
+          "units": [
+            {
+              "key": "fock",
+              "anchor": "derive-fock-at-section-1-formula-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -694,6 +1598,19 @@
       ],
       "derivations": [
         "chapters/13-second-quantization.html#derive-operators"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "operators",
+              "anchor": "derive-operators",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -705,6 +1622,19 @@
       ],
       "derivations": [
         "chapters/13-second-quantization.html#derive-operators"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "operators",
+              "anchor": "derive-operators-at-section-3-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -714,6 +1644,19 @@
       "formulas": [],
       "derivations": [
         "chapters/13-second-quantization.html#derive-fock"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "fock",
+              "anchor": "derive-fock-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -725,6 +1668,19 @@
       ],
       "derivations": [
         "chapters/14-interactions.html#derive-screening"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "screening",
+              "anchor": "derive-screening",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -734,6 +1690,19 @@
       "formulas": [],
       "derivations": [
         "chapters/14-interactions.html#derive-quasiparticle"
+      ],
+      "inline": [
+        {
+          "location": "section-1-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "quasiparticle",
+              "anchor": "derive-quasiparticle",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -745,6 +1714,19 @@
       ],
       "derivations": [
         "chapters/14-interactions.html#derive-exchange"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "exchange",
+              "anchor": "derive-exchange",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -756,6 +1738,19 @@
       ],
       "derivations": [
         "chapters/14-interactions.html#derive-exchange"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "exchange",
+              "anchor": "derive-exchange-at-section-3-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -765,6 +1760,19 @@
       "formulas": [],
       "derivations": [
         "chapters/14-interactions.html#derive-exchange"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "exchange",
+              "anchor": "derive-exchange-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -775,6 +1783,24 @@
       "derivations": [
         "chapters/15-magnetism.html#derive-moments",
         "chapters/15-magnetism.html#derive-pauli"
+      ],
+      "inline": [
+        {
+          "location": "section-0-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "moments",
+              "anchor": "derive-moments",
+              "primary": true
+            },
+            {
+              "key": "pauli",
+              "anchor": "derive-pauli",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -787,6 +1813,19 @@
       ],
       "derivations": [
         "chapters/15-magnetism.html#derive-moments"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "moments",
+              "anchor": "derive-moments-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -798,6 +1837,19 @@
       ],
       "derivations": [
         "chapters/15-magnetism.html#derive-meanfield"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "meanfield",
+              "anchor": "derive-meanfield",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -807,6 +1859,19 @@
       "formulas": [],
       "derivations": [
         "chapters/15-magnetism.html#derive-spinwaves"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "spinwaves",
+              "anchor": "derive-spinwaves",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -816,6 +1881,19 @@
       "formulas": [],
       "derivations": [
         "chapters/15-magnetism.html#derive-meanfield"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "meanfield",
+              "anchor": "derive-meanfield-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -827,6 +1905,19 @@
       ],
       "derivations": [
         "chapters/16-phase-transitions.html#derive-landau"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "landau",
+              "anchor": "derive-landau",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -838,6 +1929,19 @@
       ],
       "derivations": [
         "chapters/16-phase-transitions.html#derive-landau"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "landau",
+              "anchor": "derive-landau-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -849,6 +1953,19 @@
       ],
       "derivations": [
         "chapters/16-phase-transitions.html#derive-correlation"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "correlation",
+              "anchor": "derive-correlation",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -858,6 +1975,19 @@
       "formulas": [],
       "derivations": [
         "chapters/16-phase-transitions.html#derive-rg"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "rg",
+              "anchor": "derive-rg",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -867,6 +1997,19 @@
       "formulas": [],
       "derivations": [
         "chapters/16-phase-transitions.html#derive-landau"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "landau",
+              "anchor": "derive-landau-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -876,6 +2019,19 @@
       "formulas": [],
       "derivations": [
         "chapters/17-superconductivity.html#derive-london"
+      ],
+      "inline": [
+        {
+          "location": "section-0-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "london",
+              "anchor": "derive-london",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -889,6 +2045,41 @@
         "chapters/17-superconductivity.html#derive-cooper",
         "chapters/17-superconductivity.html#derive-bcs",
         "chapters/17-superconductivity.html#derive-bcs-integral"
+      ],
+      "inline": [
+        {
+          "location": "section-1-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "cooper",
+              "anchor": "derive-cooper",
+              "primary": true
+            }
+          ]
+        },
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "bcs",
+              "anchor": "derive-bcs",
+              "primary": true
+            }
+          ]
+        },
+        {
+          "location": "section-1-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "bcs-integral",
+              "anchor": "derive-bcs-integral",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -901,6 +2092,24 @@
       "derivations": [
         "chapters/17-superconductivity.html#derive-gl",
         "chapters/17-superconductivity.html#derive-interface"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "gl",
+              "anchor": "derive-gl",
+              "primary": true
+            },
+            {
+              "key": "interface",
+              "anchor": "derive-interface",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -912,6 +2121,19 @@
       ],
       "derivations": [
         "chapters/17-superconductivity.html#derive-phase"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "phase",
+              "anchor": "derive-phase",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -922,6 +2144,24 @@
       "derivations": [
         "chapters/17-superconductivity.html#derive-bcs",
         "chapters/17-superconductivity.html#derive-phase"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "bcs",
+              "anchor": "derive-bcs-at-example-paragraph-0",
+              "primary": false
+            },
+            {
+              "key": "phase",
+              "anchor": "derive-phase-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -933,6 +2173,19 @@
       ],
       "derivations": [
         "chapters/18-response.html#derive-kubo"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "kubo",
+              "anchor": "derive-kubo",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -942,6 +2195,19 @@
       "formulas": [],
       "derivations": [
         "chapters/18-response.html#derive-kubo"
+      ],
+      "inline": [
+        {
+          "location": "section-1-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "kubo",
+              "anchor": "derive-kubo-at-section-1-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -954,6 +2220,30 @@
       ],
       "derivations": [
         "chapters/18-response.html#derive-spectral"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "spectral",
+              "anchor": "derive-spectral",
+              "primary": true
+            }
+          ]
+        },
+        {
+          "location": "section-2-formula-1",
+          "after": "formula",
+          "units": [
+            {
+              "key": "spectral",
+              "anchor": "derive-spectral-at-section-2-formula-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -963,6 +2253,19 @@
       "formulas": [],
       "derivations": [
         "chapters/18-response.html#derive-transport"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "transport",
+              "anchor": "derive-transport",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -974,6 +2277,19 @@
       ],
       "derivations": [
         "chapters/18-response.html#derive-spectral"
+      ],
+      "inline": [
+        {
+          "location": "example-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "spectral",
+              "anchor": "derive-spectral-at-example-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -985,6 +2301,19 @@
       ],
       "derivations": [
         "chapters/19-disorder.html#derive-scales"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "scales",
+              "anchor": "derive-scales",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -994,6 +2323,19 @@
       "formulas": [],
       "derivations": [
         "chapters/19-disorder.html#derive-scales"
+      ],
+      "inline": [
+        {
+          "location": "section-1-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "scales",
+              "anchor": "derive-scales-at-section-1-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1003,6 +2345,19 @@
       "formulas": [],
       "derivations": [
         "chapters/19-disorder.html#derive-interference"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "interference",
+              "anchor": "derive-interference",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1014,6 +2369,19 @@
       ],
       "derivations": [
         "chapters/19-disorder.html#derive-ipr"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "ipr",
+              "anchor": "derive-ipr",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1023,6 +2391,19 @@
       "formulas": [],
       "derivations": [
         "chapters/19-disorder.html#derive-ipr"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "ipr",
+              "anchor": "derive-ipr-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1034,6 +2415,19 @@
       ],
       "derivations": [
         "chapters/20-topology.html#derive-berry"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "berry",
+              "anchor": "derive-berry",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1046,6 +2440,19 @@
       ],
       "derivations": [
         "chapters/20-topology.html#derive-ssh"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "ssh",
+              "anchor": "derive-ssh",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1055,6 +2462,19 @@
       "formulas": [],
       "derivations": [
         "chapters/20-topology.html#derive-ssh"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "ssh",
+              "anchor": "derive-ssh-at-section-2-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1069,6 +2489,35 @@
         "chapters/20-topology.html#derive-berry",
         "chapters/20-topology.html#derive-hall",
         "chapters/20-topology.html#derive-landaulevels"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "berry",
+              "anchor": "derive-berry-at-section-3-formula-0",
+              "primary": false
+            },
+            {
+              "key": "hall",
+              "anchor": "derive-hall",
+              "primary": true
+            }
+          ]
+        },
+        {
+          "location": "section-3-formula-1",
+          "after": "formula",
+          "units": [
+            {
+              "key": "landaulevels",
+              "anchor": "derive-landaulevels",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1078,6 +2527,19 @@
       "formulas": [],
       "derivations": [
         "chapters/20-topology.html#derive-ssh"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "ssh",
+              "anchor": "derive-ssh-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1087,6 +2549,19 @@
       "formulas": [],
       "derivations": [
         "chapters/21-low-dimensional.html#derive-liquid"
+      ],
+      "inline": [
+        {
+          "location": "section-0-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "liquid",
+              "anchor": "derive-liquid",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1098,6 +2573,19 @@
       ],
       "derivations": [
         "chapters/21-low-dimensional.html#derive-phasefluctuation"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "phasefluctuation",
+              "anchor": "derive-phasefluctuation",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1109,6 +2597,19 @@
       ],
       "derivations": [
         "chapters/21-low-dimensional.html#derive-vortex"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "vortex",
+              "anchor": "derive-vortex",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1120,6 +2621,19 @@
       ],
       "derivations": [
         "chapters/21-low-dimensional.html#derive-landauer"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "landauer",
+              "anchor": "derive-landauer",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1129,6 +2643,19 @@
       "formulas": [],
       "derivations": [
         "chapters/21-low-dimensional.html#derive-landauer"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "landauer",
+              "anchor": "derive-landauer-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1138,6 +2665,19 @@
       "formulas": [],
       "derivations": [
         "chapters/22-numerics.html#derive-matrix"
+      ],
+      "inline": [
+        {
+          "location": "section-0-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "matrix",
+              "anchor": "derive-matrix",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1147,6 +2687,19 @@
       "formulas": [],
       "derivations": [
         "chapters/22-numerics.html#derive-matrix"
+      ],
+      "inline": [
+        {
+          "location": "section-1-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "matrix",
+              "anchor": "derive-matrix-at-section-1-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1156,6 +2709,19 @@
       "formulas": [],
       "derivations": [
         "chapters/22-numerics.html#derive-methods"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "methods",
+              "anchor": "derive-methods",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1165,6 +2731,19 @@
       "formulas": [],
       "derivations": [
         "chapters/22-numerics.html#derive-dft"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "dft",
+              "anchor": "derive-dft",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1174,6 +2753,19 @@
       "formulas": [],
       "derivations": [
         "chapters/22-numerics.html#derive-evidence"
+      ],
+      "inline": [
+        {
+          "location": "section-4-paragraph-2",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "evidence",
+              "anchor": "derive-evidence",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1183,6 +2775,19 @@
       "formulas": [],
       "derivations": [
         "chapters/22-numerics.html#derive-evidence"
+      ],
+      "inline": [
+        {
+          "location": "section-5-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "evidence",
+              "anchor": "derive-evidence-at-section-5-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1192,6 +2797,19 @@
       "formulas": [],
       "derivations": [
         "chapters/22-numerics.html#derive-matrix"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "matrix",
+              "anchor": "derive-matrix-at-example-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1201,6 +2819,19 @@
       "formulas": [],
       "derivations": [
         "chapters/23-experiments.html#derive-probes"
+      ],
+      "inline": [
+        {
+          "location": "section-0-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "probes",
+              "anchor": "derive-probes",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1210,6 +2841,19 @@
       "formulas": [],
       "derivations": [
         "chapters/23-experiments.html#derive-oscillations"
+      ],
+      "inline": [
+        {
+          "location": "section-1-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "oscillations",
+              "anchor": "derive-oscillations",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1219,6 +2863,19 @@
       "formulas": [],
       "derivations": [
         "chapters/23-experiments.html#derive-activation"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "activation",
+              "anchor": "derive-activation",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1228,6 +2885,19 @@
       "formulas": [],
       "derivations": [
         "chapters/23-experiments.html#derive-inference"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "inference",
+              "anchor": "derive-inference",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1237,6 +2907,19 @@
       "formulas": [],
       "derivations": [
         "chapters/23-experiments.html#derive-activation"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "activation",
+              "anchor": "derive-activation-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1246,6 +2929,19 @@
       "formulas": [],
       "derivations": [
         "chapters/24-projects.html#derive-phononproject"
+      ],
+      "inline": [
+        {
+          "location": "section-0-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "phononproject",
+              "anchor": "derive-phononproject",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1255,6 +2951,19 @@
       "formulas": [],
       "derivations": [
         "chapters/24-projects.html#derive-bandproject"
+      ],
+      "inline": [
+        {
+          "location": "section-1-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "bandproject",
+              "anchor": "derive-bandproject",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1264,6 +2973,19 @@
       "formulas": [],
       "derivations": [
         "chapters/24-projects.html#derive-bandproject"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "bandproject",
+              "anchor": "derive-bandproject-at-section-2-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1273,6 +2995,19 @@
       "formulas": [],
       "derivations": [
         "chapters/24-projects.html#derive-sshscan"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "sshscan",
+              "anchor": "derive-sshscan",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1282,6 +3017,19 @@
       "formulas": [],
       "derivations": [
         "chapters/24-projects.html#derive-sshscan"
+      ],
+      "inline": [
+        {
+          "location": "section-4-paragraph-2",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "sshscan",
+              "anchor": "derive-sshscan-at-section-4-paragraph-2",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1291,6 +3039,19 @@
       "formulas": [],
       "derivations": [
         "chapters/24-projects.html#derive-sshscan"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "sshscan",
+              "anchor": "derive-sshscan-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1302,6 +3063,19 @@
       ],
       "derivations": [
         "chapters/25-ising-transfer.html#derive-transfer"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "transfer",
+              "anchor": "derive-transfer",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1314,6 +3088,30 @@
       ],
       "derivations": [
         "chapters/25-ising-transfer.html#derive-transfer"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "transfer",
+              "anchor": "derive-transfer-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        },
+        {
+          "location": "section-1-formula-1",
+          "after": "formula",
+          "units": [
+            {
+              "key": "transfer",
+              "anchor": "derive-transfer-at-section-1-formula-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1325,6 +3123,19 @@
       ],
       "derivations": [
         "chapters/25-ising-transfer.html#derive-thermo"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "thermo",
+              "anchor": "derive-thermo",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1336,6 +3147,19 @@
       ],
       "derivations": [
         "chapters/25-ising-transfer.html#derive-correlation"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "correlation",
+              "anchor": "derive-correlation",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1345,6 +3169,19 @@
       "formulas": [],
       "derivations": [
         "chapters/25-ising-transfer.html#derive-transfer"
+      ],
+      "inline": [
+        {
+          "location": "section-4-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "transfer",
+              "anchor": "derive-transfer-at-section-4-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1355,6 +3192,24 @@
       "derivations": [
         "chapters/25-ising-transfer.html#derive-thermo",
         "chapters/25-ising-transfer.html#derive-correlation"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "thermo",
+              "anchor": "derive-thermo-at-example-paragraph-0",
+              "primary": false
+            },
+            {
+              "key": "correlation",
+              "anchor": "derive-correlation-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1366,6 +3221,19 @@
       ],
       "derivations": [
         "chapters/26-transverse-ising.html#derive-spectrum"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "spectrum",
+              "anchor": "derive-spectrum",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1377,6 +3245,19 @@
       ],
       "derivations": [
         "chapters/26-transverse-ising.html#derive-jw"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "jw",
+              "anchor": "derive-jw",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1388,6 +3269,19 @@
       ],
       "derivations": [
         "chapters/26-transverse-ising.html#derive-spectrum"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "spectrum",
+              "anchor": "derive-spectrum-at-section-2-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1397,6 +3291,19 @@
       "formulas": [],
       "derivations": [
         "chapters/26-transverse-ising.html#derive-order"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "order",
+              "anchor": "derive-order",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1406,6 +3313,19 @@
       "formulas": [],
       "derivations": [
         "chapters/26-transverse-ising.html#derive-spectrum"
+      ],
+      "inline": [
+        {
+          "location": "section-4-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "spectrum",
+              "anchor": "derive-spectrum-at-section-4-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1415,6 +3335,19 @@
       "formulas": [],
       "derivations": [
         "chapters/26-transverse-ising.html#derive-spectrum"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "spectrum",
+              "anchor": "derive-spectrum-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1426,6 +3359,19 @@
       ],
       "derivations": [
         "chapters/27-spin-chains.html#derive-twospins"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "twospins",
+              "anchor": "derive-twospins",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1437,6 +3383,19 @@
       ],
       "derivations": [
         "chapters/27-spin-chains.html#derive-twospins"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "twospins",
+              "anchor": "derive-twospins-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1448,6 +3407,19 @@
       ],
       "derivations": [
         "chapters/27-spin-chains.html#derive-free"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "free",
+              "anchor": "derive-free",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1459,6 +3431,19 @@
       ],
       "derivations": [
         "chapters/27-spin-chains.html#derive-free"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "free",
+              "anchor": "derive-free-at-section-3-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1468,6 +3453,19 @@
       "formulas": [],
       "derivations": [
         "chapters/27-spin-chains.html#derive-bethe"
+      ],
+      "inline": [
+        {
+          "location": "section-4-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "bethe",
+              "anchor": "derive-bethe",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1477,6 +3475,19 @@
       "formulas": [],
       "derivations": [
         "chapters/27-spin-chains.html#derive-sector"
+      ],
+      "inline": [
+        {
+          "location": "section-5-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "sector",
+              "anchor": "derive-sector",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1486,6 +3497,19 @@
       "formulas": [],
       "derivations": [
         "chapters/27-spin-chains.html#derive-twospins"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "twospins",
+              "anchor": "derive-twospins-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1495,6 +3519,19 @@
       "formulas": [],
       "derivations": [
         "chapters/28-ssh-boundaries.html#derive-zero"
+      ],
+      "inline": [
+        {
+          "location": "section-0-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "zero",
+              "anchor": "derive-zero",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1506,6 +3543,19 @@
       ],
       "derivations": [
         "chapters/28-ssh-boundaries.html#derive-zero"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "zero",
+              "anchor": "derive-zero-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1517,6 +3567,19 @@
       ],
       "derivations": [
         "chapters/28-ssh-boundaries.html#derive-projector"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "projector",
+              "anchor": "derive-projector",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1528,6 +3591,19 @@
       ],
       "derivations": [
         "chapters/28-ssh-boundaries.html#derive-ricemele"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "ricemele",
+              "anchor": "derive-ricemele",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1537,6 +3613,19 @@
       "formulas": [],
       "derivations": [
         "chapters/28-ssh-boundaries.html#derive-zero"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "zero",
+              "anchor": "derive-zero-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1548,6 +3637,19 @@
       ],
       "derivations": [
         "chapters/29-kitaev-chain.html#derive-bdg"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "bdg",
+              "anchor": "derive-bdg",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1560,6 +3662,19 @@
       ],
       "derivations": [
         "chapters/29-kitaev-chain.html#derive-bdg"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "bdg",
+              "anchor": "derive-bdg-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1571,6 +3686,19 @@
       ],
       "derivations": [
         "chapters/29-kitaev-chain.html#derive-invariant"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "invariant",
+              "anchor": "derive-invariant",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1580,6 +3708,19 @@
       "formulas": [],
       "derivations": [
         "chapters/29-kitaev-chain.html#derive-majorana"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "majorana",
+              "anchor": "derive-majorana",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1589,6 +3730,19 @@
       "formulas": [],
       "derivations": [
         "chapters/29-kitaev-chain.html#derive-majorana"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "majorana",
+              "anchor": "derive-majorana-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1600,6 +3754,19 @@
       ],
       "derivations": [
         "chapters/30-hubbard-chain.html#derive-dimer"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "dimer",
+              "anchor": "derive-dimer",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1611,6 +3778,19 @@
       ],
       "derivations": [
         "chapters/30-hubbard-chain.html#derive-dimer"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "dimer",
+              "anchor": "derive-dimer-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1620,6 +3800,19 @@
       "formulas": [],
       "derivations": [
         "chapters/30-hubbard-chain.html#derive-mott"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "mott",
+              "anchor": "derive-mott",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1631,6 +3824,19 @@
       ],
       "derivations": [
         "chapters/30-hubbard-chain.html#derive-charge"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "charge",
+              "anchor": "derive-charge",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1640,6 +3846,19 @@
       "formulas": [],
       "derivations": [
         "chapters/30-hubbard-chain.html#derive-charge"
+      ],
+      "inline": [
+        {
+          "location": "section-4-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "charge",
+              "anchor": "derive-charge-at-section-4-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1649,6 +3868,19 @@
       "formulas": [],
       "derivations": [
         "chapters/30-hubbard-chain.html#derive-dimer"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "dimer",
+              "anchor": "derive-dimer-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1660,6 +3892,19 @@
       ],
       "derivations": [
         "chapters/31-square-lattice.html#derive-band"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "band",
+              "anchor": "derive-band",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1671,6 +3916,19 @@
       ],
       "derivations": [
         "chapters/31-square-lattice.html#derive-band"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "band",
+              "anchor": "derive-band-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1682,6 +3940,19 @@
       ],
       "derivations": [
         "chapters/31-square-lattice.html#derive-singularity"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "singularity",
+              "anchor": "derive-singularity",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1693,6 +3964,19 @@
       ],
       "derivations": [
         "chapters/31-square-lattice.html#derive-band"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "band",
+              "anchor": "derive-band-at-section-3-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1702,6 +3986,19 @@
       "formulas": [],
       "derivations": [
         "chapters/31-square-lattice.html#derive-histogram"
+      ],
+      "inline": [
+        {
+          "location": "section-4-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "histogram",
+              "anchor": "derive-histogram",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1711,6 +4008,19 @@
       "formulas": [],
       "derivations": [
         "chapters/31-square-lattice.html#derive-band"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "band",
+              "anchor": "derive-band-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1722,6 +4032,19 @@
       ],
       "derivations": [
         "chapters/32-honeycomb-graphene.html#derive-bonds"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "bonds",
+              "anchor": "derive-bonds",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1734,6 +4057,19 @@
       ],
       "derivations": [
         "chapters/32-honeycomb-graphene.html#derive-bonds"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "bonds",
+              "anchor": "derive-bonds-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1745,6 +4081,19 @@
       ],
       "derivations": [
         "chapters/32-honeycomb-graphene.html#derive-dirac"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "dirac",
+              "anchor": "derive-dirac",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1754,6 +4103,19 @@
       "formulas": [],
       "derivations": [
         "chapters/32-honeycomb-graphene.html#derive-valleys"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "valleys",
+              "anchor": "derive-valleys",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1763,6 +4125,19 @@
       "formulas": [],
       "derivations": [
         "chapters/32-honeycomb-graphene.html#derive-bonds"
+      ],
+      "inline": [
+        {
+          "location": "section-4-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "bonds",
+              "anchor": "derive-bonds-at-section-4-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1772,6 +4147,19 @@
       "formulas": [],
       "derivations": [
         "chapters/32-honeycomb-graphene.html#derive-dirac"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "dirac",
+              "anchor": "derive-dirac-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1784,6 +4172,24 @@
       "derivations": [
         "chapters/33-ising-monte-carlo.html#derive-critical",
         "chapters/33-ising-monte-carlo.html#derive-magnetization"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "critical",
+              "anchor": "derive-critical",
+              "primary": true
+            },
+            {
+              "key": "magnetization",
+              "anchor": "derive-magnetization",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1795,6 +4201,19 @@
       ],
       "derivations": [
         "chapters/33-ising-monte-carlo.html#derive-metropolis"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "metropolis",
+              "anchor": "derive-metropolis",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1806,6 +4225,19 @@
       ],
       "derivations": [
         "chapters/33-ising-monte-carlo.html#derive-statistics"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "statistics",
+              "anchor": "derive-statistics",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1815,6 +4247,19 @@
       "formulas": [],
       "derivations": [
         "chapters/33-ising-monte-carlo.html#derive-statistics"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "statistics",
+              "anchor": "derive-statistics-at-section-3-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1824,6 +4269,19 @@
       "formulas": [],
       "derivations": [
         "chapters/33-ising-monte-carlo.html#derive-metropolis"
+      ],
+      "inline": [
+        {
+          "location": "section-4-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "metropolis",
+              "anchor": "derive-metropolis-at-section-4-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1833,6 +4291,19 @@
       "formulas": [],
       "derivations": [
         "chapters/33-ising-monte-carlo.html#derive-statistics"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "statistics",
+              "anchor": "derive-statistics-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1844,6 +4315,19 @@
       ],
       "derivations": [
         "chapters/34-xy-bkt.html#derive-gradient"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "gradient",
+              "anchor": "derive-gradient",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1855,6 +4339,19 @@
       ],
       "derivations": [
         "chapters/34-xy-bkt.html#derive-gradient"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "gradient",
+              "anchor": "derive-gradient-at-section-1-formula-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1866,6 +4363,19 @@
       ],
       "derivations": [
         "chapters/34-xy-bkt.html#derive-energy"
+      ],
+      "inline": [
+        {
+          "location": "section-2-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "energy",
+              "anchor": "derive-energy",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1875,6 +4385,19 @@
       "formulas": [],
       "derivations": [
         "chapters/34-xy-bkt.html#derive-evidence"
+      ],
+      "inline": [
+        {
+          "location": "section-3-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "evidence",
+              "anchor": "derive-evidence",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1886,6 +4409,19 @@
       ],
       "derivations": [
         "chapters/34-xy-bkt.html#derive-rg"
+      ],
+      "inline": [
+        {
+          "location": "section-4-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "rg",
+              "anchor": "derive-rg",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1895,6 +4431,19 @@
       "formulas": [],
       "derivations": [
         "chapters/34-xy-bkt.html#derive-gradient"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "gradient",
+              "anchor": "derive-gradient-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1907,6 +4456,30 @@
       ],
       "derivations": [
         "chapters/35-chern-models.html#derive-curvature"
+      ],
+      "inline": [
+        {
+          "location": "section-0-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "curvature",
+              "anchor": "derive-curvature",
+              "primary": true
+            }
+          ]
+        },
+        {
+          "location": "section-0-formula-1",
+          "after": "formula",
+          "units": [
+            {
+              "key": "curvature",
+              "anchor": "derive-curvature-at-section-0-formula-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1919,6 +4492,19 @@
       ],
       "derivations": [
         "chapters/35-chern-models.html#derive-links"
+      ],
+      "inline": [
+        {
+          "location": "section-1-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "links",
+              "anchor": "derive-links",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1929,6 +4515,30 @@
       "derivations": [
         "chapters/35-chern-models.html#derive-curvature",
         "chapters/35-chern-models.html#derive-edge"
+      ],
+      "inline": [
+        {
+          "location": "section-2-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "curvature",
+              "anchor": "derive-curvature-at-section-2-paragraph-0",
+              "primary": false
+            }
+          ]
+        },
+        {
+          "location": "section-2-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "edge",
+              "anchor": "derive-edge",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1940,6 +4550,19 @@
       ],
       "derivations": [
         "chapters/35-chern-models.html#derive-haldane"
+      ],
+      "inline": [
+        {
+          "location": "section-3-formula-0",
+          "after": "formula",
+          "units": [
+            {
+              "key": "haldane",
+              "anchor": "derive-haldane",
+              "primary": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1949,6 +4572,19 @@
       "formulas": [],
       "derivations": [
         "chapters/35-chern-models.html#derive-links"
+      ],
+      "inline": [
+        {
+          "location": "section-4-paragraph-1",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "links",
+              "anchor": "derive-links-at-section-4-paragraph-1",
+              "primary": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -1958,6 +4594,19 @@
       "formulas": [],
       "derivations": [
         "chapters/35-chern-models.html#derive-curvature"
+      ],
+      "inline": [
+        {
+          "location": "example-paragraph-0",
+          "after": "paragraph",
+          "units": [
+            {
+              "key": "curvature",
+              "anchor": "derive-curvature-at-example-paragraph-0",
+              "primary": false
+            }
+          ]
+        }
       ]
     }
   ]

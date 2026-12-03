@@ -1,6 +1,6 @@
 {
   "name": "condensed-state-physics-primer",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "private": true,
   "description": "可离线阅读的中文凝聚态物理理论入门教程",
   "scripts": {
