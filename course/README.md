@@ -13,6 +13,7 @@
 | `practice.py` | 23—24：实验与综合项目 |
 | `chains.py` | 25—30：一维经典模型 |
 | `lattice_models.py` | 31—35：二维经典模型 |
+| `explorations.py` | 参数探索方法、14 项逐模型任务与 SSH 归档入口 |
 | `supplements.py` | 中英术语、符号、公式与周计划 |
 
 ## 修改约定
@@ -22,3 +23,9 @@
 从根目录执行 `npm run build`、`npm run check`。新增章节还需维护导入顺序、稳定 slug、阶段、先修关系、路线及检查中的章节数量。保留已有 slug，避免破坏书签和本机进度。
 
 参见 [构建工具](../tools/README.md)、[仿真目录](../simulations/README.md)、[维护指南](../docs/README.md)。
+
+## 参数探究的同步维护
+
+`explorations.py` 集中保存任务与方法，构建器将同一份任务写入对应章节、explore.html、整本书与搜索索引。新增数值模型时必须同时新增任务；快速检查要求每个案例恰好对应一项。SSH 完整算例的表格直接读已归档 CSV，图像通过原路径引用，不复制结果文件。
+
+命令或配置字段改变后，先构建再执行 `npm run check:explorations`。该检查需要科学计算依赖，逐点验证命令输入并核对已运行 SSH 算例，不重跑大型扫描；实际新扫描的结果仍需独立检查。

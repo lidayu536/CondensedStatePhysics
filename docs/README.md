@@ -4,7 +4,7 @@
 
 | 工作 | 位置与说明 |
 | --- | --- |
-| 阅读教程 | 根目录 index.html、models.html、book.html；[项目说明](../README.md) |
+| 阅读教程 | 根目录 index.html、models.html、explore.html、book.html；[项目说明](../README.md) |
 | 修改章节、习题、引用 | [course/README.md](../course/README.md) |
 | 查看生成的章节 | [chapters/README.md](../chapters/README.md) |
 | 调整样式或交互 | [assets/README.md](../assets/README.md) |
@@ -27,6 +27,7 @@
 | 范围 | 操作 |
 | --- | --- |
 | 正文、引用 | npm run build → npm run check |
+| 参数探究任务与教程命令 | npm run build → npm run check:explorations；页面变化再做浏览器检查 |
 | 单个模型 | 运行与验证该模型 → 重建与快速检查 |
 | 参数配置、扫描接口 | npm run check:parameters；检查实际配置快照与独立归档 |
 | 共用算法、输出 | 全量科学验证，重跑受影响模型，再重建与快速检查 |

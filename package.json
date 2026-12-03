@@ -10,7 +10,8 @@
     "check:simulations": "python simulations/validate.py",
     "check:parameters": "python simulations/check_parameters.py",
     "test:browser": "node tools/browser-check.cjs",
-    "serve": "python -m http.server 8000 --bind 127.0.0.1"
+    "serve": "python -m http.server 8000 --bind 127.0.0.1",
+    "check:explorations": "python tools/check_explorations.py"
   },
   "devDependencies": {
     "katex": "0.19.1",

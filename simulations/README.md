@@ -82,7 +82,7 @@ PowerShell 中简单数值数组可按上例书写。含空格、JSON 对象或�
 
 带自定义配置、覆盖或扫描时，不指定 run-name 会按上海时区创建 `YYYYMMDD_HHMMSS_parameter_scan`。自定义结果不能使用默认教学归档名；已有探索目录不覆盖。无覆盖的默认命令仍可重建教学结果。复现时把保存的有效配置交给 `--config` 并使用新归档名。
 
-[SSH 尺寸依赖实例](ssh/configs/README.md) 附已运行结果与具体读图说明。可修改参数范围继续探索。
+[SSH 尺寸依赖实例](ssh/configs/README.md) 附已运行结果与具体读图说明。可修改参数范围继续探索。面向初学者的完整教学流程见 [参数探索教程](../explore.html)，包含已运行 SSH 算例和 14 个逐模型任务；每个任务也附在对应章节的数值图后。新增或改变参数时，同步维护 course/explorations.py 中的任务及正文说明，并运行 npm run check:explorations 验证教程命令。
 
 ```powershell
 npm run check:parameters

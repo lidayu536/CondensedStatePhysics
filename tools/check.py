@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from course import foundations,lattices,electrons,collective,modern,practice,chains,lattice_models
 from course.common import CHAPTERS
+from course.explorations import INVESTIGATIONS
 
 class Page(HTMLParser):
     def __init__(self):
@@ -55,9 +56,18 @@ def main():
     if len(CHAPTERS)!=36 or len({c['slug'] for c in CHAPTERS})!=len(CHAPTERS):errors.append('Chapter count or unique slug count is incorrect')
     if sum(len(c['exercises']) for c in CHAPTERS)!=3*len(CHAPTERS):errors.append('Exercise count is incorrect')
     if not all(len(c['sections'])>=4 and c.get('quiz') and len(c['goals'])==3 for c in CHAPTERS):errors.append('Incomplete chapter')
-    if len(files)!=len(CHAPTERS)+7:errors.append(f'Expected {len(CHAPTERS)+7} HTML files, got {len(files)}')
+    if len(files)!=len(CHAPTERS)+8:errors.append(f'Expected {len(CHAPTERS)+8} HTML files, got {len(files)}')
     catalog=json.loads((ROOT/'simulations/catalog.json').read_text(encoding='utf-8'))
     known={c['key'] for c in catalog['cases']}
+    if {t['key'] for t in INVESTIGATIONS}!=known or len(INVESTIGATIONS)!=len(known):
+        errors.append('Parameter investigations must cover each numerical model exactly once')
+    explore=pages[ROOT/'explore.html']
+    for case in catalog['cases']:
+        key=case['key']
+        if f'explore-task-{key}' not in explore.ids or f'task-{key}' not in pages[ROOT/'chapters'/f'{case["chapter"]}.html'].ids:
+            errors.append('Missing workshop or chapter investigation '+key)
+        if f'{case["chapter"]}-task-{key}' not in pages[ROOT/'book.html'].ids:
+            errors.append('Missing print-book investigation '+key)
     for c in CHAPTERS:
         for key in c.get('simulations',[]):
             if key not in known:errors.append(f'{c["slug"]}: missing simulation {key}')

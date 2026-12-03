@@ -103,16 +103,37 @@ async function run(){
     const raw=await page.request.get(base+'/simulations/validation.json');
     assert.equal((await raw.json()).passed,true);
     console.log('PASS: 11 model topics, '+simulationCatalog.cases.length+' numerical cases and all chapter figures, captions and reproducibility links.');
+    await page.goto(base+'/explore.html');
+    assert.equal(await page.locator('.parameter-task').count(),simulationCatalog.cases.length);
+    assert.equal(await page.locator('#ssh-study tbody tr').count(),3);
+    await page.locator('#ssh-study img').scrollIntoViewIfNeeded();
+    await page.locator('#ssh-study img').evaluate(el=>el.decode());
+    await page.screenshot({path:path.join(output,'parameter-exploration-desktop.png')});
+    await page.locator('#explore-task-xxz_ed summary').click();
+    assert.match(await page.locator('#explore-task-xxz_ed pre').innerText(),/nup=5/);
+    await page.locator('#search-open').click();
+    await page.locator('#search-input').fill('参数探索');
+    assert.ok(await page.locator('.search-result[href="explore.html"]').count()>0);
+    await page.keyboard.press('Escape');
+    console.log('PASS: parameter workshop, real SSH data, model tasks, commands and full-text search.');
     await page.goto(base+'/book.html');
+    assert.equal(await page.locator('.parameter-task').count(),simulationCatalog.cases.length);
+    assert.equal(await page.locator('#book-explore-ssh-study tbody tr').count(),3);
     await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
     assert.equal(await page.locator('details:not([open])').count(),0);
     await page.emulateMedia({media:'print'});
     assert.equal(await page.locator('.topbar').isVisible(),false);
+    assert.equal(await page.locator('.parameter-task .reproduce').first().isVisible(),true);
+    assert.equal(await page.locator('.parameter-task pre').first().isVisible(),true);
     await page.emulateMedia({media:'screen'});
     await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
     console.log('PASS: complete-book print layout expands all solutions and hides navigation.');
     await page.setViewportSize({width:390,height:844});
-    for(const file of ['index.html','roadmap.html','reference.html','resources.html','models.html','labs.html','chapters/18-response.html','chapters/33-ising-monte-carlo.html','chapters/35-chern-models.html']){await page.goto(base+'/'+file);await noOverflow();}
+    for(const file of ['index.html','roadmap.html','reference.html','resources.html','models.html','explore.html','labs.html','chapters/18-response.html','chapters/33-ising-monte-carlo.html','chapters/35-chern-models.html']){await page.goto(base+'/'+file);await noOverflow();}
+    await page.goto(base+'/explore.html#explore-task-ssh_open');
+    await page.locator('#explore-task-ssh_open summary').click();
+    await noOverflow();
+    await page.screenshot({path:path.join(output,'parameter-exploration-mobile.png')});
     await page.goto(base+'/index.html');
     await page.screenshot({path:path.join(output,'home-mobile.png'),fullPage:true});
     await page.locator('#menu-toggle').click();
@@ -136,6 +157,10 @@ async function run(){
     assert.equal(await local.locator('.lab-readout:empty').count(),0);
     await local.goto(pathToFileURL(path.join(root,'chapters/33-ising-monte-carlo.html')).href);
     for(const img of await local.locator('.simulation-figure img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>500));}
+    await local.goto(pathToFileURL(path.join(root,'explore.html')).href);
+    assert.equal(await local.locator('.parameter-task').count(),simulationCatalog.cases.length);
+    await local.locator('#ssh-study img').scrollIntoViewIfNeeded();
+    await local.locator('#ssh-study img').evaluate(el=>el.decode());
     assert.deepEqual(localErrors,[]);
     await offline.close();
     console.log('PASS: file:// reading, local equations, search and experiments work with browser network offline.');

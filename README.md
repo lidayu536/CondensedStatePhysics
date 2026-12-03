@@ -19,6 +19,7 @@ python -m http.server 8000 --bind 127.0.0.1
 - **36 章**：概念解释、模型假设、关键推导、算例、常见误区、章节总结与延伸阅读。
 - **108 道练习**：每题都有折叠提示与参考解答；另有 **36 道选择自测**。
 - **14 个可复现数值实例、15 组默认教学图像**：PNG 与 SVG、31 个原始数据表、参数、固定种子与科学检查记录。入口为 **models.html**。
+- **14 项参数探究任务**：每个数值模型对应一项，包含预测、命令、数据列与检查。另有 **explore.html 参数探索教程**及已运行的 SSH 链长完整算例，整本阅读版同步收录。
 - **6 个交互实验**：紧束缚能带、单原子链声子、费米分布、Landau 自由能、SSH 色散与绕行、有限链衍射。
 - **57 个中英术语、30 条公式速查**，附常用符号、单位和适用条件。
 - **12 周主线加 6—8 周模型专题建议路线**与 **3 个综合项目**，可按基础调整进度。
@@ -57,6 +58,7 @@ roadmap.html           学习路线
 reference.html         概念、符号、公式
 labs.html              交互实验
 models.html            经典模型、仿真图像与复现入口
+explore.html           参数探索方法、SSH 完整算例与 14 项任务
 simulations/           模型、绘图、验证、环境与运行清单
 simulations/<model>/   每个模型的定义、运行、验证与 README
 simulations/<model>/results/  模型按日期归档的图像、数据与有效配置
@@ -90,6 +92,8 @@ npm run build
 
 每个模型的默认参数位于自身的 `config.json`；可用 `--config`、`--set` 与 `--sweep` 配置及扫描，实际参数随结果保存。`npm run check:parameters` 检查非默认配置与扫描接口。
 
+从 [参数探索教程](explore.html) 跟做 SSH 链长算例，再完成模型章节的探究任务。维护这些命令后运行 `npm run build` 和 `npm run check:explorations`；后者需要科学计算依赖，检查教程命令的全部配置点与 SSH 已归档数据，不自动执行新的扫描。
+
 只运行一个模型可用 `python simulations/run.py --model ssh`；已有 `--case ssh_open` 写法继续可用。详细参数、模型约定、随机种子、Monte Carlo 误差与计算限制见 [simulations/README.md](simulations/README.md)。常规 HTML 构建与快速检查仍只使用 Python 标准库，不会自动重新运行仿真。
 
 ## 检查
@@ -110,7 +114,7 @@ npm run test:browser
 
 ```powershell
 git status
-git switch -c improve-phonons
+git switch -c codex/improve-phonons
 # 修改 course/ 或 assets/
 npm run build
 npm run check
@@ -127,12 +131,13 @@ KaTeX 0.19.1 及随附字体按 MIT 许可证分发，许可证保存在 `assets
 
 ## 当前版本验证记录
 
-2026-12-02，在 Windows 的独立 Microsoft Edge 无头浏览器上下文中完成：
+2026-12-03 同步更新参数探索教程，在 Windows 的独立 Microsoft Edge 无头浏览器上下文中检查：
 
-- 43 个 HTML 页面及全部本地资源、页面链接和锚点完整性检查。
+- 44 个 HTML 页面及全部本地资源、页面链接和锚点完整性检查。
+- 参数探索教程、14 项章节任务与整本书保持一致；逐点检查教程命令的配置合法性，并核对 SSH 已归档数据、有效配置和两端态劈裂。
 - 全部 LaTeX 公式构建时严格排版，包含可访问的 MathML；读取时无外部脚本或字体依赖。
 - 六个交互模型的解析极限、对称性、归一化、带隙与部分 SI 数值算例检查。
-- 14 个实际运行的经典模型实例与 15 组模型及输出验证，包含 Ising 全枚举、有限 JW、XX 自由极限、Hubbard 二聚体、BdG 粒子空穴对称、Chern 规范及网格和 Monte Carlo 小系统基准。
+- 继续使用 2026-12-02 已运行的 14 个经典模型实例与 15 组模型及输出验证，包含 Ising 全枚举、有限 JW、XX 自由极限、Hubbard 二聚体、BdG 粒子空穴对称、Chern 规范及网格和 Monte Carlo 小系统基准。本次教程同步核对既有 SSH 归档，没有重跑全部模型。
 - 1440×1000 桌面及 390×844 手机布局、搜索、测验、折叠解答、学习进度、主题、菜单和整本打印样式检查。
 - 浏览器设置为断网后，以 `file://` 加载正文、公式、搜索和交互图。
 

@@ -8,6 +8,7 @@
 | `render-math.cjs` | npm run build 第二步 | 严格排版公式，复制本地 KaTeX 样式和字体 |
 | `check.py` | npm run check 第一步 | 检查页面、链接/锚点、公式、章节与模型组织 |
 | `model-check.cjs` | npm run check 第二步 | 六个交互模型的解析极限和数值关系 |
+| `check_explorations.py` | npm run check:explorations | 验证教程内全部命令的每个配置点，并核对 SSH 算例归档 |
 | `browser-check.cjs` | npm run test:browser | 桌面/手机、交互、打印及断网检查，截图进 test-results/ |
 
 构建需要 Python 3.9+、Node.js 22+ 和 `npm ci`，无需科学计算依赖。模型运行环境另见 [simulations/README.md](../simulations/README.md)。
