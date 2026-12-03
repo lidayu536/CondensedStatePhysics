@@ -11,6 +11,7 @@ sys.path.insert(0,str(ROOT))
 from course import foundations,lattices,electrons,collective,modern,practice,chains,lattice_models
 from course.common import CHAPTERS
 from course.explorations import INVESTIGATIONS
+from course.assessments import SOLUTIONS
 
 class Page(HTMLParser):
     def __init__(self):
@@ -40,6 +41,7 @@ def main():
         if p.remote:errors.append(f'{f.name}: external reading-time assets {p.remote}')
         if re.search(r'\\[\[(]',text):errors.append(f'{f.name}: unrendered formula delimiters')
         if '\ufffd' in text:errors.append(f'{f.name}: invalid Unicode replacement character')
+        if '<!--teaching:' in text:errors.append(f'{f.name}: teaching diagrams not built')
     links=0
     for f,p in pages.items():
         for link in p.links:
@@ -56,6 +58,19 @@ def main():
     if len(CHAPTERS)!=36 or len({c['slug'] for c in CHAPTERS})!=len(CHAPTERS):errors.append('Chapter count or unique slug count is incorrect')
     if sum(len(c['exercises']) for c in CHAPTERS)!=3*len(CHAPTERS):errors.append('Exercise count is incorrect')
     if not all(len(c['sections'])>=4 and c.get('quiz') and len(c['goals'])==3 for c in CHAPTERS):errors.append('Incomplete chapter')
+    if set(SOLUTIONS)!={c['slug'] for c in CHAPTERS}:errors.append('Detailed answer coverage differs from chapter coverage')
+    for chapter in CHAPTERS:
+        slug=chapter['slug'];answers=SOLUTIONS[slug]
+        if len(answers['exercises'])!=3 or len(answers['options'])!=3:errors.append('Incomplete explanations '+slug)
+        for answer in [answers['quiz'],*answers['exercises']]:
+            if answer.count('<h4>')!=3 or '\\[' not in answer or len(re.findall(r'[\u4e00-\u9fff]',answer))<70:
+                errors.append('Missing worked reasoning/formula/check '+slug)
+        chapter_text=(ROOT/'chapters'/f'{slug}.html').read_text(encoding='utf-8')
+        if chapter_text.count('class="solution-detail"')!=4 or chapter_text.count('class="quiz-solution"')!=1 or chapter_text.count('data-teaching="')!=1:
+            errors.append('Generated answer or diagram coverage incomplete '+slug)
+    book_text=(ROOT/'book.html').read_text(encoding='utf-8')
+    if book_text.count('class="solution-detail"')!=144 or book_text.count('class="quiz-solution"')!=36 or book_text.count('data-teaching="')!=36:
+        errors.append('Print book must retain all 144 worked answers, 36 quizzes and 36 diagrams')
     if len(files)!=len(CHAPTERS)+8:errors.append(f'Expected {len(CHAPTERS)+8} HTML files, got {len(files)}')
     catalog=json.loads((ROOT/'simulations/catalog.json').read_text(encoding='utf-8'))
     known={c['key'] for c in catalog['cases']}
@@ -84,7 +99,8 @@ def main():
         if not (ROOT/'chapters'/f'{c["chapter"]}.html').is_file():errors.append('Missing simulation chapter '+c['chapter'])
     readmes=[ROOT/p for p in ('README.md','docs/README.md','course/README.md',
         'chapters/README.md','assets/README.md','assets/vendor/README.md','tools/README.md',
-        'test-results/README.md','simulations/README.md','simulations/common/README.md')]
+        'test-results/README.md','simulations/README.md','simulations/common/README.md',
+        'course/assessments/README.md','assets/teaching/README.md')]
     for case in catalog['cases']:
         readmes.extend((ROOT/case['directory']).rglob('README.md'))
     for readme in readmes:
@@ -99,7 +115,7 @@ def main():
                 errors.append(f'{readme.relative_to(ROOT)}: missing README target {link}')
     if errors:
         print('\n'.join(errors));raise SystemExit(1)
-    chinese=sum(len(re.findall(r'[\u4e00-\u9fff]',str(c))) for c in CHAPTERS)
-    print(f'PASS: {len(files)} HTML pages; {links} local links; {sum(p.math for p in pages.values())} rendered formulas; {len(CHAPTERS)} complete chapters; {3*len(CHAPTERS)} exercises; {len(known)} numerical cases; about {chinese:,} Chinese characters in chapter sources.')
+    chinese=sum(len(re.findall(r'[\u4e00-\u9fff]',str(c))) for c in CHAPTERS)+len(re.findall(r'[\u4e00-\u9fff]',str(SOLUTIONS)))
+    print(f'PASS: {len(files)} HTML pages; {links} local links; {sum(p.math for p in pages.values())} rendered formulas; {len(CHAPTERS)} complete chapters; 144 detailed answers; 36 chapter explainers; {len(known)} numerical cases; about {chinese:,} Chinese characters in chapters and explanations.')
 
 if __name__=='__main__':main()

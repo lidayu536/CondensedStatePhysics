@@ -53,7 +53,11 @@
   dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
   search.addEventListener('input',renderSearch);
   document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();openSearch();}if(event.key==='Escape'){if(dialog.open){event.preventDefault();dialog.close();}toggleSidebar(false);}});
-  $$('.quick-quiz').forEach(quiz=>$('form',quiz).addEventListener('submit',event=>{event.preventDefault();const selected=$('input:checked',quiz);if(!selected)return;const good=Number(selected.value)===Number(quiz.dataset.answer);const result=$('.quiz-result',quiz);result.className='quiz-result '+(good?'correct':'incorrect');result.textContent=(good?'答对了。':'再想一想。')+quiz.dataset.explanation;}));
+  $$('.quick-quiz').forEach(quiz=>{
+    const form=$('form',quiz);if(!form)return;
+    form.addEventListener('submit',event=>{event.preventDefault();const selected=$('input:checked',form);if(!selected)return;const good=Number(selected.value)===Number(quiz.dataset.answer);const result=$('.quiz-result',quiz);result.className='quiz-result '+(good?'correct':'incorrect');result.textContent=(good?'答对了。':'再想一想。')+quiz.dataset.explanation+' 下面已展开完整推导与各选项解释。';$('.quiz-solution',quiz).open=true;});
+    $('.quiz-retry',quiz).addEventListener('click',()=>{form.reset();$('.quiz-result',quiz).textContent='';$('.quiz-solution',quiz).open=false;$('input',form).focus();});
+  });
   const filter=$('#glossary-filter');
   if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLocaleLowerCase();let count=0;$$('.glossary-item').forEach(el=>{el.hidden=!el.textContent.toLocaleLowerCase().includes(q);if(!el.hidden)count++;});$('#glossary-count').textContent='找到 '+count+' 个术语';});
   let closedDetails=[];

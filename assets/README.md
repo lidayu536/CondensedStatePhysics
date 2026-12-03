@@ -7,6 +7,7 @@
 | `style.css` | 布局、手机、主题、打印 | 手工维护 |
 | `app.js` | 导航、搜索、测验、进度、交互 SVG | 手工维护 |
 | `models.js` | 六个交互实验的纯数学函数 | 手工维护，修改后运行快速检查 |
+| `teaching/` | 36 组章节自测图解的纯模型、SVG、滑块、数据表与打印；[说明](teaching/README.md) |
 | `search-index.js` | 全文搜索 | 由课程源码生成 |
 | `favicon.svg` | 网站图标 | 手工维护 |
 | `vendor/` | 第三方样式、字体、许可证 | [vendor/README.md](vendor/README.md) |

@@ -45,11 +45,11 @@ async function run(){
     console.log('PASS: full-text search, empty results, keyboard shortcut and persistent theme.');
     await page.goto(base+'/chapters/10-tight-binding.html');
     assert.ok(await page.locator('math').count()>=3);
-    await page.locator('.quick-quiz input[value="0"]').check();
-    await page.locator('.quick-quiz button').click();
+    await page.locator('.quick-quiz input[type=radio][value="0"]').check();
+    await page.locator('.quick-quiz button[type=submit]').click();
     assert.match(await page.locator('.quiz-result').innerText(),/再想/);
-    await page.locator('.quick-quiz input[value="2"]').check();
-    await page.locator('.quick-quiz button').click();
+    await page.locator('.quick-quiz input[type=radio][value="2"]').check();
+    await page.locator('.quick-quiz button[type=submit]').click();
     assert.match(await page.locator('.quiz-result').innerText(),/答对/);
     await page.locator('#reset-progress').click();
     await page.locator('.mark-complete').click();
@@ -95,8 +95,42 @@ async function run(){
         assert.ok(await img.evaluate(el=>el.complete&&el.naturalWidth>500));
         assert.ok((await img.getAttribute('alt')).length>8);
       }
+      assert.equal(await page.locator('.exercise .solution-detail').count(),3);
+      const quiz=page.locator('.quick-quiz');
+      const correct=Number(await quiz.getAttribute('data-answer'));
+      for(let option=0;option<3;option++){
+        await quiz.locator(`input[type=radio][value="${option}"]`).check();
+        await quiz.locator('button[type=submit]').click();
+        assert.match(await quiz.locator('.quiz-result').innerText(),option===correct?/答对/:/再想/);
+        assert.equal(await quiz.locator('.quiz-solution').getAttribute('open'),'');
+        assert.equal(await quiz.locator('.quiz-options-analysis tbody tr').count(),3);
+        assert.ok(await quiz.locator('.quiz-solution math').count()>0);
+      }
+      await quiz.locator('.quiz-retry').click();
+      assert.equal(await quiz.locator('input[type=radio]:checked').count(),0);
+      assert.equal(await quiz.locator('.quiz-solution').getAttribute('open'),null);
+      await quiz.locator('.teaching-experiment>summary').click();
+      const teaching=quiz.locator('[data-teaching]');
+      assert.equal(await teaching.locator('.teaching-chart title').count(),1);
+      const first=teaching.locator('input[type=range]').first();
+      const initial=await teaching.locator('.teaching-readout').innerText();
+      const isAtMax=(await first.inputValue())===(await first.getAttribute('max'));
+      await first.focus();await first.press(isAtMax?'Home':'End');
+      assert.notEqual(await teaching.locator('.teaching-readout').innerText(),initial,file);
+      assert.ok(!/NaN|Infinity|undefined/.test(await teaching.locator('.teaching-chart').innerHTML()),file);
+      await teaching.locator('.teaching-reset').click();
+      assert.equal(await teaching.locator('.teaching-readout').innerText(),initial);
       await noOverflow();
     }
+    console.log('PASS: all 108 quiz choices, 36 worked quiz solutions, 108 exercise explanations and all chapter sliders/reset controls.');
+    await page.goto(base+'/chapters/28-ssh-boundaries.html#selftest');
+    await page.locator('.teaching-experiment>summary').click();
+    await page.locator('.teaching-widget').scrollIntoViewIfNeeded();
+    await page.locator('.teaching-reflection input').fill('旋转基底会改变单态，平均密度仍不变。');
+    await page.locator('.teaching-compare').click();
+    assert.match(await page.locator('.teaching-feedback').innerText(),/平均密度始终/);
+    await page.locator('.teaching-widget').evaluate(el=>window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-100));
+    await page.screenshot({path:path.join(output,'worked-quiz-interactive-desktop.png')});
     await page.goto(base+'/chapters/28-ssh-boundaries.html#simulation-ssh_open');
     await page.locator('.simulation-figure').scrollIntoViewIfNeeded();
     await page.screenshot({path:path.join(output,'ssh-numerical-chapter.png')});
@@ -117,12 +151,18 @@ async function run(){
     await page.keyboard.press('Escape');
     console.log('PASS: parameter workshop, real SSH data, model tasks, commands and full-text search.');
     await page.goto(base+'/book.html');
+    assert.equal(await page.locator('.quick-quiz').count(),36);
+    assert.equal(await page.locator('.solution-detail').count(),144);
+    assert.equal(await page.locator('[data-teaching]').count(),36);
     assert.equal(await page.locator('.parameter-task').count(),simulationCatalog.cases.length);
     assert.equal(await page.locator('#book-explore-ssh-study tbody tr').count(),3);
     await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
     assert.equal(await page.locator('details:not([open])').count(),0);
     await page.emulateMedia({media:'print'});
     assert.equal(await page.locator('.topbar').isVisible(),false);
+    assert.equal(await page.locator('.quick-quiz').first().isVisible(),true);
+    assert.equal(await page.locator('.quiz-solution').first().isVisible(),true);
+    assert.equal(await page.locator('.teaching-chart').first().isVisible(),true);
     assert.equal(await page.locator('.parameter-task .reproduce').first().isVisible(),true);
     assert.equal(await page.locator('.parameter-task pre').first().isVisible(),true);
     await page.emulateMedia({media:'screen'});
@@ -134,6 +174,14 @@ async function run(){
     await page.locator('#explore-task-ssh_open summary').click();
     await noOverflow();
     await page.screenshot({path:path.join(output,'parameter-exploration-mobile.png')});
+    for(const file of ['02-quantum','18-response','28-ssh-boundaries','35-chern-models']){
+      await page.goto(base+'/chapters/'+file+'.html#selftest');
+      await page.locator('.quiz-solution>summary').click();
+      await page.locator('.teaching-experiment>summary').click();
+      await noOverflow();
+    }
+    await page.locator('.teaching-widget').evaluate(el=>window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-90));
+    await page.screenshot({path:path.join(output,'worked-quiz-interactive-mobile.png')});
     await page.goto(base+'/index.html');
     await page.screenshot({path:path.join(output,'home-mobile.png'),fullPage:true});
     await page.locator('#menu-toggle').click();
@@ -161,8 +209,26 @@ async function run(){
     assert.equal(await local.locator('.parameter-task').count(),simulationCatalog.cases.length);
     await local.locator('#ssh-study img').scrollIntoViewIfNeeded();
     await local.locator('#ssh-study img').evaluate(el=>el.decode());
+    await local.goto(pathToFileURL(path.join(root,'chapters/18-response.html')).href);
+    await local.locator('.teaching-experiment>summary').click();
+    const localBefore=await local.locator('.teaching-readout').innerText();
+    await local.locator('.teaching-controls input').first().focus();
+    await local.locator('.teaching-controls input').first().press('End');
+    assert.notEqual(await local.locator('.teaching-readout').innerText(),localBefore);
     assert.deepEqual(localErrors,[]);
     await offline.close();
+    const noScript=await browser.newContext({javaScriptEnabled:false,offline:true,viewport:{width:1280,height:900}});
+    const readable=await noScript.newPage();
+    await readable.goto(pathToFileURL(path.join(root,'chapters/18-response.html')).href);
+    await readable.locator('.quiz-solution>summary').click();
+    await readable.locator('.teaching-experiment>summary').click();
+    assert.ok(await readable.locator('.quiz-solution math').count()>0);
+    assert.ok(await readable.locator('.teaching-chart .teaching-line').count()>0);
+    assert.match(await readable.locator('.teaching-readout').innerText(),/FWHM/);
+    assert.ok(await readable.locator('.teaching-data tbody tr').count()>0);
+    assert.equal(await readable.locator('.teaching-controls input').first().isDisabled(),true);
+    await noScript.close();
+    console.log('PASS: detailed answers, default SVG plots and numerical tables remain readable with JavaScript disabled.');
     console.log('PASS: file:// reading, local equations, search and experiments work with browser network offline.');
     console.log('All browser checks passed. Screenshots: test-results/');
   } finally {await browser.close();}

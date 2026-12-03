@@ -6,6 +6,8 @@
 | --- | --- |
 | 阅读教程 | 根目录 index.html、models.html、explore.html、book.html；[项目说明](../README.md) |
 | 修改章节、习题、引用 | [course/README.md](../course/README.md) |
+| 修改逐题详解、选项分析 | [assessments/README.md](../course/assessments/README.md) |
+| 修改章节交互图解 | [teaching/README.md](../assets/teaching/README.md) |
 | 查看生成的章节 | [chapters/README.md](../chapters/README.md) |
 | 调整样式或交互 | [assets/README.md](../assets/README.md) |
 | 修改构建与检查 | [tools/README.md](../tools/README.md) |

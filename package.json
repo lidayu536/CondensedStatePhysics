@@ -4,8 +4,8 @@
   "private": true,
   "description": "可离线阅读的中文凝聚态物理理论入门教程",
   "scripts": {
-    "build": "python tools/build.py && node tools/render-math.cjs",
-    "check": "python tools/check.py && node tools/model-check.cjs",
+    "build": "python tools/build.py && node tools/render-teaching.cjs && node tools/render-math.cjs",
+    "check": "python tools/check.py && node tools/model-check.cjs && node tools/teaching-check.cjs",
     "simulate": "python simulations/run.py",
     "check:simulations": "python simulations/validate.py",
     "check:parameters": "python simulations/check_parameters.py",
