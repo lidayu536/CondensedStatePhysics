@@ -26,6 +26,10 @@ REFERENCES = {
     "qwz": ("Qi、Wu、Zhang · Topological quantization of the spin Hall effect", "https://arxiv.org/abs/cond-mat/0505308", "两带晶格模型与拓扑输运的原始论文；本教程选用常见等价参数化。"),
     "haldane": ("TU Delft / QuTech · Haldane model, Berry curvature, and Chern number", "https://topocondmat.org/w4-haldane/haldane-model/", "从蜂窝晶格、谷质量到 Chern 相与边缘的教学推导。"),
     "liebu": ("Lieb、Wu · Exact solution of the one-dimensional Hubbard model", "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.20.1445", "一维排斥 Hubbard 模型的精确解；与有限链电荷间隔相区分。"),
+    "dft": ("Walter Kohn · Nobel Lecture: Electronic structure of matter", "https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.71.1253", "密度泛函的变分基础和 Kohn—Sham 构造；区分精确理论与泛函近似。"),
+    "onsager": ("Lars Onsager · Crystal Statistics I", "https://journals.aps.org/pr/abstract/10.1103/PhysRev.65.117", "零场二维 Ising 自由能与临界条件的原始论文。"),
+    "yang": ("C. N. Yang · The Spontaneous Magnetization of a Two-Dimensional Ising Model", "https://journals.aps.org/pr/abstract/10.1103/PhysRev.85.808", "二维 Ising 自发磁化的原始精确计算；需满足零场、无限体系等条件。"),
+    "toeplitz": ("Deift、Its、Krasovsky · Toeplitz matrices and determinants", "https://arxiv.org/abs/1207.4990", "数学作者关于 Toeplitz 行列式、强 Szegő 定理及 Ising 关联的论文。"),
 }
 
 CHAPTERS = []

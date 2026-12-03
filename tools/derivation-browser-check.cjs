@@ -1,0 +1,101 @@
+/* Focused regression checks for derivation navigation, steps and print fallback. */
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const root=path.resolve(__dirname,'..');
+const base=process.env.BASE_URL || 'http://127.0.0.1:8000';
+async function run(){
+  const edge=process.platform==='win32' && ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe'].some(p=>fs.existsSync(p));
+  const channel=process.env.BROWSER_CHANNEL || (edge?'msedge':undefined);
+  const browser=await chromium.launch({headless:true,...(channel?{channel}:{})});
+  const context=await browser.newContext({viewport:{width:1440,height:1000}});
+  const page=await context.newPage();
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
+  async function noOverflow(){assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow: '+page.url());}
+  try{
+    await page.goto(base+'/derivations.html');
+    const units=await page.locator('.derivation-index-group li').count();
+    assert.ok(units>=117);
+    await page.getByRole('link',{name:'Debye 热容的归一化、积分与 T³ 系数',exact:true}).click();
+    assert.match(page.url(),/07-phonons.html#derive-debye$/);
+    assert.equal(await page.locator('#derive-debye').getAttribute('open'),'');
+    await page.goto(base+'/reference.html');
+    await page.locator('.formula-item').filter({has:page.getByRole('heading',{name:'电子热容',exact:true})}).getByRole('link').click();
+    assert.match(page.url(),/08-fermi-gas.html#derive-sommerfeld$/);
+    assert.equal(await page.locator('#derive-sommerfeld').getAttribute('open'),'');
+    await page.goto(base+'/chapters/17-superconductivity.html#derive-bcs');
+    const card=page.locator('#derive-bcs');
+    assert.equal(await card.getAttribute('open'),'');
+    const count=await card.locator('.derivation-step').count();
+    await card.getByRole('button',{name:'逐步推演',exact:true}).click();
+    assert.equal(await card.locator('.derivation-step:visible').count(),1);
+    assert.equal(await card.getByRole('button',{name:'上一步',exact:true}).isDisabled(),true);
+    for(let i=2;i<=count;i++){
+      await card.getByRole('button',{name:'下一步',exact:true}).click();
+      assert.equal(await card.locator('.derivation-step:visible').count(),i);
+    }
+    assert.equal(await card.getByRole('button',{name:'下一步',exact:true}).isDisabled(),true);
+    await card.getByRole('button',{name:'上一步',exact:true}).click();
+    assert.equal(await card.locator('.derivation-step:visible').count(),count-1);
+    await card.getByRole('button',{name:'显示全部步骤',exact:true}).click();
+    assert.equal(await card.locator('.derivation-step:visible').count(),count);
+    await page.getByRole('button',{name:'收起本章全部推导',exact:true}).click();
+    assert.equal(await page.locator('.derivation-card[open]').count(),0);
+    await page.locator('#section-1 .derivation-source a[href="#derive-bcs"]').first().click();
+    await page.waitForFunction(()=>document.querySelector('#derive-bcs').open);
+    await page.getByRole('button',{name:'展开本章全部推导',exact:true}).click();
+    assert.equal(await page.locator('.derivation-card:not([open])').count(),0);
+    await noOverflow();
+    await card.scrollIntoViewIfNeeded();
+    await page.screenshot({path:path.join(root,'test-results/derivation-desktop.png')});
+    console.log(`PASS: ${units} index destinations, exact formula links, same-hash reopening, sequential controls and expand/collapse.`);
+
+    await page.setViewportSize({width:390,height:844});
+    for(const file of ['06-vibrations','17-superconductivity','26-transverse-ising','33-ising-monte-carlo','35-chern-models']){
+      await page.goto(base+'/chapters/'+file+'.html#derivations');
+      await page.getByRole('button',{name:'展开本章全部推导',exact:true}).click();
+      await noOverflow();
+      assert.equal(await page.locator('.derivation-card:not([open])').count(),0);
+    }
+    await page.goto(base+'/chapters/17-superconductivity.html#derive-bcs');
+    await page.waitForFunction(()=>{const c=document.getElementById('derive-bcs');return c.open && c.getBoundingClientRect().top>=60 && c.getBoundingClientRect().top<200;});
+    await page.screenshot({path:path.join(root,'test-results/derivation-mobile.png')});
+    await page.goto(base+'/chapters/33-ising-monte-carlo.html#derive-magnetization');
+    await page.waitForFunction(()=>{const c=document.getElementById('derive-magnetization');return c.open && c.getBoundingClientRect().top>=60 && c.getBoundingClientRect().top<200;});
+    await page.screenshot({path:path.join(root,'test-results/derivation-ising-mobile.png')});
+    console.log('PASS: expanded derivations and long equations retain mobile page width in five representative chapters.');
+
+    await page.setViewportSize({width:1440,height:1000});
+    await page.goto(base+'/book.html#17-superconductivity-derive-bcs');
+    const bookCard=page.locator('[id="17-superconductivity-derive-bcs"]');
+    await bookCard.getByRole('button',{name:'逐步推演',exact:true}).click();
+    assert.equal(await bookCard.locator('.derivation-step:visible').count(),1);
+    await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+    await page.emulateMedia({media:'print'});
+    assert.equal(await page.locator('.derivation-card').count(),units);
+    assert.equal(await page.locator('.derivation-card:not([open])').count(),0);
+    assert.equal(await bookCard.locator('.derivation-step:visible').count(),await bookCard.locator('.derivation-step').count());
+    assert.equal(await bookCard.locator('.derivation-step-tools').isVisible(),false);
+    await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+    await page.emulateMedia({media:'screen'});
+    assert.equal(await bookCard.locator('.derivation-step:visible').count(),1);
+    console.log('PASS: full-book print expands all derivations and restores every step, preserving the reader state afterward.');
+
+    const noScript=await browser.newContext({javaScriptEnabled:false,offline:true,viewport:{width:1280,height:900}});
+    const offline=await noScript.newPage();
+    await offline.goto(pathToFileURL(path.join(root,'chapters/17-superconductivity.html')).href);
+    const fallback=offline.locator('#derive-bcs');
+    await fallback.locator('summary').click();
+    assert.equal(await fallback.locator('.derivation-step:visible').count(),count);
+    assert.ok(await fallback.locator('math').count()>=count);
+    assert.equal(await fallback.locator('.derivation-step-tools').isVisible(),false);
+    await noScript.close();
+    assert.deepEqual(errors,[]);
+    console.log('PASS: all derivation text and pre-rendered formulas remain readable offline with scripts disabled.');
+  }finally{await browser.close();}
+}
+run().catch(error=>{console.error(error);process.exitCode=1;});

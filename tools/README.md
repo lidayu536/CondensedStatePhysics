@@ -8,10 +8,13 @@
 | `render-teaching.cjs` | npm run build 第二步 | 将章节图解默认 SVG、控件和读数写入 HTML，供离线及无脚本阅读 |
 | `render-math.cjs` | npm run build 第三步 | 严格排版公式，复制本地 KaTeX 样式和字体 |
 | `check.py` | npm run check 第一步 | 检查页面、链接/锚点、公式、章节与模型组织 |
-| `model-check.cjs` | npm run check 第二步 | 六个交互模型的解析极限和数值关系 |
+| `derivations.py` | build.py 调用 | 渲染推导、公式旁入口、索引和公式来源清单 |
+| `check_derivations.py` | npm run check 第二步 | 全节/算例绑定、速查精确入口、整本覆盖；独立积分及算符矩阵核对 |
+| `model-check.cjs` | npm run check 第三步 | 六个交互模型的解析极限和数值关系 |
 | `check_explorations.py` | npm run check:explorations | 验证教程内全部命令的每个配置点，并核对 SSH 算例归档 |
-| `teaching-check.cjs` | npm run check 第三步 | 检查 36 组章节模型的控制范围和重要物理关系 |
+| `teaching-check.cjs` | npm run check 第四步 | 检查 36 组章节模型的控制范围和重要物理关系 |
 | `browser-check.cjs` | npm run test:browser | 桌面/手机、交互、打印及断网检查，截图进 test-results/ |
+| `derivation-browser-check.cjs` | npm run test:browser 后半段 | 推导直达展开、逐步控件、手机长式、整本打印恢复步骤、无脚本离线阅读 |
 
 构建需要 Python 3.9+、Node.js 22+ 和 `npm ci`，无需科学计算依赖。模型运行环境另见 [simulations/README.md](../simulations/README.md)。
 

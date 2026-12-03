@@ -14,12 +14,15 @@
 | `chains.py` | 25—30：一维经典模型 |
 | `lattice_models.py` | 31—35：二维经典模型 |
 | `assessments/` | 144 道题的逐题推导、公式、检查与选择题选项分析；[说明](assessments/README.md) |
+| `derivations/` | 每节正文与算例的推导、假设、定理条件、交叉引用和速查入口；[说明](derivations/README.md) |
 | `explorations.py` | 参数探索方法、14 项逐模型任务与 SSH 归档入口 |
 | `supplements.py` | 中英术语、符号、公式与周计划 |
 
 ## 修改约定
 
 正文通常为含 HTML/LaTeX 的 Python 原始字符串。同步维护模型假设、符号、推导、算例、三道练习及解答、自测与参考资料。章节用 `simulations=[案例 key, …]` 关联真实图像，避免硬编码结果路径。
+
+每个正文小节和算例必须在 `derivations/` 用 `bind()` 连接到具体单元；新增公式前确认其推导含必要中间式，而非只添加一个链接。定义、公设、近似和数学定理应明示身份。公式速查的精确目标在 `derivations/reference.py`。构建器自动生成正文来源入口、推导索引、整本书和 `docs/formula-origins.json`，不能只改生成物。
 
 从根目录执行 `npm run build`、`npm run check`。新增章节还需维护导入顺序、稳定 slug、阶段、先修关系、路线及检查中的章节数量。保留已有 slug，避免破坏书签和本机进度。
 

@@ -1,0 +1,60 @@
+/* Progressive enhancement: all authored steps remain readable without JS. */
+(function () {
+  'use strict';
+  const cards=[...document.querySelectorAll('.derivation-card')];
+  const states=new Map();
+  cards.forEach(card=>{
+    const tools=card.querySelector('.derivation-step-tools');
+    const steps=[...card.querySelectorAll('.derivation-step')];
+    const mode=tools.querySelector('[data-step-mode]');
+    const prev=tools.querySelector('[data-step-prev]');
+    const next=tools.querySelector('[data-step-next]');
+    const output=tools.querySelector('output');
+    const state={sequential:false,index:0};
+    function paint(){
+      steps.forEach((step,i)=>{step.hidden=state.sequential && i>state.index;});
+      mode.textContent=state.sequential?'显示全部步骤':'逐步推演';
+      mode.setAttribute('aria-pressed',String(state.sequential));
+      prev.hidden=next.hidden=!state.sequential;
+      prev.disabled=state.index===0;
+      next.disabled=state.index===steps.length-1;
+      output.textContent=state.sequential?`已展开 ${state.index+1} / ${steps.length} 步`:`共 ${steps.length} 步`;
+    }
+    mode.addEventListener('click',()=>{state.sequential=!state.sequential;state.index=0;paint();});
+    prev.addEventListener('click',()=>{state.index=Math.max(0,state.index-1);paint();});
+    next.addEventListener('click',()=>{state.index=Math.min(steps.length-1,state.index+1);paint();});
+    tools.hidden=false;
+    states.set(card,{state,paint});
+    paint();
+  });
+  document.querySelectorAll('.derivation-gallery').forEach(gallery=>{
+    gallery.querySelector('.derivation-gallery-tools').hidden=false;
+    gallery.querySelector('[data-derive-expand]').addEventListener('click',()=>{
+      gallery.querySelectorAll('.derivation-card').forEach(card=>{
+        card.open=true;const {state,paint}=states.get(card);state.sequential=false;paint();
+      });
+    });
+    gallery.querySelector('[data-derive-collapse]').addEventListener('click',()=>{
+      gallery.querySelectorAll('.derivation-card').forEach(card=>{card.open=false;});
+    });
+  });
+  function revealTarget(){
+    let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+    const target=document.getElementById(id);
+    if(!target || !target.classList.contains('derivation-card'))return;
+    target.open=true;
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+  window.addEventListener('hashchange',revealTarget);
+  // Clicking the current hash again also reopens a card that was collapsed.
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(link && link.hash===location.hash)setTimeout(revealTarget,0);
+  });
+  revealTarget();
+  window.addEventListener('load',()=>{
+    if(document.fonts)document.fonts.ready.then(revealTarget);
+    else revealTarget();
+  },{once:true});
+  // CSS shows all steps while printing; do not change the reader's step state.
+})();

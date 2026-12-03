@@ -1,0 +1,1964 @@
+{
+  "scope": "正文小节及算例的展示公式；逐步推导、自测详解和交互图解在各自内容中解释，不重复递归登记。结构覆盖不等于科学证明。",
+  "chapters": 36,
+  "units": 119,
+  "sections": [
+    {
+      "chapter": "00-orientation",
+      "section": 0,
+      "title": "从材料现象到理论问题",
+      "formulas": [],
+      "derivations": [
+        "chapters/00-orientation.html#derive-question"
+      ]
+    },
+    {
+      "chapter": "00-orientation",
+      "section": 1,
+      "title": "为什么需要有效理论",
+      "formulas": [],
+      "derivations": [
+        "chapters/00-orientation.html#derive-scales"
+      ]
+    },
+    {
+      "chapter": "00-orientation",
+      "section": 2,
+      "title": "每个模型都问四个问题",
+      "formulas": [],
+      "derivations": [
+        "chapters/00-orientation.html#derive-question"
+      ]
+    },
+    {
+      "chapter": "00-orientation",
+      "section": 3,
+      "title": "如何使用这本教程",
+      "formulas": [],
+      "derivations": [
+        "chapters/00-orientation.html#derive-question"
+      ]
+    },
+    {
+      "chapter": "00-orientation",
+      "section": "example",
+      "title": "用能量尺度判断要保留什么",
+      "formulas": [
+        "k_B T \\approx 0.0259\\ \\mathrm{eV}=25.9\\ \\mathrm{meV}."
+      ],
+      "derivations": [
+        "chapters/00-orientation.html#derive-scales"
+      ]
+    },
+    {
+      "chapter": "01-math",
+      "section": 0,
+      "title": "本征问题：寻找不混合的方向",
+      "formulas": [
+        "A\\mathbf v_n=\\lambda_n\\mathbf v_n."
+      ],
+      "derivations": [
+        "chapters/01-math.html#derive-eigen"
+      ]
+    },
+    {
+      "chapter": "01-math",
+      "section": 1,
+      "title": "复数只是记录幅度和相位",
+      "formulas": [
+        "e^{i\\theta}=\\cos\\theta+i\\sin\\theta,\\qquad |z|^2=z^*z."
+      ],
+      "derivations": [
+        "chapters/01-math.html#derive-complex"
+      ]
+    },
+    {
+      "chapter": "01-math",
+      "section": 2,
+      "title": "傅里叶变换：从格点到波矢",
+      "formulas": [
+        "u_j=\\frac1{\\sqrt N}\\sum_k u_k e^{ikja},\\qquad u_k=\\frac1{\\sqrt N}\\sum_j u_j e^{-ikja}.",
+        "\\sum_{j=0}^{N-1}e^{i(k-k')ja}=N\\delta_{kk'}."
+      ],
+      "derivations": [
+        "chapters/01-math.html#derive-fourier"
+      ]
+    },
+    {
+      "chapter": "01-math",
+      "section": 3,
+      "title": "从求和到积分",
+      "formulas": [
+        "\\sum_k \\longrightarrow \\frac{L}{2\\pi}\\int dk,\\qquad \\sum_{\\mathbf k}\\longrightarrow\\frac{V}{(2\\pi)^3}\\int d^3k."
+      ],
+      "derivations": [
+        "chapters/01-math.html#derive-integral"
+      ]
+    },
+    {
+      "chapter": "01-math",
+      "section": "example",
+      "title": "两格点的对称与反对称态",
+      "formulas": [
+        "H=\\begin{pmatrix}\\varepsilon_0&-t\\\\-t&\\varepsilon_0\\end{pmatrix},\\quad E_\\pm=\\varepsilon_0\\pm t."
+      ],
+      "derivations": [
+        "chapters/01-math.html#derive-eigen"
+      ]
+    },
+    {
+      "chapter": "02-quantum",
+      "section": 0,
+      "title": "态、测量与时间演化",
+      "formulas": [
+        "H|n\\rangle=E_n|n\\rangle,\\quad |\\psi(t)\\rangle=\\sum_n c_n e^{-iE_nt/\\hbar}|n\\rangle."
+      ],
+      "derivations": [
+        "chapters/02-quantum.html#derive-postulates"
+      ]
+    },
+    {
+      "chapter": "02-quantum",
+      "section": 1,
+      "title": "先认识自由粒子和谐振子",
+      "formulas": [
+        "H=\\frac{p^2}{2M}+\\frac12M\\omega^2x^2,\\qquad E_n=\\hbar\\omega\\left(n+\\frac12\\right)."
+      ],
+      "derivations": [
+        "chapters/02-quantum.html#derive-oscillator"
+      ]
+    },
+    {
+      "chapter": "02-quantum",
+      "section": 2,
+      "title": "微扰与避免交叉",
+      "formulas": [
+        "H=\\begin{pmatrix}E_1&v\\\\v^*&E_2\\end{pmatrix},\\quad E_\\pm=\\frac{E_1+E_2}{2}\\pm\\sqrt{\\left(\\frac{E_1-E_2}{2}\\right)^2+|v|^2}."
+      ],
+      "derivations": [
+        "chapters/02-quantum.html#derive-mixing"
+      ]
+    },
+    {
+      "chapter": "02-quantum",
+      "section": 3,
+      "title": "自旋与泡利原理",
+      "formulas": [],
+      "derivations": [
+        "chapters/02-quantum.html#derive-spin"
+      ]
+    },
+    {
+      "chapter": "02-quantum",
+      "section": "example",
+      "title": "一个真正可算的避免交叉",
+      "formulas": [],
+      "derivations": [
+        "chapters/02-quantum.html#derive-mixing"
+      ]
+    },
+    {
+      "chapter": "03-statistics",
+      "section": 0,
+      "title": "系综与配分函数",
+      "formulas": [
+        "\\beta=\\frac1{k_BT},\\quad Z=\\sum_s e^{-\\beta E_s},\\quad P_s=\\frac{e^{-\\beta E_s}}Z."
+      ],
+      "derivations": [
+        "chapters/03-statistics.html#derive-canonical"
+      ]
+    },
+    {
+      "chapter": "03-statistics",
+      "section": 1,
+      "title": "化学势是增加粒子的代价",
+      "formulas": [
+        "\\mathcal Z=\\sum_s e^{-\\beta(E_s-\\mu N_s)}."
+      ],
+      "derivations": [
+        "chapters/03-statistics.html#derive-grand"
+      ]
+    },
+    {
+      "chapter": "03-statistics",
+      "section": 2,
+      "title": "电子与声子怎样占据能级",
+      "formulas": [
+        "f(\\varepsilon)=\\frac1{e^{(\\varepsilon-\\mu)/(k_BT)}+1},\\qquad n_B(\\varepsilon)=\\frac1{e^{(\\varepsilon-\\mu)/(k_BT)}-1}."
+      ],
+      "derivations": [
+        "chapters/03-statistics.html#derive-occupation"
+      ]
+    },
+    {
+      "chapter": "03-statistics",
+      "section": 3,
+      "title": "从分布到热容",
+      "formulas": [
+        "N=\\int d\\varepsilon\\,D(\\varepsilon)f(\\varepsilon),\\qquad U=\\int d\\varepsilon\\,\\varepsilon D(\\varepsilon)f(\\varepsilon)."
+      ],
+      "derivations": [
+        "chapters/03-statistics.html#derive-thermal"
+      ]
+    },
+    {
+      "chapter": "03-statistics",
+      "section": "example",
+      "title": "一个两能级系统的热容",
+      "formulas": [
+        "C_V=k_B(\\beta\\Delta)^2\\frac{e^{\\beta\\Delta}}{(1+e^{\\beta\\Delta})^2}."
+      ],
+      "derivations": [
+        "chapters/03-statistics.html#derive-thermal"
+      ]
+    },
+    {
+      "chapter": "04-crystals",
+      "section": 0,
+      "title": "原子为什么聚在一起",
+      "formulas": [],
+      "derivations": [
+        "chapters/04-crystals.html#derive-binding"
+      ]
+    },
+    {
+      "chapter": "04-crystals",
+      "section": 1,
+      "title": "布拉菲格子加基元",
+      "formulas": [
+        "\\mathbf R=n_1\\mathbf a_1+n_2\\mathbf a_2+n_3\\mathbf a_3,\\quad \\mathbf r_{n\\alpha}=\\mathbf R_n+\\boldsymbol\\tau_\\alpha."
+      ],
+      "derivations": [
+        "chapters/04-crystals.html#derive-counting"
+      ]
+    },
+    {
+      "chapter": "04-crystals",
+      "section": 2,
+      "title": "原胞、惯用胞与边界计数",
+      "formulas": [],
+      "derivations": [
+        "chapters/04-crystals.html#derive-counting"
+      ]
+    },
+    {
+      "chapter": "04-crystals",
+      "section": 3,
+      "title": "从对称性预判模型",
+      "formulas": [],
+      "derivations": [
+        "chapters/04-crystals.html#derive-symmetry"
+      ]
+    },
+    {
+      "chapter": "04-crystals",
+      "section": "example",
+      "title": "面心立方的最近邻",
+      "formulas": [],
+      "derivations": [
+        "chapters/04-crystals.html#derive-counting"
+      ]
+    },
+    {
+      "chapter": "05-reciprocal",
+      "section": 0,
+      "title": "倒格子的定义",
+      "formulas": [
+        "\\mathbf a_i\\cdot\\mathbf b_j=2\\pi\\delta_{ij},\\qquad \\mathbf G=h\\mathbf b_1+k\\mathbf b_2+l\\mathbf b_3."
+      ],
+      "derivations": [
+        "chapters/05-reciprocal.html#derive-dual"
+      ]
+    },
+    {
+      "chapter": "05-reciprocal",
+      "section": 1,
+      "title": "衍射为何只在某些方向增强",
+      "formulas": [
+        "A(\\mathbf q)\\propto\\sum_{\\mathbf R}e^{i\\mathbf q\\cdot\\mathbf R}F(\\mathbf q),\\qquad F(\\mathbf q)=\\sum_\\alpha f_\\alpha e^{i\\mathbf q\\cdot\\boldsymbol\\tau_\\alpha}."
+      ],
+      "derivations": [
+        "chapters/05-reciprocal.html#derive-interference"
+      ]
+    },
+    {
+      "chapter": "05-reciprocal",
+      "section": 2,
+      "title": "布拉格定律与晶面",
+      "formulas": [
+        "2d\\sin\\theta=n\\lambda."
+      ],
+      "derivations": [
+        "chapters/05-reciprocal.html#derive-bragg"
+      ]
+    },
+    {
+      "chapter": "05-reciprocal",
+      "section": 3,
+      "title": "第一布里渊区",
+      "formulas": [],
+      "derivations": [
+        "chapters/05-reciprocal.html#derive-bragg"
+      ]
+    },
+    {
+      "chapter": "05-reciprocal",
+      "section": "example",
+      "title": "两个相同原子导致的消光",
+      "formulas": [],
+      "derivations": [
+        "chapters/05-reciprocal.html#derive-interference"
+      ]
+    },
+    {
+      "chapter": "06-vibrations",
+      "section": 0,
+      "title": "谐近似如何产生",
+      "formulas": [
+        "M\\ddot u_j=K(u_{j+1}+u_{j-1}-2u_j)."
+      ],
+      "derivations": [
+        "chapters/06-vibrations.html#derive-mono"
+      ]
+    },
+    {
+      "chapter": "06-vibrations",
+      "section": 1,
+      "title": "一步一步得到色散",
+      "formulas": [
+        "-M\\omega^2=K(e^{ika}+e^{-ika}-2)=-4K\\sin^2(ka/2),",
+        "\\omega(k)=2\\sqrt{K/M}\\,|\\sin(ka/2)|."
+      ],
+      "derivations": [
+        "chapters/06-vibrations.html#derive-mono"
+      ]
+    },
+    {
+      "chapter": "06-vibrations",
+      "section": 2,
+      "title": "为什么会有光学支",
+      "formulas": [
+        "\\omega_\\pm^2=K\\left(\\frac1{M_1}+\\frac1{M_2}\\right)\\pm K\\sqrt{\\left(\\frac1{M_1}+\\frac1{M_2}\\right)^2-\\frac4{M_1M_2}\\sin^2(ka/2)}."
+      ],
+      "derivations": [
+        "chapters/06-vibrations.html#derive-diatomic"
+      ]
+    },
+    {
+      "chapter": "06-vibrations",
+      "section": 3,
+      "title": "三维中的模式计数",
+      "formulas": [],
+      "derivations": [
+        "chapters/06-vibrations.html#derive-modes"
+      ]
+    },
+    {
+      "chapter": "06-vibrations",
+      "section": "example",
+      "title": "估算声速",
+      "formulas": [],
+      "derivations": [
+        "chapters/06-vibrations.html#derive-mono"
+      ]
+    },
+    {
+      "chapter": "07-phonons",
+      "section": 0,
+      "title": "声子不是一个原子",
+      "formulas": [
+        "H_{\\mathrm{ph}}=\\sum_{\\mathbf k,s}\\hbar\\omega_{\\mathbf k s}\\left(b^\\dagger_{\\mathbf k s}b_{\\mathbf k s}+\\frac12\\right)."
+      ],
+      "derivations": [
+        "chapters/07-phonons.html#derive-quantize"
+      ]
+    },
+    {
+      "chapter": "07-phonons",
+      "section": 1,
+      "title": "态密度把色散变成热力学",
+      "formulas": [
+        "D(\\omega)=\\sum_{\\mathbf k,s}\\delta(\\omega-\\omega_{\\mathbf k s}),\\qquad U_{\\mathrm{th}}=\\int_0^\\infty d\\omega\\,D(\\omega)\\hbar\\omega n_B(\\hbar\\omega)."
+      ],
+      "derivations": [
+        "chapters/07-phonons.html#derive-quantize"
+      ]
+    },
+    {
+      "chapter": "07-phonons",
+      "section": 2,
+      "title": "Debye 模型的低温极限",
+      "formulas": [
+        "C_V=9Nk_B\\left(\\frac T{\\Theta_D}\\right)^3\\int_0^{\\Theta_D/T}\\frac{x^4e^x}{(e^x-1)^2}\\,dx.",
+        "C_V\\approx\\frac{12\\pi^4}{5}Nk_B\\left(\\frac T{\\Theta_D}\\right)^3."
+      ],
+      "derivations": [
+        "chapters/07-phonons.html#derive-debye"
+      ]
+    },
+    {
+      "chapter": "07-phonons",
+      "section": 3,
+      "title": "高温、光学模与真实热输运",
+      "formulas": [],
+      "derivations": [
+        "chapters/07-phonons.html#derive-limits"
+      ]
+    },
+    {
+      "chapter": "07-phonons",
+      "section": "example",
+      "title": "低温热容中的两种成分",
+      "formulas": [],
+      "derivations": [
+        "chapters/07-phonons.html#derive-limits"
+      ]
+    },
+    {
+      "chapter": "08-fermi-gas",
+      "section": 0,
+      "title": "从一个球开始数态",
+      "formulas": [
+        "N=2\\frac{V}{(2\\pi)^3}\\frac{4\\pi k_F^3}{3},\\qquad k_F=(3\\pi^2n)^{1/3},\\quad n=N/V.",
+        "E_F=\\frac{\\hbar^2k_F^2}{2m},\\quad v_F=\\frac{\\hbar k_F}{m},\\quad T_F=E_F/k_B."
+      ],
+      "derivations": [
+        "chapters/08-fermi-gas.html#derive-count"
+      ]
+    },
+    {
+      "chapter": "08-fermi-gas",
+      "section": 1,
+      "title": "态密度取决于维数",
+      "formulas": [
+        "\\frac{D(\\varepsilon)}V=\\frac1{2\\pi^2}\\left(\\frac{2m}{\\hbar^2}\\right)^{3/2}\\sqrt\\varepsilon."
+      ],
+      "derivations": [
+        "chapters/08-fermi-gas.html#derive-count"
+      ]
+    },
+    {
+      "chapter": "08-fermi-gas",
+      "section": 2,
+      "title": "为什么室温电子仍高度简并",
+      "formulas": [],
+      "derivations": [
+        "chapters/08-fermi-gas.html#derive-count"
+      ]
+    },
+    {
+      "chapter": "08-fermi-gas",
+      "section": 3,
+      "title": "低温展开与电子热容",
+      "formulas": [
+        "C_V=\\gamma T,\\qquad \\gamma=\\frac{\\pi^2}{3}k_B^2D(E_F)."
+      ],
+      "derivations": [
+        "chapters/08-fermi-gas.html#derive-sommerfeld"
+      ]
+    },
+    {
+      "chapter": "08-fermi-gas",
+      "section": "example",
+      "title": "电子密度的量级",
+      "formulas": [],
+      "derivations": [
+        "chapters/08-fermi-gas.html#derive-count"
+      ]
+    },
+    {
+      "chapter": "09-bloch",
+      "section": 0,
+      "title": "平移对称性决定波函数形式",
+      "formulas": [
+        "\\psi_{n\\mathbf k}(\\mathbf r)=e^{i\\mathbf k\\cdot\\mathbf r}u_{n\\mathbf k}(\\mathbf r),\\qquad u_{n\\mathbf k}(\\mathbf r+\\mathbf R)=u_{n\\mathbf k}(\\mathbf r)."
+      ],
+      "derivations": [
+        "chapters/09-bloch.html#derive-translation"
+      ]
+    },
+    {
+      "chapter": "09-bloch",
+      "section": 1,
+      "title": "周期势耦合哪些平面波",
+      "formulas": [
+        "H=\\begin{pmatrix}\\varepsilon_k&V_G\\\\V_G^*&\\varepsilon_{k-G}\\end{pmatrix}."
+      ],
+      "derivations": [
+        "chapters/09-bloch.html#derive-gap"
+      ]
+    },
+    {
+      "chapter": "09-bloch",
+      "section": 2,
+      "title": "能带图为什么有几种画法",
+      "formulas": [],
+      "derivations": [
+        "chapters/09-bloch.html#derive-translation"
+      ]
+    },
+    {
+      "chapter": "09-bloch",
+      "section": 3,
+      "title": "这项定理何时可以使用",
+      "formulas": [],
+      "derivations": [
+        "chapters/09-bloch.html#derive-translation"
+      ]
+    },
+    {
+      "chapter": "09-bloch",
+      "section": "example",
+      "title": "用傅里叶分量读出带隙",
+      "formulas": [],
+      "derivations": [
+        "chapters/09-bloch.html#derive-gap"
+      ]
+    },
+    {
+      "chapter": "10-tight-binding",
+      "section": 0,
+      "title": "局域轨道构成基底",
+      "formulas": [
+        "H=\\varepsilon_0\\sum_j|j\\rangle\\langle j|-t\\sum_j\\left(|j\\rangle\\langle j+1|+|j+1\\rangle\\langle j|\\right),\\quad t>0."
+      ],
+      "derivations": [
+        "chapters/10-tight-binding.html#derive-projection"
+      ]
+    },
+    {
+      "chapter": "10-tight-binding",
+      "section": 1,
+      "title": "用傅里叶态对角化",
+      "formulas": [
+        "|k\\rangle=\\frac1{\\sqrt N}\\sum_j e^{ikja}|j\\rangle,\\qquad E(k)=\\varepsilon_0-2t\\cos(ka)."
+      ],
+      "derivations": [
+        "chapters/10-tight-binding.html#derive-projection"
+      ]
+    },
+    {
+      "chapter": "10-tight-binding",
+      "section": 2,
+      "title": "速度、有效质量与带底近似",
+      "formulas": [
+        "v(k)=\\frac1\\hbar\\frac{dE}{dk}=\\frac{2ta}{\\hbar}\\sin(ka),\\qquad \\frac1{m^*}=\\frac1{\\hbar^2}\\frac{d^2E}{dk^2}."
+      ],
+      "derivations": [
+        "chapters/10-tight-binding.html#derive-mass"
+      ]
+    },
+    {
+      "chapter": "10-tight-binding",
+      "section": 3,
+      "title": "多个轨道带来矩阵能带",
+      "formulas": [],
+      "derivations": [
+        "chapters/10-tight-binding.html#derive-projection"
+      ]
+    },
+    {
+      "chapter": "10-tight-binding",
+      "section": "example",
+      "title": "一条能带的数值估算",
+      "formulas": [],
+      "derivations": [
+        "chapters/10-tight-binding.html#derive-mass"
+      ]
+    },
+    {
+      "chapter": "11-semiconductors",
+      "section": 0,
+      "title": "填充与能隙共同决定性质",
+      "formulas": [],
+      "derivations": [
+        "chapters/11-semiconductors.html#derive-holes"
+      ]
+    },
+    {
+      "chapter": "11-semiconductors",
+      "section": 1,
+      "title": "电子、空穴与带边参数",
+      "formulas": [],
+      "derivations": [
+        "chapters/11-semiconductors.html#derive-holes"
+      ]
+    },
+    {
+      "chapter": "11-semiconductors",
+      "section": 2,
+      "title": "非简并近似下的载流子数",
+      "formulas": [
+        "n=N_Ce^{-(E_C-\\mu)/(k_BT)},\\quad p=N_Ve^{-(\\mu-E_V)/(k_BT)},\\quad np=N_CN_Ve^{-E_g/(k_BT)}=n_i^2."
+      ],
+      "derivations": [
+        "chapters/11-semiconductors.html#derive-carriers"
+      ]
+    },
+    {
+      "chapter": "11-semiconductors",
+      "section": 3,
+      "title": "掺杂、结与适用温区",
+      "formulas": [],
+      "derivations": [
+        "chapters/11-semiconductors.html#derive-doping"
+      ]
+    },
+    {
+      "chapter": "11-semiconductors",
+      "section": "example",
+      "title": "本征载流子的温度敏感性",
+      "formulas": [],
+      "derivations": [
+        "chapters/11-semiconductors.html#derive-carriers"
+      ]
+    },
+    {
+      "chapter": "12-transport",
+      "section": 0,
+      "title": "最小的弛豫模型",
+      "formulas": [
+        "m\\frac{d\\mathbf v}{dt}=-e\\mathbf E-\\frac{m\\mathbf v}{\\tau},\\quad \\mathbf j=-ne\\mathbf v,\\quad \\sigma_0=\\frac{ne^2\\tau}{m}."
+      ],
+      "derivations": [
+        "chapters/12-transport.html#derive-drude"
+      ]
+    },
+    {
+      "chapter": "12-transport",
+      "section": 1,
+      "title": "半经典电子与 Boltzmann 方程",
+      "formulas": [
+        "\\dot{\\mathbf r}=\\frac1\\hbar\\nabla_{\\mathbf k}\\varepsilon_n,\\qquad \\hbar\\dot{\\mathbf k}=-e(\\mathbf E+\\dot{\\mathbf r}\\times\\mathbf B)."
+      ],
+      "derivations": [
+        "chapters/12-transport.html#derive-boltzmann"
+      ]
+    },
+    {
+      "chapter": "12-transport",
+      "section": 2,
+      "title": "平均自由程与电阻来源",
+      "formulas": [],
+      "derivations": [
+        "chapters/12-transport.html#derive-drude"
+      ]
+    },
+    {
+      "chapter": "12-transport",
+      "section": 3,
+      "title": "霍尔电压与热电联系",
+      "formulas": [
+        "R_H=-\\frac1{ne},\\qquad \\mu_{\\mathrm{mob}}=\\frac{e\\tau}{m}."
+      ],
+      "derivations": [
+        "chapters/12-transport.html#derive-hall"
+      ]
+    },
+    {
+      "chapter": "12-transport",
+      "section": "example",
+      "title": "从弛豫时间算电阻率",
+      "formulas": [],
+      "derivations": [
+        "chapters/12-transport.html#derive-drude"
+      ]
+    },
+    {
+      "chapter": "13-second-quantization",
+      "section": 0,
+      "title": "为什么改用占据数",
+      "formulas": [],
+      "derivations": [
+        "chapters/13-second-quantization.html#derive-fock"
+      ]
+    },
+    {
+      "chapter": "13-second-quantization",
+      "section": 1,
+      "title": "算符代数包含统计",
+      "formulas": [
+        "[b_i,b_j^\\dagger]=\\delta_{ij},\\qquad \\{c_i,c_j^\\dagger\\}=\\delta_{ij},\\quad \\{c_i,c_j\\}=0.",
+        "\\hat n_i=c_i^\\dagger c_i,\\qquad \\hat n_i^2=\\hat n_i\\quad\\text{（单个费米态）}."
+      ],
+      "derivations": [
+        "chapters/13-second-quantization.html#derive-fock"
+      ]
+    },
+    {
+      "chapter": "13-second-quantization",
+      "section": 2,
+      "title": "从单体矩阵到多体算符",
+      "formulas": [
+        "\\hat H_0=\\sum_{ij,\\sigma}h_{ij}c^\\dagger_{i\\sigma}c_{j\\sigma}."
+      ],
+      "derivations": [
+        "chapters/13-second-quantization.html#derive-operators"
+      ]
+    },
+    {
+      "chapter": "13-second-quantization",
+      "section": 3,
+      "title": "相互作用为什么有四个算符",
+      "formulas": [
+        "\\hat H_U=U\\sum_i\\hat n_{i\\uparrow}\\hat n_{i\\downarrow}."
+      ],
+      "derivations": [
+        "chapters/13-second-quantization.html#derive-operators"
+      ]
+    },
+    {
+      "chapter": "13-second-quantization",
+      "section": "example",
+      "title": "单格点 Hubbard 原子的四种态",
+      "formulas": [],
+      "derivations": [
+        "chapters/13-second-quantization.html#derive-fock"
+      ]
+    },
+    {
+      "chapter": "14-interactions",
+      "section": 0,
+      "title": "屏蔽让长程扰动变短",
+      "formulas": [
+        "k_{\\mathrm{TF}}^2=\\frac{e^2}{\\varepsilon_0\\varepsilon_r}\\frac{\\partial n}{\\partial\\mu}."
+      ],
+      "derivations": [
+        "chapters/14-interactions.html#derive-screening"
+      ]
+    },
+    {
+      "chapter": "14-interactions",
+      "section": 1,
+      "title": "Landau 费米液体的准粒子",
+      "formulas": [],
+      "derivations": [
+        "chapters/14-interactions.html#derive-quasiparticle"
+      ]
+    },
+    {
+      "chapter": "14-interactions",
+      "section": 2,
+      "title": "Hubbard 模型的竞争",
+      "formulas": [
+        "H=-t\\sum_{\\langle ij\\rangle,\\sigma}(c^\\dagger_{i\\sigma}c_{j\\sigma}+\\mathrm{h.c.})+U\\sum_i n_{i\\uparrow}n_{i\\downarrow}."
+      ],
+      "derivations": [
+        "chapters/14-interactions.html#derive-exchange"
+      ]
+    },
+    {
+      "chapter": "14-interactions",
+      "section": 3,
+      "title": "超交换与模型选择",
+      "formulas": [
+        "J\\approx\\frac{4t^2}{U}>0."
+      ],
+      "derivations": [
+        "chapters/14-interactions.html#derive-exchange"
+      ]
+    },
+    {
+      "chapter": "14-interactions",
+      "section": "example",
+      "title": "从电荷能标到磁能标",
+      "formulas": [],
+      "derivations": [
+        "chapters/14-interactions.html#derive-exchange"
+      ]
+    },
+    {
+      "chapter": "15-magnetism",
+      "section": 0,
+      "title": "先区分磁矩与磁序",
+      "formulas": [],
+      "derivations": [
+        "chapters/15-magnetism.html#derive-moments",
+        "chapters/15-magnetism.html#derive-pauli"
+      ]
+    },
+    {
+      "chapter": "15-magnetism",
+      "section": 1,
+      "title": "最小自旋模型与符号约定",
+      "formulas": [
+        "H_{\\mathrm{Ising}}=-J\\sum_{\\langle ij\\rangle}s_i s_j-h\\sum_i s_i,\\quad s_i=\\pm1,",
+        "H_{\\mathrm{Heis}}=J_H\\sum_{\\langle ij\\rangle}\\mathbf S_i\\cdot\\mathbf S_j."
+      ],
+      "derivations": [
+        "chapters/15-magnetism.html#derive-moments"
+      ]
+    },
+    {
+      "chapter": "15-magnetism",
+      "section": 2,
+      "title": "平均场看到什么，漏掉什么",
+      "formulas": [
+        "m=\\tanh[\\beta(zJm+h)]."
+      ],
+      "derivations": [
+        "chapters/15-magnetism.html#derive-meanfield"
+      ]
+    },
+    {
+      "chapter": "15-magnetism",
+      "section": 3,
+      "title": "自旋波与维数限制",
+      "formulas": [],
+      "derivations": [
+        "chapters/15-magnetism.html#derive-spinwaves"
+      ]
+    },
+    {
+      "chapter": "15-magnetism",
+      "section": "example",
+      "title": "平均场温度只是近似",
+      "formulas": [],
+      "derivations": [
+        "chapters/15-magnetism.html#derive-meanfield"
+      ]
+    },
+    {
+      "chapter": "16-phase-transitions",
+      "section": 0,
+      "title": "自由能与序参量",
+      "formulas": [
+        "f(m)=f_0+\\frac a2m^2+\\frac b4m^4-hm,\\quad a=a_0(T-T_c),\\quad b>0."
+      ],
+      "derivations": [
+        "chapters/16-phase-transitions.html#derive-landau"
+      ]
+    },
+    {
+      "chapter": "16-phase-transitions",
+      "section": 1,
+      "title": "求极值而不是只看曲线",
+      "formulas": [
+        "\\frac{\\partial f}{\\partial m}=am+bm^3-h=0."
+      ],
+      "derivations": [
+        "chapters/16-phase-transitions.html#derive-landau"
+      ]
+    },
+    {
+      "chapter": "16-phase-transitions",
+      "section": 2,
+      "title": "空间变化带来关联长度",
+      "formulas": [
+        "F[m]=\\int d^dr\\left[\\frac a2m^2+\\frac b4m^4+\\frac\\kappa2|\\nabla m|^2\\right]."
+      ],
+      "derivations": [
+        "chapters/16-phase-transitions.html#derive-correlation"
+      ]
+    },
+    {
+      "chapter": "16-phase-transitions",
+      "section": 3,
+      "title": "重整化群的核心动作",
+      "formulas": [],
+      "derivations": [
+        "chapters/16-phase-transitions.html#derive-rg"
+      ]
+    },
+    {
+      "chapter": "16-phase-transitions",
+      "section": "example",
+      "title": "自由能极值检查",
+      "formulas": [],
+      "derivations": [
+        "chapters/16-phase-transitions.html#derive-landau"
+      ]
+    },
+    {
+      "chapter": "17-superconductivity",
+      "section": 0,
+      "title": "Meissner 效应的含义",
+      "formulas": [],
+      "derivations": [
+        "chapters/17-superconductivity.html#derive-london"
+      ]
+    },
+    {
+      "chapter": "17-superconductivity",
+      "section": 1,
+      "title": "Cooper 不稳定性与 BCS 图像",
+      "formulas": [
+        "E_k=\\sqrt{\\xi_k^2+|\\Delta|^2},\\qquad \\xi_k=\\varepsilon_k-\\mu."
+      ],
+      "derivations": [
+        "chapters/17-superconductivity.html#derive-cooper",
+        "chapters/17-superconductivity.html#derive-bcs",
+        "chapters/17-superconductivity.html#derive-bcs-integral"
+      ]
+    },
+    {
+      "chapter": "17-superconductivity",
+      "section": 2,
+      "title": "Ginzburg—Landau 理论与两种长度",
+      "formulas": [
+        "F=\\int d^3r\\left[\\alpha|\\psi|^2+\\frac\\beta2|\\psi|^4+\\frac1{2m^*}|(-i\\hbar\\nabla-q^*\\mathbf A)\\psi|^2+\\frac{B^2}{2\\mu_0}\\right]."
+      ],
+      "derivations": [
+        "chapters/17-superconductivity.html#derive-gl",
+        "chapters/17-superconductivity.html#derive-interface"
+      ]
+    },
+    {
+      "chapter": "17-superconductivity",
+      "section": 3,
+      "title": "磁通量子与 Josephson 关系",
+      "formulas": [
+        "\\Phi_0=\\frac h{2e}\\approx2.068\\times10^{-15}\\ \\mathrm{Wb},\\quad I=I_c\\sin\\varphi,\\quad \\frac{d\\varphi}{dt}=\\frac{2eV}{\\hbar}."
+      ],
+      "derivations": [
+        "chapters/17-superconductivity.html#derive-phase"
+      ]
+    },
+    {
+      "chapter": "17-superconductivity",
+      "section": "example",
+      "title": "从 Tc 估算能隙",
+      "formulas": [],
+      "derivations": [
+        "chapters/17-superconductivity.html#derive-bcs",
+        "chapters/17-superconductivity.html#derive-phase"
+      ]
+    },
+    {
+      "chapter": "18-response",
+      "section": 0,
+      "title": "从小扰动定义响应",
+      "formulas": [
+        "\\delta\\langle A(t)\\rangle=\\int_{-\\infty}^{\\infty}\\chi_{AB}(t-t')f(t')\\,dt',\\quad \\chi_{AB}(t)=\\frac i\\hbar\\theta(t)\\langle[A(t),B(0)]\\rangle_0."
+      ],
+      "derivations": [
+        "chapters/18-response.html#derive-kubo"
+      ]
+    },
+    {
+      "chapter": "18-response",
+      "section": 1,
+      "title": "关联函数回答涨落如何相连",
+      "formulas": [],
+      "derivations": [
+        "chapters/18-response.html#derive-kubo"
+      ]
+    },
+    {
+      "chapter": "18-response",
+      "section": 2,
+      "title": "格林函数与谱峰",
+      "formulas": [
+        "\\mathcal G^R(k,E)=\\frac1\\hbar\\int dt\\,e^{iEt/\\hbar}G^R(k,t),\\quad \\mathcal G^R_0(k,E)=\\frac1{E-\\xi_k+i0^+}.",
+        "\\mathcal G^R=\\frac1{E-\\xi_k-\\Sigma^R(k,E)},\\qquad A(k,E)=-\\frac1\\pi\\operatorname{Im}\\mathcal G^R(k,E)."
+      ],
+      "derivations": [
+        "chapters/18-response.html#derive-spectral"
+      ]
+    },
+    {
+      "chapter": "18-response",
+      "section": 3,
+      "title": "哪些问题需要什么函数",
+      "formulas": [],
+      "derivations": [
+        "chapters/18-response.html#derive-transport"
+      ]
+    },
+    {
+      "chapter": "18-response",
+      "section": "example",
+      "title": "一个 Lorentz 谱峰",
+      "formulas": [
+        "A(k,E)=\\frac1\\pi\\frac\\Gamma{(E-\\xi_k)^2+\\Gamma^2}."
+      ],
+      "derivations": [
+        "chapters/18-response.html#derive-spectral"
+      ]
+    },
+    {
+      "chapter": "19-disorder",
+      "section": 0,
+      "title": "在紧束缚链上加入随机势",
+      "formulas": [
+        "H=-t\\sum_j(c^\\dagger_jc_{j+1}+\\mathrm{h.c.})+\\sum_j w_j n_j."
+      ],
+      "derivations": [
+        "chapters/19-disorder.html#derive-scales"
+      ]
+    },
+    {
+      "chapter": "19-disorder",
+      "section": 1,
+      "title": "三个传输区间",
+      "formulas": [],
+      "derivations": [
+        "chapters/19-disorder.html#derive-scales"
+      ]
+    },
+    {
+      "chapter": "19-disorder",
+      "section": 2,
+      "title": "干涉如何修正电导",
+      "formulas": [],
+      "derivations": [
+        "chapters/19-disorder.html#derive-interference"
+      ]
+    },
+    {
+      "chapter": "19-disorder",
+      "section": 3,
+      "title": "从数值波函数判别",
+      "formulas": [
+        "\\mathrm{IPR}=\\sum_j|\\psi_j|^4,\\qquad \\sum_j|\\psi_j|^2=1."
+      ],
+      "derivations": [
+        "chapters/19-disorder.html#derive-ipr"
+      ]
+    },
+    {
+      "chapter": "19-disorder",
+      "section": "example",
+      "title": "扩展与集中态的 IPR",
+      "formulas": [],
+      "derivations": [
+        "chapters/19-disorder.html#derive-ipr"
+      ]
+    },
+    {
+      "chapter": "20-topology",
+      "section": 0,
+      "title": "从动力学相位到几何相位",
+      "formulas": [
+        "\\mathbf A_n(\\mathbf k)=i\\langle u_{n\\mathbf k}|\\nabla_{\\mathbf k}u_{n\\mathbf k}\\rangle,\\quad \\gamma_n=\\oint\\mathbf A_n\\cdot d\\mathbf k."
+      ],
+      "derivations": [
+        "chapters/20-topology.html#derive-berry"
+      ]
+    },
+    {
+      "chapter": "20-topology",
+      "section": 1,
+      "title": "SSH：最小的二聚化链",
+      "formulas": [
+        "H(k)=\\begin{pmatrix}0&t_1+t_2e^{-ik}\\\\t_1+t_2e^{ik}&0\\end{pmatrix}=d_x\\sigma_x+d_y\\sigma_y,",
+        "E_\\pm(k)=\\pm\\sqrt{t_1^2+t_2^2+2t_1t_2\\cos k}."
+      ],
+      "derivations": [
+        "chapters/20-topology.html#derive-ssh"
+      ]
+    },
+    {
+      "chapter": "20-topology",
+      "section": 2,
+      "title": "体边对应需要边界与对称性",
+      "formulas": [],
+      "derivations": [
+        "chapters/20-topology.html#derive-ssh"
+      ]
+    },
+    {
+      "chapter": "20-topology",
+      "section": 3,
+      "title": "从绕数到 Chern 数",
+      "formulas": [
+        "\\Omega_n=\\partial_{k_x}A_{n,y}-\\partial_{k_y}A_{n,x},\\qquad C_n=\\frac1{2\\pi}\\int_{\\mathrm{BZ}}\\Omega_n\\,d^2k.",
+        "E_n=\\hbar\\omega_c(n+1/2),\\quad\\omega_c=\\frac{e|B|}{m},\\quad\\frac{N_{\\mathrm{LL}}}{A}=\\frac{e|B|}{h},\\quad n=0,1,2,\\ldots"
+      ],
+      "derivations": [
+        "chapters/20-topology.html#derive-berry",
+        "chapters/20-topology.html#derive-hall",
+        "chapters/20-topology.html#derive-landaulevels"
+      ]
+    },
+    {
+      "chapter": "20-topology",
+      "section": "example",
+      "title": "SSH 能隙与绕数",
+      "formulas": [],
+      "derivations": [
+        "chapters/20-topology.html#derive-ssh"
+      ]
+    },
+    {
+      "chapter": "21-low-dimensional",
+      "section": 0,
+      "title": "维数改变低能运动",
+      "formulas": [],
+      "derivations": [
+        "chapters/21-low-dimensional.html#derive-liquid"
+      ]
+    },
+    {
+      "chapter": "21-low-dimensional",
+      "section": 1,
+      "title": "二维相位涨落与准长程序",
+      "formulas": [
+        "F[\\theta]=\\frac{\\rho_s}{2}\\int d^2r\\,|\\nabla\\theta|^2."
+      ],
+      "derivations": [
+        "chapters/21-low-dimensional.html#derive-phasefluctuation"
+      ]
+    },
+    {
+      "chapter": "21-low-dimensional",
+      "section": 2,
+      "title": "BKT：涡旋能量与熵的竞争",
+      "formulas": [
+        "k_BT_{\\mathrm{BKT}}=\\frac\\pi2\\rho_s(T_{\\mathrm{BKT}}^-)."
+      ],
+      "derivations": [
+        "chapters/21-low-dimensional.html#derive-vortex"
+      ]
+    },
+    {
+      "chapter": "21-low-dimensional",
+      "section": 3,
+      "title": "边缘、缺陷与器件尺度",
+      "formulas": [
+        "G=\\frac{e^2}{h}\\sum_n T_n."
+      ],
+      "derivations": [
+        "chapters/21-low-dimensional.html#derive-landauer"
+      ]
+    },
+    {
+      "chapter": "21-low-dimensional",
+      "section": "example",
+      "title": "单通道量子电导",
+      "formulas": [],
+      "derivations": [
+        "chapters/21-low-dimensional.html#derive-landauer"
+      ]
+    },
+    {
+      "chapter": "22-numerics",
+      "section": 0,
+      "title": "第一步：一个可验证的小矩阵",
+      "formulas": [],
+      "derivations": [
+        "chapters/22-numerics.html#derive-matrix"
+      ]
+    },
+    {
+      "chapter": "22-numerics",
+      "section": 1,
+      "title": "精确对角化：精确的是给定有限模型",
+      "formulas": [],
+      "derivations": [
+        "chapters/22-numerics.html#derive-matrix"
+      ]
+    },
+    {
+      "chapter": "22-numerics",
+      "section": 2,
+      "title": "多体方法各有优势",
+      "formulas": [],
+      "derivations": [
+        "chapters/22-numerics.html#derive-methods"
+      ]
+    },
+    {
+      "chapter": "22-numerics",
+      "section": 3,
+      "title": "DFT 与可复现计算",
+      "formulas": [],
+      "derivations": [
+        "chapters/22-numerics.html#derive-dft"
+      ]
+    },
+    {
+      "chapter": "22-numerics",
+      "section": 4,
+      "title": "把参数扫描设计成一次实验",
+      "formulas": [],
+      "derivations": [
+        "chapters/22-numerics.html#derive-evidence"
+      ]
+    },
+    {
+      "chapter": "22-numerics",
+      "section": 5,
+      "title": "保存输入以后，还要保存判断依据",
+      "formulas": [],
+      "derivations": [
+        "chapters/22-numerics.html#derive-evidence"
+      ]
+    },
+    {
+      "chapter": "22-numerics",
+      "section": "example",
+      "title": "无需第三方库的可运行 Python 算例",
+      "formulas": [],
+      "derivations": [
+        "chapters/22-numerics.html#derive-matrix"
+      ]
+    },
+    {
+      "chapter": "23-experiments",
+      "section": 0,
+      "title": "结构、振动与热力学",
+      "formulas": [],
+      "derivations": [
+        "chapters/23-experiments.html#derive-probes"
+      ]
+    },
+    {
+      "chapter": "23-experiments",
+      "section": 1,
+      "title": "电子结构和输运",
+      "formulas": [],
+      "derivations": [
+        "chapters/23-experiments.html#derive-oscillations"
+      ]
+    },
+    {
+      "chapter": "23-experiments",
+      "section": 2,
+      "title": "判断一个“能隙”是什么",
+      "formulas": [],
+      "derivations": [
+        "chapters/23-experiments.html#derive-activation"
+      ]
+    },
+    {
+      "chapter": "23-experiments",
+      "section": 3,
+      "title": "一个可信结论的最小结构",
+      "formulas": [],
+      "derivations": [
+        "chapters/23-experiments.html#derive-inference"
+      ]
+    },
+    {
+      "chapter": "23-experiments",
+      "section": "example",
+      "title": "从斜率估激活能",
+      "formulas": [],
+      "derivations": [
+        "chapters/23-experiments.html#derive-activation"
+      ]
+    },
+    {
+      "chapter": "24-projects",
+      "section": 0,
+      "title": "项目一：用振动解释低温热容",
+      "formulas": [],
+      "derivations": [
+        "chapters/24-projects.html#derive-phononproject"
+      ]
+    },
+    {
+      "chapter": "24-projects",
+      "section": 1,
+      "title": "项目二：从一条带到一种材料",
+      "formulas": [],
+      "derivations": [
+        "chapters/24-projects.html#derive-bandproject"
+      ]
+    },
+    {
+      "chapter": "24-projects",
+      "section": 2,
+      "title": "项目三：同谱的两条 SSH 链",
+      "formulas": [],
+      "derivations": [
+        "chapters/24-projects.html#derive-bandproject"
+      ]
+    },
+    {
+      "chapter": "24-projects",
+      "section": 3,
+      "title": "如何写一份小研究记录",
+      "formulas": [],
+      "derivations": [
+        "chapters/24-projects.html#derive-sshscan"
+      ]
+    },
+    {
+      "chapter": "24-projects",
+      "section": 4,
+      "title": "把项目三做成一次可验收的参数研究",
+      "formulas": [],
+      "derivations": [
+        "chapters/24-projects.html#derive-sshscan"
+      ]
+    },
+    {
+      "chapter": "24-projects",
+      "section": "example",
+      "title": "一份合格的结论示例",
+      "formulas": [],
+      "derivations": [
+        "chapters/24-projects.html#derive-sshscan"
+      ]
+    },
+    {
+      "chapter": "25-ising-transfer",
+      "section": 0,
+      "title": "自旋、边界和场的约定",
+      "formulas": [
+        "H=-J\\sum_{j=1}^L s_js_{j+1}-h\\sum_{j=1}^L s_j."
+      ],
+      "derivations": [
+        "chapters/25-ising-transfer.html#derive-transfer"
+      ]
+    },
+    {
+      "chapter": "25-ising-transfer",
+      "section": 1,
+      "title": "把场平均分到相邻两条键",
+      "formulas": [
+        "T_{ss'}=e^{\\beta[Jss'+h(s+s')/2]},\\quad T=\\begin{pmatrix}e^{\\beta(J+h)}&e^{-\\beta J}\\\\e^{-\\beta J}&e^{\\beta(J-h)}\\end{pmatrix}.",
+        "\\lambda_\\pm=e^{\\beta J}\\cosh(\\beta h)\\pm\\sqrt{e^{2\\beta J}\\sinh^2(\\beta h)+e^{-2\\beta J}},\\qquad f=-k_BT\\ln\\lambda_+."
+      ],
+      "derivations": [
+        "chapters/25-ising-transfer.html#derive-transfer"
+      ]
+    },
+    {
+      "chapter": "25-ising-transfer",
+      "section": 2,
+      "title": "零场下把热力学真正算出来",
+      "formulas": [
+        "u=-J\\tanh(\\beta J),\\qquad \\frac{C}{Lk_B}=(\\beta J)^2\\operatorname{sech}^2(\\beta J)."
+      ],
+      "derivations": [
+        "chapters/25-ising-transfer.html#derive-thermo"
+      ]
+    },
+    {
+      "chapter": "25-ising-transfer",
+      "section": 3,
+      "title": "关联函数告诉我们畴有多大",
+      "formulas": [
+        "\\langle s_0s_r\\rangle=[\\tanh(\\beta J)]^r=e^{-r/\\xi},\\qquad \\xi=-\\frac1{\\ln\\tanh(\\beta J)}."
+      ],
+      "derivations": [
+        "chapters/25-ising-transfer.html#derive-correlation"
+      ]
+    },
+    {
+      "chapter": "25-ising-transfer",
+      "section": 4,
+      "title": "算法：先枚举，再相信压缩后的答案",
+      "formulas": [],
+      "derivations": [
+        "chapters/25-ising-transfer.html#derive-transfer"
+      ]
+    },
+    {
+      "chapter": "25-ising-transfer",
+      "section": "example",
+      "title": "在 T=J/kB 处做一次量级检查",
+      "formulas": [],
+      "derivations": [
+        "chapters/25-ising-transfer.html#derive-thermo",
+        "chapters/25-ising-transfer.html#derive-correlation"
+      ]
+    },
+    {
+      "chapter": "26-transverse-ising",
+      "section": 0,
+      "title": "一个场为何改变整个问题",
+      "formulas": [
+        "H=-J\\sum_j\\sigma_j^z\\sigma_{j+1}^z-h\\sum_j\\sigma_j^x,\\qquad g=h/J,\\quad J>0."
+      ],
+      "derivations": [
+        "chapters/26-transverse-ising.html#derive-spectrum"
+      ]
+    },
+    {
+      "chapter": "26-transverse-ising",
+      "section": 1,
+      "title": "Jordan—Wigner 字符串做了什么",
+      "formulas": [
+        "c_j=\\left(\\prod_{\\ell<j}\\tau_\\ell^z\\right)\\tau_j^+,\\qquad n_j=c_j^\\dagger c_j."
+      ],
+      "derivations": [
+        "chapters/26-transverse-ising.html#derive-jw"
+      ]
+    },
+    {
+      "chapter": "26-transverse-ising",
+      "section": 2,
+      "title": "Bogoliubov 对角化给出什么",
+      "formulas": [
+        "\\epsilon_k=2J\\sqrt{(g-\\cos k)^2+\\sin^2 k},\\qquad \\Delta_{\\rm bulk}=2J|1-g|."
+      ],
+      "derivations": [
+        "chapters/26-transverse-ising.html#derive-spectrum"
+      ]
+    },
+    {
+      "chapter": "26-transverse-ising",
+      "section": 3,
+      "title": "有序、对称和有限链的三种“隙”",
+      "formulas": [],
+      "derivations": [
+        "chapters/26-transverse-ising.html#derive-order"
+      ]
+    },
+    {
+      "chapter": "26-transverse-ising",
+      "section": 4,
+      "title": "如何建立计算矩阵",
+      "formulas": [],
+      "derivations": [
+        "chapters/26-transverse-ising.html#derive-spectrum"
+      ]
+    },
+    {
+      "chapter": "26-transverse-ising",
+      "section": "example",
+      "title": "先检查两个极限",
+      "formulas": [],
+      "derivations": [
+        "chapters/26-transverse-ising.html#derive-spectrum"
+      ]
+    },
+    {
+      "chapter": "27-spin-chains",
+      "section": 0,
+      "title": "把几个模型放进同一张公式",
+      "formulas": [
+        "H_{\\rm XXZ}=J\\sum_j(S_j^xS_{j+1}^x+S_j^yS_{j+1}^y+\\Delta S_j^zS_{j+1}^z)-h\\sum_jS_j^z."
+      ],
+      "derivations": [
+        "chapters/27-spin-chains.html#derive-twospins"
+      ]
+    },
+    {
+      "chapter": "27-spin-chains",
+      "section": 1,
+      "title": "两自旋问题是最小检验器",
+      "formulas": [
+        "\\mathbf S_1\\cdot\\mathbf S_2=\\frac12[\\mathbf S_{\\rm tot}^2-\\mathbf S_1^2-\\mathbf S_2^2]."
+      ],
+      "derivations": [
+        "chapters/27-spin-chains.html#derive-twospins"
+      ]
+    },
+    {
+      "chapter": "27-spin-chains",
+      "section": 2,
+      "title": "XX 的自由费米子，XXZ 的相互作用",
+      "formulas": [
+        "\\Delta J S_j^zS_{j+1}^z=\\Delta J(n_j-1/2)(n_{j+1}-1/2)."
+      ],
+      "derivations": [
+        "chapters/27-spin-chains.html#derive-free"
+      ]
+    },
+    {
+      "chapter": "27-spin-chains",
+      "section": 3,
+      "title": "XY 的能谱与可解性分界",
+      "formulas": [
+        "\\epsilon_k=\\sqrt{(J\\cos k-h)^2+(J\\gamma\\sin k)^2}."
+      ],
+      "derivations": [
+        "chapters/27-spin-chains.html#derive-free"
+      ]
+    },
+    {
+      "chapter": "27-spin-chains",
+      "section": 4,
+      "title": "一维相图与 Bethe ansatz 的角色",
+      "formulas": [],
+      "derivations": [
+        "chapters/27-spin-chains.html#derive-bethe"
+      ]
+    },
+    {
+      "chapter": "27-spin-chains",
+      "section": 5,
+      "title": "数值：先利用守恒量",
+      "formulas": [],
+      "derivations": [
+        "chapters/27-spin-chains.html#derive-sector"
+      ]
+    },
+    {
+      "chapter": "27-spin-chains",
+      "section": "example",
+      "title": "为什么 ↑↓ 不是两自旋量子基态",
+      "formulas": [],
+      "derivations": [
+        "chapters/27-spin-chains.html#derive-twospins"
+      ]
+    },
+    {
+      "chapter": "28-ssh-boundaries",
+      "section": 0,
+      "title": "先固定晶胞与截断",
+      "formulas": [],
+      "derivations": [
+        "chapters/28-ssh-boundaries.html#derive-zero"
+      ]
+    },
+    {
+      "chapter": "28-ssh-boundaries",
+      "section": 1,
+      "title": "在零能方程中直接找到包络",
+      "formulas": [
+        "\\psi_{A,j}\\propto(-t_1/t_2)^{j-1},\\qquad \\xi_{\\rm edge}=\\frac1{\\ln|t_2/t_1|}\\quad(|t_1|<|t_2|)."
+      ],
+      "derivations": [
+        "chapters/28-ssh-boundaries.html#derive-zero"
+      ]
+    },
+    {
+      "chapter": "28-ssh-boundaries",
+      "section": 2,
+      "title": "为什么画子空间密度",
+      "formulas": [
+        "p_j=\\frac12\\sum_{n\\in\\mathrm{near\\ zero}}|\\psi_n(j)|^2,\\qquad\\sum_jp_j=1."
+      ],
+      "derivations": [
+        "chapters/28-ssh-boundaries.html#derive-projector"
+      ]
+    },
+    {
+      "chapter": "28-ssh-boundaries",
+      "section": 3,
+      "title": "Rice—Mele：加上交错在位能",
+      "formulas": [
+        "H(k)=d_x\\sigma_x+d_y\\sigma_y+\\delta\\sigma_z,\\quad E_\\pm=\\pm\\sqrt{|t_1+t_2e^{ik}|^2+\\delta^2}."
+      ],
+      "derivations": [
+        "chapters/28-ssh-boundaries.html#derive-ricemele"
+      ]
+    },
+    {
+      "chapter": "28-ssh-boundaries",
+      "section": "example",
+      "title": "估计一个端态的衰减",
+      "formulas": [],
+      "derivations": [
+        "chapters/28-ssh-boundaries.html#derive-zero"
+      ]
+    },
+    {
+      "chapter": "29-kitaev-chain",
+      "section": 0,
+      "title": "模型并非普通的守粒子数跃迁",
+      "formulas": [
+        "H=-\\mu\\sum_j(c_j^\\dagger c_j-1/2)-t\\sum_j(c_j^\\dagger c_{j+1}+\\mathrm{h.c.})+\\sum_j(\\Delta c_j^\\dagger c_{j+1}^\\dagger+\\mathrm{h.c.})."
+      ],
+      "derivations": [
+        "chapters/29-kitaev-chain.html#derive-bdg"
+      ]
+    },
+    {
+      "chapter": "29-kitaev-chain",
+      "section": 1,
+      "title": "明确 Nambu 基底再建矩阵",
+      "formulas": [
+        "\\Psi=(c_1,\\ldots,c_L,c_1^\\dagger,\\ldots,c_L^\\dagger)^T,\\quad H=\\frac12\\Psi^\\dagger\\mathcal H_{\\rm BdG}\\Psi+\\mathrm{const},",
+        "\\mathcal H_{\\rm BdG}=\\begin{pmatrix}h&D\\\\-D^*&-h^T\\end{pmatrix},\\qquad D^T=-D."
+      ],
+      "derivations": [
+        "chapters/29-kitaev-chain.html#derive-bdg"
+      ]
+    },
+    {
+      "chapter": "29-kitaev-chain",
+      "section": 2,
+      "title": "体谱与相变",
+      "formulas": [
+        "E(k)=\\sqrt{(\\mu+2t\\cos k)^2+4\\Delta^2\\sin^2k}."
+      ],
+      "derivations": [
+        "chapters/29-kitaev-chain.html#derive-invariant"
+      ]
+    },
+    {
+      "chapter": "29-kitaev-chain",
+      "section": 3,
+      "title": "Majorana 图像与数值读法",
+      "formulas": [],
+      "derivations": [
+        "chapters/29-kitaev-chain.html#derive-majorana"
+      ]
+    },
+    {
+      "chapter": "29-kitaev-chain",
+      "section": "example",
+      "title": "最简单的可检验点",
+      "formulas": [],
+      "derivations": [
+        "chapters/29-kitaev-chain.html#derive-majorana"
+      ]
+    },
+    {
+      "chapter": "30-hubbard-chain",
+      "section": 0,
+      "title": "模型、填充和双占据",
+      "formulas": [
+        "H=-t\\sum_{\\langle ij\\rangle,\\sigma}(c_{i\\sigma}^\\dagger c_{j\\sigma}+\\mathrm{h.c.})+U\\sum_i n_{i\\uparrow}n_{i\\downarrow}."
+      ],
+      "derivations": [
+        "chapters/30-hubbard-chain.html#derive-dimer"
+      ]
+    },
+    {
+      "chapter": "30-hubbard-chain",
+      "section": 1,
+      "title": "二聚体可以真正精确解",
+      "formulas": [
+        "E_0=\\frac{U-\\sqrt{U^2+16t^2}}2."
+      ],
+      "derivations": [
+        "chapters/30-hubbard-chain.html#derive-dimer"
+      ]
+    },
+    {
+      "chapter": "30-hubbard-chain",
+      "section": 2,
+      "title": "一维半填充为什么特殊",
+      "formulas": [],
+      "derivations": [
+        "chapters/30-hubbard-chain.html#derive-mott"
+      ]
+    },
+    {
+      "chapter": "30-hubbard-chain",
+      "section": 3,
+      "title": "用加减粒子能量定义电荷代价",
+      "formulas": [
+        "\\Delta_c(L)=E_0(N+1,L)+E_0(N-1,L)-2E_0(N,L)."
+      ],
+      "derivations": [
+        "chapters/30-hubbard-chain.html#derive-charge"
+      ]
+    },
+    {
+      "chapter": "30-hubbard-chain",
+      "section": 4,
+      "title": "在代码里处理费米符号",
+      "formulas": [],
+      "derivations": [
+        "chapters/30-hubbard-chain.html#derive-charge"
+      ]
+    },
+    {
+      "chapter": "30-hubbard-chain",
+      "section": "example",
+      "title": "强耦合公式准确到什么程度",
+      "formulas": [],
+      "derivations": [
+        "chapters/30-hubbard-chain.html#derive-dimer"
+      ]
+    },
+    {
+      "chapter": "31-square-lattice",
+      "section": 0,
+      "title": "逐个方向做一次傅里叶变换",
+      "formulas": [
+        "\\varepsilon(\\mathbf k)=-2t[\\cos(k_xa)+\\cos(k_ya)],\\quad k_x,k_y\\in[-\\pi/a,\\pi/a)."
+      ],
+      "derivations": [
+        "chapters/31-square-lattice.html#derive-band"
+      ]
+    },
+    {
+      "chapter": "31-square-lattice",
+      "section": 1,
+      "title": "费米面在二维是一条曲线",
+      "formulas": [
+        "\\mathbf v=\\frac{2ta}{\\hbar}(\\sin k_xa,\\sin k_ya)."
+      ],
+      "derivations": [
+        "chapters/31-square-lattice.html#derive-band"
+      ]
+    },
+    {
+      "chapter": "31-square-lattice",
+      "section": 2,
+      "title": "为什么二维可以出现态密度峰",
+      "formulas": [
+        "\\varepsilon\\approx t a^2(q_y^2-q_x^2)."
+      ],
+      "derivations": [
+        "chapters/31-square-lattice.html#derive-singularity"
+      ]
+    },
+    {
+      "chapter": "31-square-lattice",
+      "section": 3,
+      "title": "次近邻与嵌套如何改变图像",
+      "formulas": [
+        "\\varepsilon=-2t(\\cos k_xa+\\cos k_ya)-4t'\\cos k_xa\\cos k_ya."
+      ],
+      "derivations": [
+        "chapters/31-square-lattice.html#derive-band"
+      ]
+    },
+    {
+      "chapter": "31-square-lattice",
+      "section": 4,
+      "title": "数值 DOS 的归一化",
+      "formulas": [],
+      "derivations": [
+        "chapters/31-square-lattice.html#derive-histogram"
+      ]
+    },
+    {
+      "chapter": "31-square-lattice",
+      "section": "example",
+      "title": "比较一维与二维带底",
+      "formulas": [],
+      "derivations": [
+        "chapters/31-square-lattice.html#derive-band"
+      ]
+    },
+    {
+      "chapter": "32-honeycomb-graphene",
+      "section": 0,
+      "title": "先写三条键，不混用两种晶格长度",
+      "formulas": [
+        "\\boldsymbol\\delta_1=a_{\\rm CC}(0,-1),\\quad\\boldsymbol\\delta_{2,3}=a_{\\rm CC}(\\pm\\sqrt3/2,1/2)."
+      ],
+      "derivations": [
+        "chapters/32-honeycomb-graphene.html#derive-bonds"
+      ]
+    },
+    {
+      "chapter": "32-honeycomb-graphene",
+      "section": 1,
+      "title": "三条键的相位相加",
+      "formulas": [
+        "f(\\mathbf k)=\\sum_{\\ell=1}^3e^{i\\mathbf k\\cdot\\boldsymbol\\delta_\\ell},\\qquad H(\\mathbf k)=\\begin{pmatrix}m&-tf(\\mathbf k)\\\\-tf^*(\\mathbf k)&-m\\end{pmatrix},",
+        "E_\\pm=\\pm\\sqrt{t^2|f|^2+m^2}."
+      ],
+      "derivations": [
+        "chapters/32-honeycomb-graphene.html#derive-bonds"
+      ]
+    },
+    {
+      "chapter": "32-honeycomb-graphene",
+      "section": 2,
+      "title": "直接展开得到 Dirac 斜率",
+      "formulas": [
+        "E_\\pm\\approx\\pm\\sqrt{(\\hbar v_F)^2|\\mathbf q|^2+m^2},\\qquad v_F=\\frac{3ta_{\\rm CC}}{2\\hbar}."
+      ],
+      "derivations": [
+        "chapters/32-honeycomb-graphene.html#derive-dirac"
+      ]
+    },
+    {
+      "chapter": "32-honeycomb-graphene",
+      "section": 3,
+      "title": "开隙并不自动得到 Chern 绝缘体",
+      "formulas": [],
+      "derivations": [
+        "chapters/32-honeycomb-graphene.html#derive-valleys"
+      ]
+    },
+    {
+      "chapter": "32-honeycomb-graphene",
+      "section": 4,
+      "title": "波函数规范与数值拓扑的预告",
+      "formulas": [],
+      "derivations": [
+        "chapters/32-honeycomb-graphene.html#derive-bonds"
+      ]
+    },
+    {
+      "chapter": "32-honeycomb-graphene",
+      "section": "example",
+      "title": "由模型参数估算速度",
+      "formulas": [],
+      "derivations": [
+        "chapters/32-honeycomb-graphene.html#derive-dirac"
+      ]
+    },
+    {
+      "chapter": "33-ising-monte-carlo",
+      "section": 0,
+      "title": "模型与可核对的精确背景",
+      "formulas": [
+        "H=-J\\sum_{x,y}[s_{x,y}s_{x+1,y}+s_{x,y}s_{x,y+1}],\\quad s=\\pm1."
+      ],
+      "derivations": [
+        "chapters/33-ising-monte-carlo.html#derive-critical",
+        "chapters/33-ising-monte-carlo.html#derive-magnetization"
+      ]
+    },
+    {
+      "chapter": "33-ising-monte-carlo",
+      "section": 1,
+      "title": "一次翻转的能量变化",
+      "formulas": [
+        "\\Delta E=2J s_i\\sum_{j\\in\\mathrm{nn}(i)}s_j,\\qquad P_{\\rm accept}=\\min(1,e^{-\\Delta E/(k_BT)})."
+      ],
+      "derivations": [
+        "chapters/33-ising-monte-carlo.html#derive-metropolis"
+      ]
+    },
+    {
+      "chapter": "33-ising-monte-carlo",
+      "section": 2,
+      "title": "不是每个连续样本都独立",
+      "formulas": [
+        "\\frac C{Nk_B}=\\frac{N}{(k_BT)^2}(\\langle e^2\\rangle-\\langle e\\rangle^2)\\quad(k_B=1\\text{ 的图中为 }N\\operatorname{Var}(e)/T^2)."
+      ],
+      "derivations": [
+        "chapters/33-ising-monte-carlo.html#derive-statistics"
+      ]
+    },
+    {
+      "chapter": "33-ising-monte-carlo",
+      "section": 3,
+      "title": "如何读这组数值图",
+      "formulas": [],
+      "derivations": [
+        "chapters/33-ising-monte-carlo.html#derive-statistics"
+      ]
+    },
+    {
+      "chapter": "33-ising-monte-carlo",
+      "section": 4,
+      "title": "程序如何先被小系统验收",
+      "formulas": [],
+      "derivations": [
+        "chapters/33-ising-monte-carlo.html#derive-metropolis"
+      ]
+    },
+    {
+      "chapter": "33-ising-monte-carlo",
+      "section": "example",
+      "title": "为什么误差不是普通的 1/√记录数",
+      "formulas": [],
+      "derivations": [
+        "chapters/33-ising-monte-carlo.html#derive-statistics"
+      ]
+    },
+    {
+      "chapter": "34-xy-bkt",
+      "section": 0,
+      "title": "从格点角度到连续相位场",
+      "formulas": [
+        "H=-J\\sum_{\\langle ij\\rangle}\\cos(\\theta_i-\\theta_j),\\quad F_{\\rm smooth}\\approx\\frac{\\rho_s}2\\int d^2r\\,|\\nabla\\theta|^2."
+      ],
+      "derivations": [
+        "chapters/34-xy-bkt.html#derive-gradient"
+      ]
+    },
+    {
+      "chapter": "34-xy-bkt",
+      "section": 1,
+      "title": "涡旋是角度绕行，不是箭头的装饰",
+      "formulas": [
+        "q_p=\\frac1{2\\pi}\\sum_{(ij)\\in\\partial p}\\operatorname{wrap}(\\theta_j-\\theta_i),\\quad\\operatorname{wrap}\\in[-\\pi,\\pi)."
+      ],
+      "derivations": [
+        "chapters/34-xy-bkt.html#derive-gradient"
+      ]
+    },
+    {
+      "chapter": "34-xy-bkt",
+      "section": 2,
+      "title": "单涡旋为何有对数能量",
+      "formulas": [
+        "E_v\\approx\\pi\\rho_s\\ln(L/a)+E_{\\rm core},\\quad S_v\\approx2k_B\\ln(L/a)."
+      ],
+      "derivations": [
+        "chapters/34-xy-bkt.html#derive-energy"
+      ]
+    },
+    {
+      "chapter": "34-xy-bkt",
+      "section": 3,
+      "title": "哪些结论由这张图支持",
+      "formulas": [],
+      "derivations": [
+        "chapters/34-xy-bkt.html#derive-evidence"
+      ]
+    },
+    {
+      "chapter": "34-xy-bkt",
+      "section": 4,
+      "title": "BKT 的长距离物理",
+      "formulas": [
+        "\\rho_s(T_{\\rm BKT}^-)=\\frac{2k_BT_{\\rm BKT}}\\pi."
+      ],
+      "derivations": [
+        "chapters/34-xy-bkt.html#derive-rg"
+      ]
+    },
+    {
+      "chapter": "34-xy-bkt",
+      "section": "example",
+      "title": "一个格点回路的绕行",
+      "formulas": [],
+      "derivations": [
+        "chapters/34-xy-bkt.html#derive-gradient"
+      ]
+    },
+    {
+      "chapter": "35-chern-models",
+      "section": 0,
+      "title": "QWZ 是最简方格两带实验室",
+      "formulas": [
+        "H(\\mathbf k)=\\sin k_x\\,\\sigma_x+\\sin k_y\\,\\sigma_y+(m+\\cos k_x+\\cos k_y)\\sigma_z.",
+        "C=\\begin{cases}0,&|m|>2,\\\\+1,&-2<m<0,\\\\-1,&0<m<2.\\end{cases}"
+      ],
+      "derivations": [
+        "chapters/35-chern-models.html#derive-curvature"
+      ]
+    },
+    {
+      "chapter": "35-chern-models",
+      "section": 1,
+      "title": "不用对随机相位的本征向量直接求导",
+      "formulas": [
+        "U_\\mu(\\mathbf k)=\\frac{\\langle u(\\mathbf k)|u(\\mathbf k+\\delta_\\mu)\\rangle}{|\\langle u(\\mathbf k)|u(\\mathbf k+\\delta_\\mu)\\rangle|},",
+        "W=U_x(\\mathbf k)U_y(\\mathbf k+\\delta_x)U_x^*(\\mathbf k+\\delta_y)U_y^*(\\mathbf k),\\quad C=-\\frac1{2\\pi}\\sum_p\\arg W_p."
+      ],
+      "derivations": [
+        "chapters/35-chern-models.html#derive-links"
+      ]
+    },
+    {
+      "chapter": "35-chern-models",
+      "section": 2,
+      "title": "与解析曲率和条带做交叉检查",
+      "formulas": [],
+      "derivations": [
+        "chapters/35-chern-models.html#derive-curvature",
+        "chapters/35-chern-models.html#derive-edge"
+      ]
+    },
+    {
+      "chapter": "35-chern-models",
+      "section": 3,
+      "title": "Haldane：蜂窝上让两谷质量反号",
+      "formulas": [
+        "d_x=-t_1\\operatorname{Re}f_{\\rm cell},\\quad d_y=t_1\\operatorname{Im}f_{\\rm cell},\\quad d_z=M-2t_2\\sin\\phi\\sum_{i=1}^3\\sin(\\mathbf k\\cdot\\mathbf b_i)."
+      ],
+      "derivations": [
+        "chapters/35-chern-models.html#derive-haldane"
+      ]
+    },
+    {
+      "chapter": "35-chern-models",
+      "section": 4,
+      "title": "图像中解析与数值的边界",
+      "formulas": [],
+      "derivations": [
+        "chapters/35-chern-models.html#derive-links"
+      ]
+    },
+    {
+      "chapter": "35-chern-models",
+      "section": "example",
+      "title": "两种模型的明确检查点",
+      "formulas": [],
+      "derivations": [
+        "chapters/35-chern-models.html#derive-curvature"
+      ]
+    }
+  ]
+}

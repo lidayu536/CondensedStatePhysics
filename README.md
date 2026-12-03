@@ -17,6 +17,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ## 教程包含什么
 
 - **36 章**：概念解释、模型假设、关键推导、算例、常见误区、章节总结与延伸阅读。
+- **119 个推导单元、365 个步骤**：正文每个展示公式与每节结论均有依据入口，说明前提、代入、求和/积分、近似与极限；支持逐步推演。入口为 [derivations.html](derivations.html)，整本书与全文搜索同步收录。
 - **108 道练习与 36 道选择自测**：全部有详细解答，包含模型条件、公式、推理与检查；选择题另逐项解释各选项。答题后自动展开详解，也可直接阅读。
 - **14 个可复现数值实例、15 组默认教学图像**：PNG 与 SVG、31 个原始数据表、参数、固定种子与科学检查记录。入口为 **models.html**。
 - **14 项参数探究任务**：每个数值模型对应一项，包含预测、命令、数据列与检查。另有 **explore.html 参数探索教程**及已运行的 SSH 链长完整算例，整本阅读版同步收录。
@@ -48,11 +49,13 @@ python -m http.server 8000 --bind 127.0.0.1
 ```text
 course/                中文课程源文件（Python 中的结构化 HTML / LaTeX）
 course/assessments/    按章节组织的 144 道详细解答及选项分析
+course/derivations/    按阶段组织的推导、前提、定理条件及正文绑定
 tools/build.py         生成全部 HTML 和搜索索引
 tools/render-math.cjs  构建时排版数学公式、复制本地字体
 assets/style.css       响应式排版、主题与打印样式
 assets/models.js       六个基础演示的纯数学函数
 assets/teaching/       36 组章节图解的模型、排版、交互与说明
+assets/derivations/    推导卡片、逐步阅读、直达展开与打印样式
 assets/app.js          导航、搜索、进度、测验与 SVG 图
 assets/vendor/katex/   随附排版样式、字体与第三方许可证
 chapters/              生成的 36 个章节页面
@@ -62,11 +65,13 @@ reference.html         概念、符号、公式
 labs.html              交互实验
 models.html            经典模型、仿真图像与复现入口
 explore.html           参数探索方法、SSH 完整算例与 14 项任务
+derivations.html       全书推导索引与论证类型说明
 simulations/           模型、绘图、验证、环境与运行清单
 simulations/<model>/   每个模型的定义、运行、验证与 README
 simulations/<model>/results/  模型按日期归档的图像、数据与有效配置
 simulations/common/    多模型共用算法与输出约定
 docs/README.md         文件归属与维护入口
+docs/formula-origins.json  生成的正文公式、所属小节与推导入口清单
 test-results/          本地检查截图与临时诊断
 resources.html         原始参考资料和范围说明
 book.html              整本连续阅读，可打印为 PDF
@@ -101,7 +106,7 @@ npm run build
 
 ## 检查
 
-`npm run check` 检查全部本地链接、锚点、HTML 关键结构、章节与练习数量、公式排版，以及交互函数的解析极限和数值关系。
+`npm run check` 检查全部本地链接、锚点、HTML 关键结构、章节与练习数量、公式排版、正文及速查的推导绑定、整本覆盖，以及交互函数的解析极限和数值关系。新增标准库检查独立积分核对 Debye、Fermi 热窗、BCS 常数及固定密度 Sommerfeld 展开，并用显式 Fock 矩阵核对 JW/Majorana 符号、用三条原始键核对蜂窝 Dirac 斜率。结构覆盖不等于证明全部物理结论。
 
 浏览器检查使用 Playwright 和独立的无头浏览器上下文。Windows 默认使用已安装的 Edge，其他平台使用 Playwright Chromium。另开终端先启动本地服务，再运行：
 
@@ -128,21 +133,25 @@ git log --oneline
 
 ## 内容与引用
 
-以标准模型独立撰写中文解释、算例与习题，不复制外部讲义全文或图片。页面链接到 David Tong、MIT OCW、TU Delft / QuTech 以及 Asbóth、Kitaev、Lieb/Wu、Qi/Wu/Zhang、Fukui/Hatsugai/Suzuki 等作者的原始课程资料，方便继续学习与核对。参考链接核对于 2026-12-02，详见 `resources.html`。
+以标准模型独立撰写中文解释、算例与习题，不复制外部讲义全文或图片。页面链接到 David Tong、MIT OCW、TU Delft / QuTech 以及 Asbóth、Kitaev、Lieb/Wu、Qi/Wu/Zhang、Fukui/Hatsugai/Suzuki 等作者的原始课程资料。2026-12-03 补充核对 Kohn、Onsager、Yang 与 Toeplitz 数学作者资料，详见 `resources.html` 及各推导单元。
+
+定义、公设、模型假设与计算结果分别说明。Bethe 根密度、二维 Ising 转移谱和强 Szegő 定理等高阶输入列出条件、引用与当前题目的代入步骤；定理应用不冒称从初等数学重证全部外部定理。读者可顺着单元末尾的资料继续证明细节。
 
 KaTeX 0.19.1 及随附字体按 MIT 许可证分发，许可证保存在 `assets/vendor/katex/LICENSE`。Playwright 仅为开发检查依赖，不会在阅读时加载。网站没有账户、分析追踪或在线存储；学习进度与主题偏好仅保存于本机浏览器。
 
 ## 当前版本验证记录
 
-2026-12-03 同步更新参数探索、逐题详解与章节交互图解，在 Windows 的独立 Microsoft Edge 无头浏览器上下文中检查：
+2026-12-03 同步更新推导来源、参数探索、逐题详解与章节交互图解，在 Windows 的独立 Microsoft Edge 无头浏览器上下文中检查：
 
-- 44 个 HTML 页面及全部本地资源、页面链接和锚点完整性检查。
+- 45 个 HTML 页面及全部本地资源、页面链接和锚点完整性检查。
+- 119 个推导单元、365 个步骤，覆盖 193 个正文小节与算例；112 个正文展示公式有来源入口，30 条速查精确定位，整本书同步。
 - 144 道题的详细解答、36 组章节交互图解与整本书保持一致，默认图、表与公式可在脚本关闭时阅读。
 - 参数探索教程、14 项章节任务与整本书保持一致；逐点检查教程命令的配置合法性，并核对 SSH 已归档数据、有效配置和两端态劈裂。
 - 全部 LaTeX 公式构建时严格排版，包含可访问的 MathML；读取时无外部脚本或字体依赖。
 - 六个交互模型的解析极限、对称性、归一化、带隙与部分 SI 数值算例检查。
 - 36 组章节交互模型的 146 组默认及边界配置；逐章检查全部 108 个选择题选项的反馈、滑块及恢复初值，检查无脚本时的默认图表。
 - 继续使用 2026-12-02 已运行的 14 个经典模型实例与 15 组模型及输出验证，包含 Ising 全枚举、有限 JW、XX 自由极限、Hubbard 二聚体、BdG 粒子空穴对称、Chern 规范及网格和 Monte Carlo 小系统基准。本次教程同步核对既有 SSH 归档，没有重跑全部模型。
+- 推导索引直达、当前锚点重复打开、逐步阅读前后翻页、本章全开/全关，以及打印时显示逐步模式隐藏的全部步骤；关闭脚本后仍可阅读。
 - 1440×1000 桌面及 390×844 手机布局、搜索、测验、折叠解答、学习进度、主题、菜单和整本打印样式检查。
 - 浏览器设置为断网后，以 `file://` 加载正文、公式、搜索和交互图。
 

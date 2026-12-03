@@ -12,6 +12,7 @@ from course import foundations,lattices,electrons,collective,modern,practice,cha
 from course.common import CHAPTERS
 from course.explorations import INVESTIGATIONS
 from course.assessments import SOLUTIONS
+from course.derivations import DERIVATIONS
 
 class Page(HTMLParser):
     def __init__(self):
@@ -39,7 +40,10 @@ def main():
         if p.h1!=1:errors.append(f'{f.name}: expected one h1, got {p.h1}')
         if p.lang!='zh-CN':errors.append(f'{f.name}: missing Chinese language declaration')
         if p.remote:errors.append(f'{f.name}: external reading-time assets {p.remote}')
-        if re.search(r'\\[\[(]',text):errors.append(f'{f.name}: unrendered formula delimiters')
+        # KaTeX retains the original TeX inside MathML annotations. A valid
+        # gathered row ending in "\\" followed by "(" is not a raw delimiter.
+        visible_source=re.sub(r'<annotation\b[^>]*>.*?</annotation>','',text,flags=re.S)
+        if re.search(r'\\[\[(]',visible_source):errors.append(f'{f.name}: unrendered formula delimiters')
         if '\ufffd' in text:errors.append(f'{f.name}: invalid Unicode replacement character')
         if '<!--teaching:' in text:errors.append(f'{f.name}: teaching diagrams not built')
     links=0
@@ -71,7 +75,7 @@ def main():
     book_text=(ROOT/'book.html').read_text(encoding='utf-8')
     if book_text.count('class="solution-detail"')!=144 or book_text.count('class="quiz-solution"')!=36 or book_text.count('data-teaching="')!=36:
         errors.append('Print book must retain all 144 worked answers, 36 quizzes and 36 diagrams')
-    if len(files)!=len(CHAPTERS)+8:errors.append(f'Expected {len(CHAPTERS)+8} HTML files, got {len(files)}')
+    if len(files)!=len(CHAPTERS)+9:errors.append(f'Expected {len(CHAPTERS)+9} HTML files, got {len(files)}')
     catalog=json.loads((ROOT/'simulations/catalog.json').read_text(encoding='utf-8'))
     known={c['key'] for c in catalog['cases']}
     if {t['key'] for t in INVESTIGATIONS}!=known or len(INVESTIGATIONS)!=len(known):
@@ -100,7 +104,8 @@ def main():
     readmes=[ROOT/p for p in ('README.md','docs/README.md','course/README.md',
         'chapters/README.md','assets/README.md','assets/vendor/README.md','tools/README.md',
         'test-results/README.md','simulations/README.md','simulations/common/README.md',
-        'course/assessments/README.md','assets/teaching/README.md')]
+        'course/assessments/README.md','assets/teaching/README.md',
+        'course/derivations/README.md','assets/derivations/README.md')]
     for case in catalog['cases']:
         readmes.extend((ROOT/case['directory']).rglob('README.md'))
     for readme in readmes:
@@ -115,7 +120,7 @@ def main():
                 errors.append(f'{readme.relative_to(ROOT)}: missing README target {link}')
     if errors:
         print('\n'.join(errors));raise SystemExit(1)
-    chinese=sum(len(re.findall(r'[\u4e00-\u9fff]',str(c))) for c in CHAPTERS)+len(re.findall(r'[\u4e00-\u9fff]',str(SOLUTIONS)))
+    chinese=sum(len(re.findall(r'[\u4e00-\u9fff]',str(c))) for c in CHAPTERS)+len(re.findall(r'[\u4e00-\u9fff]',str(SOLUTIONS)))+len(re.findall(r'[\u4e00-\u9fff]',str(DERIVATIONS)))
     print(f'PASS: {len(files)} HTML pages; {links} local links; {sum(p.math for p in pages.values())} rendered formulas; {len(CHAPTERS)} complete chapters; 144 detailed answers; 36 chapter explainers; {len(known)} numerical cases; about {chinese:,} Chinese characters in chapters and explanations.')
 
 if __name__=='__main__':main()
