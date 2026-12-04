@@ -10,6 +10,7 @@ import json
 import math
 import sys
 from html.parser import HTMLParser
+from html import escape
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -17,25 +18,62 @@ from course import foundations,lattices,electrons,collective,modern,practice,cha
 from course.common import CHAPTERS,REFERENCES
 from course.derivations import DERIVATIONS,BINDINGS
 from course.derivations.reference import REFERENCE_TARGETS
+from course.derivations.reuse import PRIOR_RESULTS,APPLICATIONS
 from course.supplements import FORMULAS
 from tools.derivations import origin_inventory,DISPLAY
 
 class InlinePositions(HTMLParser):
     def __init__(self):
-        super().__init__();self.sections=[];self.cards=[]
+        super().__init__();self.sections=[];self.cards=[];self.metrics=[];self.current=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=='section':self.sections.append(a.get('id'))
         if tag=='details' and a.get('class')=='derivation-card':
             self.cards.append((self.sections[-1] if self.sections else None,a))
+            self.current=dict(steps=0,sources=[],inputs=[])
+            self.metrics.append(self.current)
+        if self.current is not None:
+            if 'derivation-step' in a.get('class','').split():self.current['steps']+=1
+            if a.get('class')=='derivation-source':self.current['sources'].append(a['href'])
+            if a.get('data-prior-result'):self.current['inputs'].append(a['data-prior-result'])
     def handle_endtag(self,tag):
         if tag=='section':self.sections.pop()
+        if tag=='details':self.current=None
+
+def provenance(inventory):
+    """Earlier-result edges must form the actual reading order, not just link."""
+    order={};applications=set();references=0
+    for row in inventory['sections']:
+        for group in row['inline']:
+            for item in group['units']:
+                owner=(row['chapter'],item['key'])
+                if item['primary']:
+                    order[owner]=len(order)
+                    assert item['mode']=='full'
+                    assert item['inputs']==PRIOR_RESULTS.get(owner,[])
+                else:
+                    references+=1
+                    application=(row['chapter'],row['section'],item['key'])
+                    applications.add(application)
+                    assert item['mode']=='reference' and owner in order,owner
+                    assert item['target']=='/'.join(owner)
+                    assert item['application']==APPLICATIONS[application] and len(item['application'])>=25
+    assert applications==set(APPLICATIONS),('unused application',set(APPLICATIONS)-applications)
+    assert set(PRIOR_RESULTS)<=set(order)
+    for owner,inputs in PRIOR_RESULTS.items():
+        assert inputs and len({p['target'] for p in inputs})==len(inputs),owner
+        for p in inputs:
+            target=tuple(p['target'].split('/'))
+            assert target in order and order[target]<order[owner],('invalid/forward premise',owner,target)
+            assert p['result'] and p['conditions'],(owner,'unexplained input',target)
+    print(f'PASS: {references} compact local applications and {sum(map(len,PRIOR_RESULTS.values()))} explicit earlier-result inputs; all proof prerequisites precede their use, with conditions and no circular premise chains.')
 
 def coverage():
     slugs={c['slug'] for c in CHAPTERS}
     assert set(DERIVATIONS)==set(BINDINGS)==slugs
     units=steps=formulas=sections=instances=0
     inventory=origin_inventory()
+    provenance(inventory)
     for c in CHAPTERS:
         slug=c['slug'];ds=DERIVATIONS[slug];b=BINDINGS[slug]
         assert len(b['sections'])==len(c['sections']),slug
@@ -45,7 +83,8 @@ def coverage():
             used.update(keys)
         assert used==set(ds),(slug,'unbound units',set(ds)-used)
         for key,d in ds.items():
-            assert d['title'] and d['assumptions'] and d['checks'] and len(d['steps'])>=3,(slug,key)
+            assert d['title'] and d['assumptions'] and d['checks'] and d['steps'],(slug,key)
+            assert len(d['steps'])>=3 or (slug,key) in PRIOR_RESULTS,(slug,key,'short continuation needs explicit inputs')
             assert any(st['equation'] for st in d['steps']),(slug,key)
             assert all(st['title'] and st['text'] for st in d['steps'])
             for dep in d['depends']:
@@ -60,10 +99,20 @@ def coverage():
         positions=InlinePositions();positions.feed(text)
         assert 'class="derivation-gallery"' not in text,(slug,'chapter-end gallery')
         assert len(positions.cards)==len(expected),(slug,'missing inline cards')
-        for (owner,attrs),(section,item) in zip(positions.cards,expected):
+        for (owner,attrs),(section,item),metrics in zip(positions.cards,expected,positions.metrics):
             wanted='example' if section=='example' else f'section-{section}'
             assert owner==wanted,(slug,attrs['id'],'card outside its result section')
             assert attrs['id']==item['anchor'] and attrs['data-derivation-unit']==item['key']
+            assert attrs['data-derivation-mode']==item['mode']
+            if item['primary']:
+                assert metrics['steps']==len(ds[item['key']]['steps'])
+                assert metrics['inputs']==[p['target'] for p in item['inputs']]
+                assert not metrics['sources']
+            else:
+                target=f'#derive-{item["key"]}'
+                assert attrs['data-derivation-target']==target
+                assert metrics==dict(steps=0,sources=[target],inputs=[])
+                assert escape(item['application']) in text
         assert text.count('data-derivation-primary="true"')==len(ds)
         for key in ds:
             assert f'id="derive-{key}"' in text
@@ -77,6 +126,7 @@ def coverage():
     book=(ROOT/'book.html').read_text(encoding='utf-8')
     assert book.count('class="derivation-card"')==instances
     assert book.count('data-derivation-primary="true"')==units
+    assert book.count('data-derivation-mode="reference"')==instances-units
     assert 'class="derivation-gallery"' not in book
     for slug,ds in DERIVATIONS.items():
         for key in ds:assert f'id="{slug}-derive-{key}"' in book
@@ -169,6 +219,59 @@ def operators():
     assert abs((f(K,eps)-f(K,-eps))/(2*eps)+1.5j)<1e-8
     print('PASS: explicit Fock matrices verify anticommutation, Kitaev/Majorana signs and TFIM/JW equivalence; bond expansion verifies the graphene Dirac slope.')
 
+def reused_results():
+    # Construct hopping by signed annihilation/creation in all 16 Fock states.
+    # This independently checks the factor 2 before any 2x2 projection.
+    hopping=zeros(16);t=.7
+    for state in range(16):
+        for src,dest in [(0,2),(2,0),(1,3),(3,1)]:
+            if not (state>>src&1) or (state>>dest&1):continue
+            removed=state^(1<<src)
+            parity=bin(state&((1<<src)-1)).count('1')+bin(removed&((1<<dest)-1)).count('1')
+            hopping[removed|(1<<dest)][state]=-t*(-1)**parity
+    singlet=[0.]*16;double=[0.]*16
+    singlet[9]=1/math.sqrt(2);singlet[6]=-1/math.sqrt(2)
+    double[3]=double[12]=1/math.sqrt(2)
+    for source,target in [(singlet,double),(double,singlet)]:
+        acted=[sum(a*b for a,b in zip(row,source)) for row in hopping]
+        assert max(abs(a+2*t*b) for a,b in zip(acted,target))<1e-12
+    # Independent four-state pair Hamiltonian; evaluate Tr(b exp(-beta H))/Z
+    # directly rather than use the Nambu density matrix taught in the text.
+    for xi,delta,temp in [(-.7,.2,.6),(0.,.9,.4),(.8,-.4,1.1)]:
+        h=zeros(4);h[1][1]=h[2][2]=xi;h[3][3]=2*xi
+        h[0][3]=h[3][0]=-delta
+        weight=identity(4);term=identity(4)
+        for n in range(1,100):
+            term=lin((-1/(temp*n),mm(term,h)))
+            weight=lin((1,weight),(1,term))
+        z=sum(weight[i][i] for i in range(4))
+        anomalous=weight[3][0]/z
+        energy=math.hypot(xi,delta)
+        expected=delta/(2*energy)*math.tanh(energy/(2*temp))
+        assert abs(anomalous-expected)<1e-12,(xi,delta,temp,anomalous,expected)
+    # The energy derivative must agree with the independently normalized
+    # double-occupancy component of the singlet eigenvector.
+    for t,U in [(.3,0.),(1.,2.),(.7,8.)]:
+        def e0(u):return (u-math.sqrt(u*u+16*t*t))/2
+        eps=1e-5*t
+        derivative=(e0(U+eps)-e0(U-eps))/(2*eps)
+        ratio=-e0(U)/(2*t)
+        double_occupancy=ratio**2/(1+ratio**2)
+        assert abs(derivative-double_occupancy)<1e-9
+    # Cross-check the new simplified QWZ numerator using finite differences
+    # of the original d-vector instead of the trigonometric simplification.
+    def d(x,y,m):return (math.sin(x),math.sin(y),m+math.cos(x)+math.cos(y))
+    for x,y,m in [(.3,.7,-1.),(1.4,-.8,.5),(-2.,2.4,3.)]:
+        eps=1e-5;vec=d(x,y,m)
+        dx=[(a-b)/(2*eps) for a,b in zip(d(x+eps,y,m),d(x-eps,y,m))]
+        dy=[(a-b)/(2*eps) for a,b in zip(d(x,y+eps,m),d(x,y-eps,m))]
+        cross=[dx[1]*dy[2]-dx[2]*dy[1],dx[2]*dy[0]-dx[0]*dy[2],dx[0]*dy[1]-dx[1]*dy[0]]
+        norm=sum(v*v for v in vec)**1.5
+        numerical=sum(v*c for v,c in zip(vec,cross))/(2*norm)
+        simplified=(math.cos(x)+math.cos(y)+m*math.cos(x)*math.cos(y))/(2*norm)
+        assert abs(numerical-simplified)<1e-9
+    print('PASS: full Fock hopping verifies the dimer coupling; four-state thermal traces verify the BCS anomalous average; normalized dimer eigenvectors verify the energy-derivative occupancy; finite differences verify the QWZ curvature numerator.')
+
 
 if __name__=='__main__':
-    coverage();integrals();operators()
+    coverage();integrals();operators();reused_results()

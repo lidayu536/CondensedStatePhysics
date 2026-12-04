@@ -8,7 +8,7 @@ def step(title,text,equation=''):
 
 
 def add(slug,key,title,assumptions,steps,checks,kind='推导',refs=(),depends=()):
-    assert len(steps)>=3 and key not in DERIVATIONS.setdefault(slug,{})
+    assert steps and key not in DERIVATIONS.setdefault(slug,{})
     DERIVATIONS[slug][key]=dict(key=key,title=title,kind=kind,
         assumptions=assumptions,steps=steps,checks=checks,refs=list(refs),depends=list(depends))
 

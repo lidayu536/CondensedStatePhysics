@@ -45,7 +45,7 @@ add(C,'twospins','自旋守恒与两格点的全部系数','S=σ/2，ℏ=1，J>0
 add(C,'free','XX 与 XY 的自由费米解','开链或正确宇称边界，选择 n=Sz+1/2；零场 XX 为半填充。',[
  s('最近邻字符串相消，XX 只剩跃迁','升降项的 J/2 成为跃迁系数，Sz=n−1/2 给化学势 −h。纵向 Δ 项却是四费米密度作用。',r'\xi_k=J\cos k-h,\quad H_\Delta=J\Delta\sum_j(n_j-\tfrac12)(n_{j+1}-\tfrac12)'),
  s('填满负能态求 XX 能量密度','h=0 时 cosk<0 的半个 BZ 被填，积分不用额外自旋二重简并。',r'e_0=\frac1{2\pi}\int_{\pi/2}^{3\pi/2}J\cos k\,dk=-J/\pi'),
- s('XY 各向异性产生配对而非密度作用','γ 项系数 Jγ/2；Fourier 配对的反对称部分为 Jγ sink，Nambu 对角化仍是两 Pauli 分量求平方根。',r'\epsilon_k=\sqrt{(J\cos k-h)^2+(J\gamma\sin k)^2}')],
+ s('XY 各向异性只需新增配对系数','用 SxSx−SySy=(S+S++S−S−)/2，得到 Jγ/2 的相邻配对。其 Fourier 系数的奇部分为 (Jγ/2)(eⁱᵏ−e⁻ⁱᵏ)=iJγ sink；和 ξk 一起代入已证二态谱，不重新对角化。',r'\epsilon_k=\sqrt{(J\cos k-h)^2+(J\gamma\sin k)^2}')],
  'γ=0、|h|<J 有费米点；γ≠0 时一般开隙，|h|=J 仍可闭隙。Δ≠0 的 XXZ 不能使用该二次矩阵代替相互作用。')
 add(C,'bethe','XXZ 相图中哪些来自可算的精确解','无限、零温、零场、反铁磁 J>0；先参数化 Δ=cosγ、0<γ<π。',[
  s('Bethe 叠加用接触条件决定散射','在各粒子次序固定的区域叠加平面波；相邻翻转处的 Schrödinger 方程给交换振幅比，周期绕环令一次传播相位等于所有二体散射相位乘积。',r'\psi(x_1,\ldots,x_M)=\sum_{P}A(P)e^{i\sum_jk_{Pj}x_j},\quad e^{ik_jL}=\prod_{\ell\ne j}S(k_j,k_\ell)'),
@@ -62,9 +62,9 @@ bind(C,['twospins','twospins','free','free','bethe','sector'],'twospins')
 
 C='28-ssh-boundaries'
 add(C,'zero','直接解端态并估算有限尺寸劈裂','开链 A₁—B₁—A₂…Bₙ，跃迁 −t₁、−t₂，无交错势；先取半无限。',[
- s('让零模只占一个子格','A 方程在 B 幅度全零时自动满足，B 方程要求 t₁ψA,j+t₂ψA,j+1=0。',r'\psi_{A,j+1}=-r\psi_{A,j},\quad r=t_1/t_2'),
+ s('沿用第 24 章已由零能方程求出的递推','该章已在相同切口和 B 子格幅度为零的条件下证明相邻胞比 −r。本节直接采用它，新增任务是确定归一化常数和有限链杂化的前因子。',r'\psi_{A,j+1}=-r\psi_{A,j},\quad r=t_1/t_2'),
  s('用几何级数归一化','|r|<1 才使半无限波函数可归一，首胞概率为 1−|r|²。将振幅幂写成指数得包络长度。',r'\psi_{A,j}=\sqrt{1-|r|^2}(-r)^{j-1},\quad\xi_{\rm edge}=1/\ln|t_2/t_1|'),
- s('有限链右边多一个不能同时满足的端点','左右半无限解截到 N 胞并耦合，未抵消端点残差与 rᴺ 同阶，两个能级成 ±E。',r'|E|\sim|t_2|(1-|r|^2)|r|^N\quad(N\gg\xi_{\rm edge}),\quad\delta E=2|E|')],
+ s('计算未抵消的端点，得到杂化前因子','有限 N 时左右包络的归一常数满足 C²=(1−r²)/(1−r²ᴺ)，两态占不同子格而正交。H 作用右态时，内部 A 行按递推相消，只在 A₁ 留 −t₁C(−r)ᴺ⁻¹。再与左态 A₁ 幅度 C 相乘，得 teff；N≫ξ 时 C²→1−r²，二态投影谱给下式。',r't_{\rm eff}=-t_1C^2(-r)^{N-1},\quad|E|\sim|t_2|(1-|r|^2)|r|^N,\quad\delta E=2|E|\quad(N\gg\xi_{\rm edge})')],
  'r=0.5 时幅度每胞乘 −1/2、概率乘 1/4、ξ≈1.443 胞。r→1 时局域长度发散，渐近劈裂估计不适用。')
 add(C,'projector','近简并子空间密度为何不受换基影响','选择同一个二态子空间、态归一且正交；必须先确认其空间端部权重。',[
  s('构造子空间投影算符','P=Σa|ψa⟩⟨ψa|，密度为对角元除以子空间维数 2。',r'p_j=P_{jj}/2,\quad\sum_jp_j=\operatorname{Tr}P/2=1'),
@@ -73,7 +73,7 @@ add(C,'projector','近简并子空间密度为何不受换基影响','选择同�
  '近零能并不充分保证是端态；必须同时看边缘概率和体隙。若选择的子空间随参数漏掉一态，投影也会改变。')
 add(C,'ricemele','交错势怎样解除 SSH 的保护约束','两带、δ 实数，保护算符 Γ=σz，原来 d=(dx,dy,0)。',[
  s('先检查反对易而非只观察能量','原 ΓH+HΓ=0；加入 δσz 后变为 2δI，因此手征对称被破坏。',r'\{\sigma_z,H_0+\delta\sigma_z\}=2\delta I'),
- s('Pauli 平方直接给新谱','不同 Pauli 分量反对易，所有交叉项相消，新平方能量增加 δ²。',r'E_\pm=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos k+\delta^2}'),
+ s('在已有 SSH 平方能量上加新项','第 20 章已经得到 H₀²=E₀²I。由于 {H₀,σz}=0，(H₀+δσz)²=H₀²+δ{H₀,σz}+δ²I=(E₀²+δ²)I。将旧 E₀² 代入即可，未重算旧色散。',r'E_\pm=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos k+\delta^2}'),
  s('构造一条实际不闭隙路径','先增大 |δ|，在 δ≠0 时改变 t₁−t₂ 的正负，再减 δ 回零；最小间隙 2√[(t₁−t₂)²+δ²] 沿途非零。',r'\Delta_{\rm min}=2\sqrt{(t_1-t_2)^2+\delta^2}')],
  '这条路径解释两相在不保留原对称时可以连接；闭合泵浦循环的电荷还需计算二维参数空间的 Chern 数，不能由不闭隙本身给出。')
 bind(C,['zero','zero','projector','ricemele'],'zero')
@@ -82,7 +82,7 @@ C='29-kitaev-chain'
 add(C,'bdg','配对反对称性、Nambu 的一半与体谱','无自旋，实 t、Δ，μ 为化学势；配对写为 Δc†ⱼc†ⱼ₊₁+h.c.。',[
  s('配对只保留反对称矩阵','交换两个产生算符有负号，所以对称配对矩阵不给贡献，必须 Dᵀ=−D。',r'H_{\rm pair}=\tfrac12\sum_{ij}(D_{ij}c_i^\dagger c_j^\dagger+\mathrm{h.c.}),\quad D_{j,j+1}=\Delta'),
  s('把粒子与空穴放入同一二次式','下块 −hᵀ 来自反对易重排，负号与 1/2 消除 Nambu 的重复计算；D†=−D* 保证厄米。',r'\mathcal H_{\rm BdG}=\begin{pmatrix}h&D\\-D^*&-h^T\end{pmatrix},\quad\tau_x\mathcal H_{\rm BdG}^*\tau_x=-\mathcal H_{\rm BdG}'),
- s('在周期体系统求平方','正常色散 ξk=−μ−2tcosk，配对奇部分模为 2Δsink，平方相加给正激发。',r'E(k)=\sqrt{(\mu+2t\cos k)^2+4\Delta^2\sin^2 k}')],
+ s('只计算本模型的新 Fourier 系数','正常项由左右跃迁给 ξk=−μ−t(eⁱᵏ+e⁻ⁱᵏ)。无自旋配对只保留奇部分：Δ(eⁱᵏ−e⁻ⁱᵏ)=2iΔsink。将这两个系数代入已证 Nambu 二态谱，取正能量；并未照搬 XY 链的 J、γ 系数。',r'E(k)=\sqrt{(\mu+2t\cos k)^2+4\Delta^2\sin^2 k}')],
  '粒子数不守恒，但每个配对改变两粒子，所以宇称守恒。BdG 的 ±E 是冗余，不是两个独立物理准粒子。')
 add(C,'invariant','Kitaev 相界和 Z₂ 判据的来源','一维有隙、粒子空穴对称，Δ≠0、t>0；讨论均匀实参数链。',[
  s('两项平方同时为零才闭隙','sink=0 要求 k=0 或 π，再令正常项为零，得到 μ=−2t 或 +2t。',r'E(k)=0\Longleftrightarrow(k,\mu)=(0,-2t)\text{ 或 }(\pi,2t)'),
@@ -98,9 +98,10 @@ bind(C,['bdg','bdg','invariant','majorana'],'majorana')
 
 C='30-hubbard-chain'
 add(C,'dimer','二聚体的精确解与大 U 展开','两点单条键，H=−tΣσ(c†₁σc₂σ+h.c.)+UΣn↑n↓，半填充两电子，U≥0。',[
- s('按总自旋分块','triplet 不能进入同轨道双占据，能量为零。singlet 与双占据对称组合形成 2×2 块，选择相位使非对角为 −2t。',r'H_s=\begin{pmatrix}0&-2t\\-2t&U\end{pmatrix}'),
- s('解特征方程','E²−UE−4t²=0，低根为 E₀。triplet 为零，所以精确交换劈裂为 −E₀。',r'E_0=\frac{U-\sqrt{U^2+16t^2}}2,\qquad J_{\rm eff}=\frac{\sqrt{U^2+16t^2}-U}2'),
- s('只在 t/U 小时作展开','√(1+x)=1+x/2−x²/8+…，得到 4t²/U 的首项；对 E₀ 用 Hellmann—Feynman 求导得到总双占据。',r'J_{\rm eff}=\frac{4t^2}U-\frac{16t^4}{U^3}+\cdots,\quad\sum_i\langle n_{i\uparrow}n_{i\downarrow}\rangle=\partial_UE_0=\tfrac12\left(1-\frac U{\sqrt{U^2+16t^2}}\right)')],
+ s('沿用已求出的 singlet 跃迁，只新增在位能','第 14 章已固定 Fock 轨道顺序，定义正交基 |S⟩、|D+⟩ 并逐项求得 Ht|S⟩=−2t|D+⟩。这里直接沿用该矩阵元；HU 在两基态中分别给 0、U，因此得到此 2×2 块。其精确对角化不要求 U≫t。triplet 无双占据，且守自旋跃迁不耦合它，能量为零。',r'H_s=\begin{pmatrix}0&-2t\\-2t&U\end{pmatrix}'),
+ s('直接代入已证二态通式','第 02 章的 E₁、E₂、v 分别取 0、U、−2t，低根就是 E₀。triplet 能量为零，所以它与 singlet 的精确交换劈裂为 −E₀。',r'E_0=\frac{U-\sqrt{U^2+16t^2}}2,\qquad J_{\rm eff}=\frac{\sqrt{U^2+16t^2}-U}2'),
+ s('只在 t/U 小时作展开','U>0 时提出平方根中的 U，用 √(1+x)=1+x/2−x²/8+…，x=16t²/U²。首项与第 14 章二阶虚跃迁结果相符，下一项量化该近似的误差。',r'J_{\rm eff}=\frac{4t^2}U-\frac{16t^4}{U^3}+\cdots'),
+ s('先证明能量导数为何给双占据','对 E₀=⟨ψ|H|ψ⟩ 求 U 导数。含 ∂Uψ 的两项由 Hψ=E₀ψ 合并为 E₀∂U⟨ψ|ψ⟩=0；只剩 ⟨∂UH⟩。当前 ∂UH=Σn↑n↓，所以对精确 E₀ 求导即得总双占据。这就是此处需要的 Hellmann—Feynman 关系及其依据。',r'\partial_UE_0=\langle\psi|\partial_UH|\psi\rangle=\sum_i\langle n_{i\uparrow}n_{i\downarrow}\rangle=\tfrac12\left(1-\frac U{\sqrt{U^2+16t^2}}\right)')],
  't=1、U=8 时精确劈裂≈0.472136，首项 0.5 高估约 5.90%。Hellmann—Feynman 要求对固定模型中归一可微本征态求导。')
 add(C,'mott','一维半填充 Mott 隙的精确解依据','无限链、零温、最近邻单带、排斥 U>0、半填充；不是高维通用公式。',[
  s('相互作用要求同时量子化电荷与自旋快度','Lieb—Wu 方程来自有自旋费米子的接触散射和周期边界。先指定粒子数和自旋数，再求两类耦合根。',r'e^{ik_jL}=\prod_\alpha\frac{\sin k_j-\lambda_\alpha+iu}{\sin k_j-\lambda_\alpha-iu},\quad u=U/(4t),\quad E=-2t\sum_j\cos k_j'),

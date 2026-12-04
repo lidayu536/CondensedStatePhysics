@@ -21,7 +21,7 @@
 
 - 源码：课程、样式、交互函数、模型定义、绘图与验证。优先修改源码。
 - 可阅读生成物：HTML、搜索索引、默认仿真结果、运行清单、索引与科学验证报告。随 Git 保存。
-- `formula-origins.json`：构建时生成的正文小节/算例、展示公式和推导锚点清单，不手工修改；自测详解及中间推演在各自单元内解释，不递归重复登记。它记录来源路径，不声称机器验证了全部科学论证。
+- `formula-origins.json`：构建时生成的正文小节/算例、展示公式和推导锚点清单，不手工修改。`inline[].units[]` 的 `mode` 区分完整推导（`full`）与当地引用（`reference`）；前者的 `inputs` 记录前文结论与条件，后者的 `target/application` 记录首次证明与当地运用。自测详解及中间推演在各自单元内解释，不递归重复登记。它记录来源路径，不声称机器验证了全部科学论证。
 - 缓存：node_modules/、__pycache__/、.venv/，由 Git 忽略。
 - 截图和临时诊断：集中放在 test-results/，只保留目录 README 到 Git。
 
@@ -32,7 +32,7 @@
 | 范围 | 操作 |
 | --- | --- |
 | 正文、引用 | npm run build → npm run check |
-| 推导内容或公式 | 同步 course/derivations 的步骤与绑定 → 构建及快速检查；排版/逐步阅读变化再做浏览器检查 |
+| 推导内容或公式 | 同步 course/derivations 的步骤、绑定与 reuse.py 的输入/当地应用 → 构建及快速检查；排版/逐步阅读变化再做浏览器检查 |
 | 参数探究任务与教程命令 | npm run build → npm run check:explorations；页面变化再做浏览器检查 |
 | 单个模型 | 运行与验证该模型 → 重建与快速检查 |
 | 参数配置、扫描接口 | npm run check:parameters；检查实际配置快照与独立归档 |

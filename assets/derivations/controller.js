@@ -5,6 +5,7 @@
   const states=new Map();
   cards.forEach(card=>{
     const tools=card.querySelector('.derivation-step-tools');
+    if(!tools)return; // Local applications link back to full steps.
     const steps=[...card.querySelectorAll('.derivation-step')];
     const mode=tools.querySelector('[data-step-mode]');
     const prev=tools.querySelector('[data-step-prev]');
@@ -32,7 +33,9 @@
     toolbar.querySelector('.derivation-controls').hidden=false;
     toolbar.querySelector('[data-derive-expand]').addEventListener('click',()=>{
       chapter.querySelectorAll('.derivation-card').forEach(card=>{
-        card.open=true;const {state,paint}=states.get(card);state.sequential=false;paint();
+        card.open=true;
+        const entry=states.get(card);
+        if(entry){entry.state.sequential=false;entry.paint();}
       });
     });
     toolbar.querySelector('[data-derive-collapse]').addEventListener('click',()=>{

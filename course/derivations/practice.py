@@ -35,7 +35,7 @@ add(C,'bandproject','为什么一条色散不足以判断材料','独立电子�
  s('同谱还可能不同本征态','SSH 交换两键保留 E(k)，却改变固定切口下的绕数和端态；所以项目必须保存本征向量或相关几何量。',r'E^2=t_1^2+t_2^2+2t_1t_2\cos ka')],
  '将“谱、填充、波函数、散射”逐项明确后，才可能对导电与拓扑给出有条件的判断。',kind='综合论证',depends=['10-tight-binding/projection','20-topology/ssh'])
 add(C,'sshscan','SSH 链长扫描的理论预测与验收量','开放边界、t₂>t₁>0、δ=0，N 以胞数计，r=t₁/t₂。',[
- s('从端态方程读取包络','零能递推给相邻胞幅度比 −r，写 rⁿ=e⁻ⁿ⁄ξ 得包络长度。',r'\psi_{n,A}\propto(-r)^{n-1},\quad\xi=1/\ln(1/r)'),
+ s('先从已知键连接写出零能方程','在第 20 章的 SSH 链切口上取 B 子格幅度为零，A 行自动满足；B 行的 Hψ=0 要求 t₁ψn,A+t₂ψn+1,A=0。因此相邻胞比为 −r，迭代给幂包络。rⁿ=e⁻ⁿ⁄ξ 再给长度；0<r<1 正是左端半无限态可归一的条件。',r't_1\psi_{n,A}+t_2\psi_{n+1,A}=0,\quad\psi_{n,A}\propto(-r)^{n-1},\quad\xi=1/\ln(1/r)'),
  s('有限链两端通过重叠杂化','左右零模在有限链不再精确独立，有效二态矩阵的非对角元随 rᴺ 缩小；因此能量成 ±|teff|。',r'H_{\rm edge}\simeq\begin{pmatrix}0&t_{\rm eff}\\t_{\rm eff}^*&0\end{pmatrix},\quad E_\pm=\pm|t_{\rm eff}|,\quad|t_{\rm eff}|\propto r^N'),
  s('选择正确的扫描纵轴','min|E| 是半劈裂，2min|E| 是两态能量间隔，体隙则约为 2(t₂−t₁)；对数斜率预期 ln r，三个点仅作示范。',r'\partial_N\ln\min|E|\simeq\ln r,\quad\Delta_{\rm bulk}=2(t_2-t_1)')],
  'δ≠0 破坏手征对称后，端态能量不必随链长趋零。报告同时保存边界、切口、r、尺寸、精度与原始数据。',kind='数值预测的推导',depends=['28-ssh-boundaries/zero'])

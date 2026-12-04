@@ -21,7 +21,7 @@ add(C,'translation','Bloch 形式从平移本征值而来','单粒子周期哈�
  '无序破坏严格平移；多体晶格仍有总晶体动量，但不能直接把相关多体波函数当作独立电子 Bloch 轨道。',kind='定理推导')
 add(C,'gap','弱周期势为何在 Bragg 面开隙','周期势弱，先保留近简并的两平面波；其他能级远离。',[
  s('Fourier 展开周期势','矩阵元的空间积分要求相位抵消，故势只连接相差倒格矢的平面波。',r'V(\mathbf r)=\sum_{\mathbf G}V_{\mathbf G}e^{i\mathbf G\cdot\mathbf r},\quad\langle\mathbf k|V|\mathbf k-\mathbf G\rangle=V_{\mathbf G}'),
- s('在近简并子空间对角化','两条裸色散是矩阵对角元，V 是非对角元；解二阶行列式。',r'E_\pm=\frac{\varepsilon_{\mathbf k}+\varepsilon_{\mathbf k-\mathbf G}}2\pm\sqrt{\left(\frac{\varepsilon_{\mathbf k}-\varepsilon_{\mathbf k-\mathbf G}}2\right)^2+|V_{\mathbf G}|^2}'),
+ s('把当前矩阵代入已证二态通式','第 02 章已解一般厄米二态矩阵。在该式中取 E₁=εk、E₂=εk−G、v=VG，便得到这里的能量，无须重解行列式。',r'E_\pm=\frac{\varepsilon_{\mathbf k}+\varepsilon_{\mathbf k-\mathbf G}}2\pm\sqrt{\left(\frac{\varepsilon_{\mathbf k}-\varepsilon_{\mathbf k-\mathbf G}}2\right)^2+|V_{\mathbf G}|^2}'),
  s('在简并处读出间距','Bragg 面上两裸能量相同，根号只剩 |VG|；故带间距为两倍势的该 Fourier 分量。',r'\Delta_{\rm gap}=2|V_{\mathbf G}|')],
  'VG=20 meV 得 40 meV。折叠本身只是重画同一谱，非零耦合才打开避免交叉。',depends=['05-reciprocal/bragg','02-quantum/mixing'])
 bind(C,['translation','gap','translation','translation'],'gap')
@@ -34,6 +34,7 @@ add(C,'projection','从轨道投影到紧束缚能带','选取正交局域轨道
  't>0 时带宽 4t、带底在 k=0。每带有 N 个 k 态，带数乘自旋简并才是电子容量。')
 add(C,'mass','群速度与有效质量来自局部色散','窄 k 波包、孤立能带、外场变化缓慢；不计 Berry 修正。',[
  s('波包的驻相条件给速度','相位 kx−E(k)t/ℏ 对 k 的导数为零，得波包中心速度。',r'v(k)=\hbar^{-1}\partial_k E=2ta\sin(ka)/\hbar'),
+ s('先交代外力为什么改变波矢','局部恒力对应势能 −Fx。由 ∂keⁱᵏˣ=ix eⁱᵏˣ 并对波包积分分部积分，位置在 k 表象为 i∂k；投影到孤立带后 Schrödinger 方程因此含 −iF∂k。它使窄波包包络沿 k 轴以 F/ℏ 平移，故得到所需受力关系。缓变外场与忽略带间跃迁正是这一步的近似。',r'i\hbar\partial_ta(k,t)=E(k)a(k,t)-iF\partial_ka(k,t),\quad\hbar\dot k=F'),
  s('外力改变 k，再对速度求导','用 ℏk̇=F，得到加速度与带曲率关系。带顶曲率可负，不能把它当自由粒子负惯性的一般声明。',r'\dot v=\frac{E^{\prime\prime}(k)}{\hbar^2}F,\quad(m^{*-1})_{ij}=\hbar^{-2}\partial_{k_i}\partial_{k_j}E'),
  s('在带底展开余弦','coska≈1−(ka)²/2，对照抛物线系数即可读出 m*；代数代入还要把 eV 转为 J。',r'E\simeq\varepsilon_0-2t+ta^2k^2,\quad m^*=\frac{\hbar^2}{2ta^2}')],
  't=1 eV、a=0.30 nm 得 m*≈0.423me。k 接近区边界时不能沿用带底常质量近似。')

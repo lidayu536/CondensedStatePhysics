@@ -57,7 +57,7 @@ bind(C,['mono','mono','diatomic','modes'],'mono')
 C='07-phonons'
 add(C,'quantize','正常模量子化与声子能量','先在质量加权坐标对角化稳定谐矩阵；零频平移模单独处理。',[
  s('每个正常模是一只独立振子','正交变换同时保持动能的平方形式，把耦合振子变成独立的 Qν、Pν。',r'H=\sum_\nu\left(P_\nu^2/2+\omega_\nu^2Q_\nu^2/2\right)'),
- s('定义升降算符','选取系数使 [b,b†]=1，反代 Q、P 后交叉项相消。',r'b_\nu=\sqrt{\frac{\omega_\nu}{2\hbar}}Q_\nu+\frac{iP_\nu}{\sqrt{2\hbar\omega_\nu}},\quad H=\sum_\nu\hbar\omega_\nu(b_\nu^\dagger b_\nu+\tfrac12)'),
+ s('调用已经求出的单振子结果','第 02 章已经证明升降算符及能谱。上一行的质量加权坐标等价于该章取 m=1、ω=ων 的振子，逐模代入即可；本节不重新证明其对易关系。',r'H=\sum_\nu\hbar\omega_\nu(b_\nu^\dagger b_\nu+\tfrac12)'),
  s('用 Bose 分布平均','正常模激发数不守恒，平衡化学势为零；零点能与温度无关，不贡献本谐模型的 Cv。',r'U_{\rm th}=\sum_\nu\frac{\hbar\omega_\nu}{e^{\beta\hbar\omega_\nu}-1}=\int d\omega\,D(\omega)\hbar\omega n_B(\omega)')],
  '声子是正常模的量子，不是某个离子。强非谐性时独立模近似会失效。',depends=['02-quantum/oscillator','03-statistics/occupation'])
 add(C,'debye','Debye 热容的归一化、积分与 T³ 系数','三维各向同性、三条线性声学支用同一有效声速，截止频率由总模式数 3N 决定。',[

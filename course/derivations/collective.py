@@ -25,8 +25,8 @@ add(C,'quasiparticle','准粒子峰、寿命与费米液体范围','正常费米
  s('分开幅度与概率寿命','极点 Fourier 变换给振幅 e⁻Γt/ℏ，概率为其平方，所以本约定的占据寿命为 ℏ/(2Γ)。当 Γ/|E−μ|→0 才形成长寿低能激发。',r'\tau_{\rm qp}=\hbar/(2\Gamma)')],
  '二维可能带对数修正，临界金属与 Luttinger 液体可失效；不能从一个平滑谱峰单独证明费米液体。',kind='近似与相空间估计',refs=['mitsolid'])
 add(C,'exchange','从 Hubbard 虚跃迁得到反铁磁超交换','半填充，U≫t>0，先看两个相邻单占据点；低能空间不含真实双占据。',[
- s('一次跃迁离开低能子空间','P 内跃迁把两单占据变成一空一双，占据能升高 U；所以 PHP 的跃迁为零，首修正是二阶。',r'H_{\rm eff}^{(2)}=-P H_tQ\,(QH_UQ)^{-1}QH_tP'),
- s('分别考察 singlet 和 triplet','singlet 能通过两条路径耦合到双占据对称组合，矩阵元大小 2t，能量降低 4t²/U；triplet 受自旋与 Pauli 约束不降能。',r'\delta E_s=-4t^2/U,\qquad\delta E_t=0'),
+ s('先消去高能分量，说明二阶算符的来源','令 P 选两点各单占据、Q 选一空一双。一次跃迁把 P 变到 Q，所以 PHtP=0。将本征方程投影到 Q，在 |E|≪U 且只取最低阶时有 QHUQψQ≈−QHtPψP；解出 ψQ，再代回 P 行，即得到下面的二阶修正及负号。',r'|\psi_Q\rangle\simeq-(QH_UQ)^{-1}QH_tP|\psi_P\rangle,\quad H_{\rm eff}^{(2)}=-P H_tQ\,(QH_UQ)^{-1}QH_tP'),
+ s('用反对易关系算清 2t 从哪里来','固定轨道序 (1↑,1↓,2↑,2↓)，定义 Di=c†i↑c†i↓|0⟩。逐项作用 −t(c†1σc2σ+h.c.)：两个异自旋产品态分别变成 −t(D₁+D₂) 和 +t(D₁+D₂)，所以 singlet 的差相加后给 −2tD+。双占据为自旋零，守自旋跃迁不能把 triplet 变到该态。于是上一行的唯一 singlet 分母为 U、矩阵元平方为 4t²。',r'|S\rangle=\frac{c^\dagger_{1\uparrow}c^\dagger_{2\downarrow}-c^\dagger_{1\downarrow}c^\dagger_{2\uparrow}}{\sqrt2}|0\rangle,\quad |D_+\rangle=(|D_1\rangle+|D_2\rangle)/\sqrt2,\quad H_t|S\rangle=-2t|D_+\rangle,\quad\delta E_s=-4t^2/U,\quad\delta E_t=0'),
  s('用自旋算符重写两种本征值','S₁·S₂ 在 s、t 中为 −3/4、1/4，所以减去常数 1/4 后恰好给 −1、0。',r'H_{\rm eff}=J_{\rm ex}\sum_{\langle ij\rangle}(\mathbf S_i\cdot\mathbf S_j-\tfrac14),\quad J_{\rm ex}=4t^2/U>0')],
  '这里 S=σ/2 为无量纲自旋。t=0.1 eV、U=2 eV 给 J=0.02 eV。若 U 不大、偏离半填充或有多轨道，此有效模型要修改。',depends=['30-hubbard-chain/dimer'])
 bind(C,['screening','quasiparticle','exchange','exchange'],'exchange')
@@ -79,8 +79,10 @@ add(C,'london','从相位刚度到磁场排斥','带电凝聚场 ψ=|ψ|eⁱθ�
  s('结合静磁 Maxwell 方程','∇×B=μ₀j、∇·B=0，两次旋度给 −∇²B，平面边界保留衰减解。',r'\nabla^2\mathbf B=\mathbf B/\lambda^2,\quad\lambda^2=\frac{m^*}{\mu_0q^2|\psi|^2},\quad B(x)=B(0)e^{-x/\lambda}')],
  '零电阻只说明既有磁通可不衰减；London 方程给平衡场分布和穿透深度，才表达 Meissner 排斥。')
 add(C,'bcs','BCS 能隙、临界温度与数值比值','各向同性 s 波、弱吸引、常单自旋 DOS N₀、能量截止 Ec≫Δ,kBT；λ=gN₀≪1。',[
- s('配对平均场把两粒子项化成二次矩阵','定义 Δ=gΣ⟨c−k↓ck↑⟩。在 Nambu 基底对角化 ξτz+Δτx，得到正激发能 E；反变换给反常平均 Δ tanh(βE/2)/(2E)。',r'E_k=\sqrt{\xi_k^2+|\Delta|^2},\qquad\frac1\lambda=\int_0^{E_c}\frac{d\xi}{\sqrt{\xi^2+\Delta^2}}\tanh\frac{\sqrt{\xi^2+\Delta^2}}{2k_BT}'),
- s('零温积分能实际做完','tanh→1，积分是 asinh(Ec/Δ)，弱耦合时近似 ln(2Ec/Δ)。',r'\lambda^{-1}=\operatorname{arsinh}(E_c/\Delta_0)\simeq\ln(2E_c/\Delta_0),\quad\Delta_0=2E_ce^{-1/\lambda}'),
+ s('先说明平均场矩阵的来源','取吸引模型 −gΣkk′b†k bk′，bk=c−k↓ck↑，g>0。将 b=⟨b⟩+δb 代入并舍去 δb†δb，定义 Δ=gΣ⟨bk⟩，便留下 −Δb†−Δ*b。固定整体相位使 Δ 为实数，在 Ψ=(ck↑,c†−k↓) 基底得到下列矩阵。',r'\mathcal H_k=\begin{pmatrix}\xi_k&-\Delta\\-\Delta&-\xi_k\end{pmatrix}'),
+ s('引用二态谱，再计算新的反常平均','代入第 02 章通式 E₁=ξ、E₂=−ξ、v=−Δ，得 E=√(ξ²+Δ²)。定义单粒子关联矩阵 Rαβ=⟨Ψβ†Ψα⟩。由 Hk²=E²I 构造投影 P±=(I±Hk/E)/2；在能量基中用 Fermi 占据 f(±E)，所以 R=f(E)P++f(−E)P−。其 12 元即 ⟨c−k↓ck↑⟩，由此算出反常平均。',r'R=\frac12\left[I-\frac{\mathcal H_k}{E_k}\tanh\frac{\beta E_k}2\right],\quad\langle b_k\rangle=\frac{\Delta}{2E_k}\tanh\frac{\beta E_k}2'),
+ s('把定义闭合成自洽方程','将上一行代回 Δ=gΣ⟨bk⟩。非零 Δ 时约去 Δ；单自旋 DOS N₀ 近似常数，把 ξ 从 −Ec 到 Ec 的偶函数积分合为两倍，抵消 1/(2E) 的 2。λ=gN₀，因此得到能隙方程。临界点取非零解趋向零的极限。',r'\frac1\lambda=\int_0^{E_c}\frac{d\xi}{\sqrt{\xi^2+\Delta^2}}\tanh\frac{\sqrt{\xi^2+\Delta^2}}{2k_BT}'),
+ s('零温积分能实际做完','tanh→1，积分是 asinh(Ec/Δ)，弱耦合时近似 ln(2Ec/Δ)。',r'\lambda^{-1}=\operatorname{arsinh}(E_c/\Delta_0)\simeq\ln(2E_c/\Delta_0),\quad\Delta_0\simeq2E_ce^{-1/\lambda}'),
  s('临界点令 Δ→0','令 x=ξ/(2kBTc)，需要 ∫₀ᴬtanhx dx/x。将 tanhx=1−2/(e²ˣ+1) 展开并积分，常数项为 ln(4eᴳ/π)，G 为 Euler 常数。',r'\int_0^A\frac{\tanh x}{x}dx=\ln A+\ln\frac{4e^{\gamma_E}}\pi+o(1),\quad k_BT_c=\frac{2e^{\gamma_E}}\pi E_ce^{-1/\lambda}'),
  s('消去不可直接测的截止和耦合','两式相除后 Ec 和指数抵消，得到弱耦合比值。它是 Δ 而非 2Δ 与 Tc 的比。',r'\frac{\Delta_0}{k_BT_c}=\pi e^{-\gamma_E}\simeq1.76388,\qquad\frac{2\Delta_0}{k_BT_c}\simeq3.52775')],
  '对 Tc=10 K，Δ₀≈1.520 meV。强耦合、各向异性或不同配对对称性可偏离此比值。对数积分体现费米面配对不稳定性，单个 Cooper 对与多体 BCS 的指数系数不可混用。',refs=['mitsolid','solid'])

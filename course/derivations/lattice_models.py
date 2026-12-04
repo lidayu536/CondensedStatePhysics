@@ -3,7 +3,7 @@ from . import add,bind,step as s
 C='31-square-lattice'
 add(C,'band','方格跃迁、速度和半填充费米线','单轨道、每自旋独立，格距 a；最近邻 −t、四条对角次近邻 −t′。',[
  s('分别把四条键相位相加','±x、±y 各给两倍余弦；对角位移 (±a,±a) 的四项按 x、y 因式分解。',r'E(\mathbf k)=-2t(\cos k_xa+\cos k_ya)-4t^{\prime}\cos k_xa\cos k_ya'),
- s('对每个动量分量求导','群速度是能量梯度除 ℏ；只有在极值附近再展开成有效质量。t′=0 的 Γ 点二次系数为 ta²。',r'v_x=\frac a\hbar[2t\sin k_xa+4t^{\prime}\sin k_xa\cos k_ya],\quad m^*_{\Gamma,t^{\prime}=0}=\frac{\hbar^2}{2ta^2}'),
+ s('在已有速度与质量公式中换入新色散','第 10 章已证明 v=∇kE/ℏ、质量逆张量为 Hessian/ℏ²。这里只对上一行的二维 E 求导：∂kx cos(kxa)=−a sin(kxa)；t′=0 的 Γ 点两轴曲率均为 2ta²。',r'v_x=\frac a\hbar[2t\sin k_xa+4t^{\prime}\sin k_xa\cos k_ya],\quad m^*_{\Gamma,t^{\prime}=0}=\frac{\hbar^2}{2ta^2}'),
  s('用粒子空穴对称确定零场半填充','t′=0 时 Q=(π/a,π/a) 使 E(k+Q)=−E(k)，所以正负能态一一配对、μ=0；coskx a+cosky a=0 给菱形费米线。',r'E(\mathbf k+\mathbf Q)=-E(\mathbf k)\quad(t^{\prime}=0)')],
  't′ 项在 k→k+Q 不变，破坏上述嵌套，半填充 μ 不能继续直接设零。鞍点能量为 4t′，需与实际 μ 比较。')
 add(C,'singularity','二维鞍点为何给对数 DOS 峰','取 t′=0，a=1，E 接近 (π,0)、(0,π) 的鞍点；DOS 按每胞每自旋归一。',[
@@ -21,7 +21,7 @@ bind(C,['band','band','singularity','band','histogram'],'band')
 C='32-honeycomb-graphene'
 add(C,'bonds','蜂窝几何、两带与胞规范','键长 a=aCC，δ₁=a(0,−1)、δ₂=a(√3/2,1/2)、δ₃=a(−√3/2,1/2)，最近邻跃迁 −t。',[
  s('以两条同子格位移建立胞','a₁=δ₂−δ₁、a₂=δ₃−δ₁，长度都是 √3a；因此键长不能直接当 Bravais 周期。',r'|\mathbf a_1|=|\mathbf a_2|=\sqrt3a,\quad A_c=3\sqrt3a^2/2'),
- s('三根键各带一个 Bloch 相位','A、B 之间三种跃迁相加，得到非对角 f；对角加 ±M 后，行列式给两带。',r'f(\mathbf k)=\sum_{j=1}^3e^{i\mathbf k\cdot\boldsymbol\delta_j},\quad H=\begin{pmatrix}M&-tf\\-tf^*&-M\end{pmatrix},\quad E_\pm=\pm\sqrt{M^2+t^2|f|^2}'),
+ s('实际求键相位和，再引用二态谱','按第 10 章投影，每根 A→B 键贡献 −teⁱᵏ·δ，三项相加定义 f。新增交错势使对角为 ±M；第 02 章通式代入 E₁=M、E₂=−M、v=−tf，即得两带，不必重复解行列式。',r'f(\mathbf k)=\sum_{j=1}^3e^{i\mathbf k\cdot\boldsymbol\delta_j},\quad H=\begin{pmatrix}M&-tf\\-tf^*&-M\end{pmatrix},\quad E_\pm=\pm\sqrt{M^2+t^2|f|^2}'),
  s('将胞内位置相位移入基底','f=eⁱᵏ·δ¹[1+eⁱᵏ·ᵃ¹+eⁱᵏ·ᵃ²]，乘一个子格相位相当于酉变换，不改 E；跨 BZ 边界的波函数需同一周期规范。',r'f_{\rm cell}=e^{-i\mathbf k\cdot\boldsymbol\delta_1}f,\quad H_{\rm cell}=U^\dagger(\mathbf k)H_{\rm bond}U(\mathbf k)')],
  '能量可在两规范中直接比较；Berry 联络含基底随 k 的变化，离散拓扑算法不能在边界随意混用两套本征向量。')
 add(C,'dirac','在 K 点展开，不直接记忆 Dirac 速度','上述 δ 向量，K=(4π/(3√3a),0)，|q|a≪1。',[
@@ -31,7 +31,7 @@ add(C,'dirac','在 K 点展开，不直接记忆 Dirac 速度','上述 δ 向量
  't=2.7 eV、a=0.142 nm 得 vF≈8.74×10⁵ m/s。这是锥顶局部斜率，不在整个 BZ 使用线性色散。')
 add(C,'valleys','两个有隙 Dirac 谷为何仍可 C=0','两带蜂窝模型、填满下带，采用 A=i⟨u|∇u⟩；保留两个谷。',[
  s('另一个谷的线性化有相反手征性','K′=−K，时间反演使动量反向、复相位共轭；两个谷的速度 Jacobian 符号相反。',r'\chi_K=-\chi_{K^{\prime}}'),
- s('积分单个 massive Dirac 的曲率','下带曲率为 χ m v²/[2(m²+v²q²)³⁄²]，径向积分给 χ sgn(m)/2；只算一个谷是半整数，晶格须合并。',r'C_{\rm cone}=\frac1{2\pi}\int d^2q\,\Omega_-(q)=\frac\chi2\operatorname{sgn}m'),
+ s('把谷向量代入已证两带曲率，再积分','第 20 章已由投影算符证明两带曲率。对 d=(vxqx,vyqy,m) 计算 ∂qxd×∂qyd=(0,0,vxvy)，故分子为 mvxvy。以 px=|vx|qx、py=|vy|qy 换元，速度模被面积元抵消，符号 χ=sgn(vxvy) 留下；径向积分用 ∫₀∞p dp/(m²+p²)³⁄²=1/|m|，得到半整数贡献。',r'\Omega_-=\frac{mv_xv_y}{2(m^2+v_x^2q_x^2+v_y^2q_y^2)^{3/2}},\quad C_{\rm cone}=\frac{\chi m}{2}\int_0^\infty\frac{p\,dp}{(m^2+p^2)^{3/2}}=\frac\chi2\operatorname{sgn}m'),
  s('相同质量与相反质量分别求和','交错势给两谷相同 M，所以半整数抵消；Haldane 项给相反的质量修正，才可能使两个贡献同号。',r'C=\tfrac12[\operatorname{sgn}(m_{K^{\prime}})-\operatorname{sgn}(m_K)]\quad(\text{本教程的谷向约定})')],
  'Dirac 近似可靠地给出相界处 C 的变化；绝对整数仍由完整晶格正则化确定。开隙本身不足以判定 Chern 相。',depends=['35-chern-models/curvature','35-chern-models/haldane'],refs=['graphene'])
 bind(C,['bonds','bonds','dirac','valleys','bonds'],'dirac')
@@ -54,8 +54,8 @@ add(C,'metropolis','局域能量差与详细平衡为何产生正确分布','单
  s('要求正反转移概率之比等于权重比','对称提议下只需 A(ΔE)/A(−ΔE)=e⁻ᵝΔᴱ，Metropolis 的 min(1,e⁻ᵝΔᴱ) 正好满足。',r'\pi(s)P(s\to s^{\prime})=\pi(s^{\prime})P(s^{\prime}\to s)'),
  s('从逐点更新到整轮','每个局域核保持 π，按顺序复合仍保持 π，即使整轮不必满足同一详细平衡。偶边长周期方格的棋盘子格内不相邻，可条件独立更新；奇边长环绕会破坏该条件。',r'\pi P_1=\pi,\ \pi P_2=\pi\Rightarrow\pi P_1P_2=\pi')],
  '还需遍历性和足够平衡化；极低温更新慢不等于算法目标分布改变。小系统全枚举按同一键计数，逐项核对能量与权重。')
-add(C,'statistics','涨落热容、有效样本数与有限尺寸磁化','平衡采样 N 个序列值；热容式使用总能量 H，磁化定义标明总量或每点。',[
- s('对正则平均能量求 β 导数','∂β⟨H⟩=−(⟨H²⟩−⟨H⟩²)，再乘 dβ/dT 得热容。',r'C_V=\frac{\langle H^2\rangle-\langle H\rangle^2}{k_BT^2}'),
+add(C,'statistics','涨落热容、有效样本数与有限尺寸磁化','平衡采样 N 个序列值，格点数记为 Ns=L²；热容用总能量 H，每点能量 e=H/Ns。',[
+ s('引用涨落公式，补齐每点归一化','第 03 章已由正则配分函数证明 Cᵥ=Var(H)/(kBT²)。这里不重求 β 导数；只将 H=Ns e 代入，所以 Var(H)=Ns²Var(e)，除以 Ns kB 后得到模拟图中每点热容的无量纲形式。',r'\frac{C_V}{N_sk_B}=\frac{N_s(\langle e^2\rangle-\langle e\rangle^2)}{(k_BT)^2}'),
  s('样本均值方差包含非对角协方差','Σi,jCov(Oi,Oj)/N²，平稳序列将相同间隔合并；N 远大于关联时间后得 2τint/N 因子。',r'\tau_{\rm int}=\tfrac12+\sum_{t\ge1}\rho_O(t),\quad\operatorname{Var}(\bar O)\simeq\frac{2\tau_{\rm int}}N\operatorname{Var}(O),\quad N_{\rm eff}=N/(2\tau_{\rm int})'),
  s('有限零场的符号翻转使 ⟨m⟩=0','两磁化方向权重相等，故看 |m| 或 m² 以及尺寸依赖。独立高温自旋有 ⟨m²⟩=1/L²，因此有限 |m| 的背景约为 1/L，不是热力学自发序。',r'm=L^{-2}\sum_js_j,\quad\langle m^2\rangle_{T\to\infty}=L^{-2}')],
  'N=10000、τint=25 时 Neff≈200。误差应按所测观测量估 τint，并用长于关联时间的分块或 jackknife 处理非线性比值；临界附近需增加平衡与采样长度。')
@@ -79,15 +79,14 @@ add(C,'evidence','一张涡旋图能检验哪些公式','现有数值生成指�
  s('温度结论需要另一类数据','若要数值确定 BKT 温度，须采样平衡分布、估刚度与误差、扫多个尺寸，并与 RG 有限尺寸标度比较；指定构型没有这些输入。',r'\langle O\rangle_T=Z^{-1}\int\prod_jd\theta_j\,O[\theta]e^{-\beta H[\theta]}')],
  '图像支持绕数和该构型能量的计算；普适跃变来自上一推导，不宣称已被本构型图数值测出。',kind='数值证据边界')
 add(C,'energy','XY 单涡旋对数能量与位置熵的积分','绕数 q 的指定构型；平面尺寸 L、涡芯 a，使用长波刚度 ρs。',[
- s('代入极坐标面积元','θ=qϕ，所以梯度大小为 |q|/r；在半径 a 到 L 的圆环积分，径向项 r/r²=1/r。',r'E_v-E_{\rm core}=\frac{\rho_s}2\int_a^Lr\,dr\int_0^{2\pi}d\varphi\,\frac{q^2}{r^2}=\pi\rho_s q^2\ln(L/a)'),
- s('按涡芯尺度数位置','把面积 L² 分成约 a² 的位置单元，有 (L/a)² 种。将位置数取对数得到单涡旋位置熵。',r'S_v=k_B\ln[(L/a)^2]=2k_B\ln(L/a)'),
- s('先估自由能，再说明重整化','q=±1 最先可能增殖，其自由能对数系数为 πρs−2kBT。真正 Tc 条件中的刚度需包含所有更小涡旋对的屏蔽，不能直接设为裸 J。',r'F_v=E_{\rm core}+(\pi\rho_s-2k_BT)\ln(L/a)')],
+ s('沿用第 21 章积分，说明当前几何怎样代入','该章已用极坐标面积元和 |∇θ|=|q|/r 得到对数能量与位置熵；此处 L 是边界尺度、a 是涡芯尺度，ρs 是长波刚度。圆形改方形只改变非对数的边界常数，指定晶格构型的芯能仍要另算。',r'E_v=E_{\rm core}+\pi\rho_s q^2\ln(L/a),\quad S_v=2k_B\ln(L/a)'),
+ s('只做当前新的自由能组合与限制检查','将已有 E、S 代入定义 F=E−TS；q² 使单位绕数最便宜。对 q=±1 合并同一个 ln(L/a) 的系数，得到下式。临界判据中的刚度须含更小涡旋对的屏蔽，不能直接用裸 J。',r'F_v=E_{\rm core}+(\pi\rho_s-2k_BT)\ln(L/a)')],
  '圆形边界只固定这一渐近对数，涡芯与边界贡献改变常数项。周期系统需中和总涡量，单涡旋计算用于能标估计而非周期平衡构型。',depends=['34-xy-bkt/rg'])
 bind(C,['gradient','gradient','energy','evidence','rg'],'gradient')
 
 C='35-chern-models'
 add(C,'curvature','两带曲率与 QWZ 分段 Chern 数','H=d·σ，下带占据，|d|>0，A=i⟨u−|∇u−⟩；能量整体平移不影响本征态。',[
- s('用投影算符避开本征向量相位','下带 P=(I−d̂·σ)/2。将 P 的导数代入 iTrP[∂xP,∂yP]，用 [a·σ,b·σ]=2i(a×b)·σ。',r'\Omega_-=i\operatorname{Tr}P[\partial_xP,\partial_yP]=\frac{\mathbf d\cdot(\partial_x\mathbf d\times\partial_y\mathbf d)}{2|\mathbf d|^3}'),
+ s('使用第 20 章已证曲率，只计算 QWZ 的新分子','沿用下带、A=i⟨u|∇u⟩ 的通式，不再重证投影算符恒等式。当前 d=(sin kx,sin ky,m+coskx+cosky)，两导数分别为 (coskx,0,−sinkx)、(0,cosky,−sinky)；叉乘后点乘 d，化简得到 coskx+cosky+mcoskxcosky。',r'\Omega_-=\frac{\cos k_x+\cos k_y+m\cos k_x\cos k_y}{2[\sin^2k_x+\sin^2k_y+(m+\cos k_x+\cos k_y)^2]^{3/2}}'),
  s('QWZ 只会在四个 Dirac 点闭隙','dx=sin kx、dy=sin ky 要同时为零；dz=m+coskx+cosky 给质量 m+2、m、m、m−2，速度手征依次 +、−、−、+。',r'\{m_i\}=(m+2,m,m,m-2),\quad\{\chi_i\}=(+1,-1,-1,+1)'),
  s('逐锥积分并以大质量平庸极限定标','单锥径向积分为 χsgn(m)/2，把四项相加；m>2 时 d 不包围原点、C=0 固定整体常数。',r'C=\tfrac12[\operatorname{sgn}(m+2)-2\operatorname{sgn}m+\operatorname{sgn}(m-2)]=\begin{cases}1&-2<m<0,\\-1&0<m<2,\\0&|m|>2.\end{cases}')],
  'm=−2、0、2 闭隙，不定义占据带有隙 C。换 Berry 约定会整体反号；本教程数值与此符号统一。',refs=['qwz'])
@@ -100,7 +99,7 @@ add(C,'links','离散链变量为何规范不变，为什么有负号','孤立�
 add(C,'haldane','Haldane 两谷质量与相界的逐项来源','蜂窝 δ 与第 32 章相同，定向次近邻 bj=(δ₂−δ₃,δ₃−δ₁,δ₁−δ₂)，胞规范固定。',[
  s('把复次近邻跃迁拆实部与虚部','一对子格内反向键的和产生 cos 与 sin；实部同号为 d₀I，虚部在两子格反号进入 dz。',r'd_0=2t_2\cos\phi\sum_j\cos(k\cdot b_j),\quad d_z=M-2t_2\sin\phi\sum_j\sin(k\cdot b_j)'),
  s('实际代入 K 和 K′','K=(4π/(3√3a),0) 处三个 sin 都是 −√3/2，K′ 符号反转，所以质量修正为 ±3√3t₂sinφ。',r'm_K=M+3\sqrt3t_2\sin\phi,\quad m_{K^{\prime}}=M-3\sqrt3t_2\sin\phi'),
- s('按两谷相反手征性求和','第 32 章的 Dirac 积分给两个半整数；质量异号才得到非零整数。任意谷质量为零即相界。',r'C=\tfrac12[\operatorname{sgn}(m_{K^{\prime}})-\operatorname{sgn}(m_K)],\quad|M|<3\sqrt3|t_2\sin\phi|\ \Rightarrow\ |C|=1')],
+ s('只把新质量代入已证两谷结论','第 32 章已经得到同一谷向约定的 C=½[sgn(mK′)−sgn(mK)]。把上一行两个质量代入；它们异号等价于其乘积 M²−27t₂²sin²φ<0，开方即相区不等式。等号处有谷闭隙，不能继续定义孤立下带的有隙 C。',r'C=\tfrac12[\operatorname{sgn}(m_{K^{\prime}})-\operatorname{sgn}(m_K)],\quad|M|<3\sqrt3|t_2\sin\phi|\ \Rightarrow\ |C|=1')],
  'd₀ 不改本征向量与单带 C，却可影响全局间接能隙；要称半填充绝缘体还需检查两带间是否有能量重叠。φ=0 的时间反演对称极限不给 Chern 相。',refs=['haldane','graphene'])
 add(C,'edge','条带矩阵与边缘传播的联系','沿 x 周期、y 开放；先讨论 QWZ，再用界面 Dirac 理论解释边模。',[
  s('对 ky 做逆 Fourier 读出层间跃迁','sin ky=(eⁱᵏʸ−e⁻ⁱᵏʸ)/(2i)、cosky=(eⁱᵏʸ+e⁻ⁱᵏʸ)/2，故现场块及相邻层块直接可写。',r'A(k_x)=\sin k_x\sigma_x+(m+\cos k_x)\sigma_z,\quad T_y=\tfrac12\sigma_z+\tfrac1{2i}\sigma_y'),

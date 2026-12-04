@@ -9,7 +9,7 @@ add(C,'kubo','线性响应的符号、因果性与谱表示','系统初态为 H�
 add(C,'spectral','Green 函数、Lorentz 峰与寿命','费米推迟函数 GR(t)=−iΘ(t)⟨{c(t),c†(0)}⟩，能量变换取 ∫dt eⁱᴱᵗ⁄ℏ/ℏ。',[
  s('先计算一个自由模','c(t)=e⁻ⁱξᵗ⁄ℏc，反对易为 1；加 e⁻ηt/ℏ 保证收敛再积分。',r'G_0^R(E)=-\frac i\hbar\int_0^\infty dt\,e^{i(E-\xi)t/\hbar-\eta t/\hbar}=\frac1{E-\xi+i0^+}'),
  s('自能总结相互作用修正','以 Dyson 方程定义 Σ，取谱函数为 −ImG/π。单峰近似 Σ=常实数−iΓ 给 Lorentz 线型。',r'G^R=\frac1{E-\xi-\Sigma^R},\quad A(E)=\frac{\Gamma/\pi}{(E-E^*)^2+\Gamma^2},\quad\int_{-\infty}^{\infty}A(E)dE=1'),
- s('区分半高宽和占据衰减','谱半高全宽为 2Γ；时间振幅包络为 e⁻Γt/ℏ，概率包络因此为 e⁻²Γt/ℏ。',r'{\rm FWHM}=2\Gamma,\qquad\tau_{\rm occupation}=\hbar/(2\Gamma)')],
+ s('把新的频域宽度与已知寿命联系','令上一行 A(E)=A(E*)/2，分母必须从 Γ² 变为 2Γ²，故两个半高点为 E*±Γ，间距 2Γ。第 14 章已由复极点证明占据寿命为 ℏ/(2Γ)，这里直接沿用；因此 FWHM×τ=ℏ。',r'{\rm FWHM}=2\Gamma,\qquad\tau_{\rm occupation}=\hbar/(2\Gamma)')],
  '真实相关体系可能有多个峰与连续背景，总谱权重受反对易和则约束；单个准粒子峰权重可小于 1。')
 add(C,'transport','为什么 DOS 和单粒子寿命仍不足以给电导','弱弹性散射、等方费米面，仅比较寿命的角度权重。',[
  s('谱函数数可用状态','DOS 是对所有 k 的 A(k,E) 求和；没有额外速度或方向信息。',r'D(E)=\sum_k A(k,E)'),
@@ -40,15 +40,18 @@ C='20-topology'
 add(C,'berry','Berry 联络为何来自绝热演化','孤立非简并能级、参数缓慢变化、沿路径不闭隙；联络约定 A=i⟨u|∇u⟩。',[
  s('把动态相位先提出','设态为 e⁻ⁱ∫E/ℏ eⁱγ|n(R(t))⟩，代入 Schrödinger 方程并左乘 ⟨n|，E 项抵消。',r'\dot\gamma=i\langle n|\dot n\rangle,\qquad\gamma=\int\mathbf A(\mathbf R)\cdot d\mathbf R'),
  s('检查改变本征向量相位的影响','令 |u⟩→eⁱχ|u⟩，展开导数得到 A→A−∇χ，闭环 γ 只改变 2π 整数。',r'\mathbf A^{\prime}=\mathbf A-\nabla\chi,\quad\boldsymbol\Omega=\nabla\times\mathbf A'),
+ s('从联络导数得到投影算符曲率','对 Ax、Ay 交叉求导，混合二阶导相消，余 i(⟨∂xu|∂yu⟩−⟨∂yu|∂xu⟩)。写 P=|u⟩⟨u| 并用 ∂⟨u|u⟩=0，展开 TrP[∂xP,∂yP] 后，沿 |u⟩ 的导数项互消，恰好留下同一差值。',r'\Omega_{xy}=i(\langle\partial_xu|\partial_yu\rangle-\langle\partial_yu|\partial_xu\rangle)=i\operatorname{Tr}P[\partial_xP,\partial_yP]'),
+ s('把二态下带代入，留下后文可复用的结果','对 H=d·σ，Pauli 乘法给 (d̂·σ)²=I，故下带投影 P−=(I−d̂·σ)/2。两导数的对易子为 (i/2)(∂xd̂×∂yd̂)·σ；再用 Tr(P−σ)=−d̂，连同前面的 i，得到正号的 1/2。将 d̂=d/|d| 的导数展开，平行于 d 的项与叉积相乘为零。',r'\Omega_-=\frac12\hat{\mathbf d}\cdot(\partial_x\hat{\mathbf d}\times\partial_y\hat{\mathbf d})=\frac{\mathbf d\cdot(\partial_x\mathbf d\times\partial_y\mathbf d)}{2|\mathbf d|^3}'),
  s('为什么面积分能成为整数','在闭合 BZ 面上若 C 非零，不能选全局光滑周期规范；把面分为两片，Stokes 将曲率积分变成接缝的相位绕数。',r'C=\frac1{2\pi}\int_{\rm BZ}\Omega_{xy}\,d^2k=\frac1{2\pi}\oint d\chi\in\mathbb Z')],
  '整数性使用能隙、规范拼接和闭合参数流形；有简并的占据子空间需要非 Abel 联络或投影算符形式。')
 add(C,'ssh','SSH 的能谱为什么看不出全部拓扑','每胞 A、B，实 t₁、t₂>0，无交错势；胞内与胞间键及截断固定。',[
- s('把两个跃迁 Fourier 变换','HAB=t₁+t₂e⁻ⁱᵏᵃ，写成 d·σ；两条能量由二阶行列式得到。',r'H(k)=(t_1+t_2\cos ka)\sigma_x+t_2\sin ka\,\sigma_y,\quad E_\pm=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos ka}'),
+ s('沿用 Fourier 投影和二态谱','第 10 章的投影作用到两轨道胞：胞内键给 t₁、跨胞键给 t₂e⁻ⁱᵏᵃ，故 HAB=t₁+t₂e⁻ⁱᵏᵃ。第 02 章通式取两对角为零，直接得 E±=±|HAB|；展开模平方才有下列色散。',r'H(k)=(t_1+t_2\cos ka)\sigma_x+t_2\sin ka\,\sigma_y,\quad E_\pm=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos ka}'),
  s('把复平面轨迹与绕数联系','q=t₁+t₂eⁱᵏᵃ 是中心 t₁、半径 t₂ 的圆。相位净变化为 0 或 2π，取决于原点是否在圆内。',r'\nu=\frac1{2\pi}\int_{-\pi/a}^{\pi/a}dk\,\partial_k\arg q(k)=\begin{cases}1&t_2>t_1,\\0&t_1>t_2.\end{cases}'),
  s('交换两键保留谱却改变固定切口的端态','能量只含两键平方和及乘积，所以交换不变；相位圆的中心与半径却互换。端态的零能递推在第 28 章独立计算。',r'\sigma_zH\sigma_z=-H,\quad\Delta_{\rm bulk}=2|t_2-t_1|')],
  '绕数相对所选胞与切口定义；改变胞的标签而不改变物理切口，不能凭标签创造或删除端态。',depends=['28-ssh-boundaries/zero'])
 add(C,'hall','Chern 数怎样进入量子 Hall 电导','二维能隙、占据带完全填充，独立电子、零温和弱直流场。约定电子电荷 −e。',[
- s('绝热带投影产生反常速度','波包拉格朗日量含 ℏA(k)·k̇，变分给 ṙ=∇ε/ℏ−k̇×Ω；无磁场时 ℏk̇=−eE。',r'\dot{\mathbf r}=\hbar^{-1}\nabla_k\varepsilon-\dot{\mathbf k}\times\boldsymbol\Omega'),
+ s('先写清波包作用量的依据','平面波的正则项为 ℏk·ṙ；前文的几何相位 γ=∫A·dk 乘 ℏ 是作用量中的新增项。电子势能为 −eφ，故减能量给下式。这里采用孤立带、局域静电势及一阶绝热近似；未计带间跃迁。',r'L=\hbar\mathbf k\cdot\dot{\mathbf r}+\hbar\mathbf A(\mathbf k)\cdot\dot{\mathbf k}-\varepsilon(\mathbf k)+e\phi(\mathbf r)'),
+ s('对 r 与 k 分别做 Euler—Lagrange 变分','r 的变分给 ℏk̇=e∇φ=−eE。kᵢ 的变分给 ℏṙᵢ=∂ᵢε−ℏ(∂ᵢAⱼ−∂ⱼAᵢ)k̇ⱼ；反对称导数正是曲率，写成叉乘即可。相比第 10 章，第二项就是几何相位引入的修正。',r'\dot{\mathbf r}=\hbar^{-1}\nabla_k\varepsilon-\dot{\mathbf k}\times\boldsymbol\Omega,\quad\hbar\dot{\mathbf k}=-e\mathbf E'),
  s('全满带普通速度相互抵消','只剩反常速度；j=−e∫ṙ d²k/(2π)²，按 jx=σxyEy 定义得到 Chern 系数。',r'\sigma_{xy}=-\frac{e^2}{\hbar}\sum_{n\in\rm occ}\int\frac{d^2k}{(2\pi)^2}\Omega_n=-C\frac{e^2}{h}'),
  s('说明常见正负号差别','若改定义 σyx=jy/Ex，则 σyx=+Ce²/h。教材中写 σH=Ce²/h 必须说明使用的张量分量和 Berry 约定。量子化的幅值为 |C|e²/h。',r'\sigma_{yx}=-\sigma_{xy}=C e^2/h')],
  '本教程 Chern 数的正负遵循 A=i⟨u|∂u⟩；实验还需明确载流子、磁场、电压接线。部分填充金属一般不量子化。',depends=['20-topology/berry'],refs=['hall'])

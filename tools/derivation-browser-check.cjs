@@ -61,12 +61,23 @@ async function run(){
     const originalURL=page.url();
     await repeated.locator('summary').click();
     assert.equal(page.url(),originalURL);
-    assert.equal(await repeated.locator('.derivation-step:visible').count(),3);
-    assert.ok(await repeated.locator('math').count()>=3);
+    assert.equal(await repeated.getAttribute('data-derivation-mode'),'reference');
+    assert.equal(await repeated.locator('.derivation-step').count(),0);
+    assert.equal(await repeated.locator('.derivation-step-tools').count(),0);
+    assert.match(await repeated.locator('.derivation-application').textContent(),/代入平面波/);
+    assert.equal(await repeated.locator('.derivation-source').getAttribute('href'),'#derive-mono');
     assert.equal(await page.locator('#derive-mono').getAttribute('open'),null);
+    await repeated.locator('.derivation-source').click();
+    assert.match(page.url(),/#derive-mono$/);
+    assert.equal(await page.locator('#derive-mono').getAttribute('open'),'');
+    await page.screenshot({path:path.join(root,'test-results/derivation-reuse-desktop.png')});
     await page.goto(base+'/chapters/17-superconductivity.html#derive-bcs');
     const card=page.locator('#derive-bcs');
     assert.equal(await card.getAttribute('open'),'');
+    assert.equal(await card.locator('[data-prior-result]').count(),2);
+    assert.match(await card.locator('.derivation-prior').textContent(),/E₁=ξ/);
+    assert.match(await card.locator('.derivation-step').first().textContent(),/舍去/);
+    assert.equal(await card.locator('[data-prior-result="02-quantum/mixing"] a').getAttribute('href'),'../chapters/02-quantum.html#derive-mixing');
     const count=await card.locator('.derivation-step').count();
     await card.getByRole('button',{name:'逐步推演',exact:true}).click();
     assert.equal(await card.locator('.derivation-step:visible').count(),1);
@@ -93,14 +104,14 @@ async function run(){
     await noOverflow();
     await card.scrollIntoViewIfNeeded();
     await page.screenshot({path:path.join(root,'test-results/derivation-desktop.png')});
-    console.log(`PASS: ${units} stable index destinations, exact formula links, independent in-place copies, keyboard opening, sequential controls and chapter expand/collapse.`);
+    console.log(`PASS: ${units} stable index destinations, exact formula links, compact local applications and earlier-result links, keyboard opening, sequential controls and chapter expand/collapse.`);
 
     await page.setViewportSize({width:390,height:844});
     await page.goto(base+'/chapters/08-fermi-gas.html#section-3');
     await page.locator('#section-3').evaluate(el=>window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-90));
     await noOverflow();
     await page.screenshot({path:path.join(root,'test-results/derivation-inline-collapsed-mobile.png')});
-    for(const file of ['06-vibrations','17-superconductivity','26-transverse-ising','33-ising-monte-carlo','35-chern-models']){
+    for(const file of ['06-vibrations','14-interactions','17-superconductivity','26-transverse-ising','30-hubbard-chain','33-ising-monte-carlo','35-chern-models']){
       await page.goto(base+'/chapters/'+file+'.html#derivations');
       await page.getByRole('button',{name:'展开本章全部推导',exact:true}).click();
       await noOverflow();
@@ -112,14 +123,21 @@ async function run(){
     await page.goto(base+'/chapters/33-ising-monte-carlo.html#derive-magnetization');
     await page.waitForFunction(()=>{const c=document.getElementById('derive-magnetization');return c.open && c.getBoundingClientRect().top>=60 && c.getBoundingClientRect().top<200;});
     await page.screenshot({path:path.join(root,'test-results/derivation-ising-mobile.png')});
-    console.log('PASS: expanded derivations and long equations retain mobile page width in five representative chapters.');
+    console.log('PASS: expanded derivations and long equations retain mobile page width in seven representative chapters.');
 
     await page.setViewportSize({width:1440,height:1000});
+    await page.goto(base+'/book.html#06-vibrations-derive-mono-at-section-1-formula-0');
+    const bookReference=page.locator('[id="06-vibrations-derive-mono-at-section-1-formula-0"]');
+    assert.equal(await bookReference.getAttribute('open'),'');
+    assert.equal(await bookReference.locator('.derivation-source').getAttribute('href'),'#06-vibrations-derive-mono');
+    await bookReference.locator('.derivation-source').click();
+    assert.equal(await page.locator('[id="06-vibrations-derive-mono"]').getAttribute('open'),'');
     await page.goto(base+'/book.html#17-superconductivity-derive-bcs');
     const bookCard=page.locator('[id="17-superconductivity-derive-bcs"]');
     const bookChapter=page.locator('.book-chapter').filter({has:bookCard});
+    const openElsewhere=await page.locator('.derivation-card[open]').count()-await bookChapter.locator('.derivation-card[open]').count();
     await bookChapter.getByRole('button',{name:'展开本章全部推导',exact:true}).click();
-    assert.equal(await page.locator('.derivation-card[open]').count(),await bookChapter.locator('.derivation-card').count());
+    assert.equal(await page.locator('.derivation-card[open]').count(),openElsewhere+await bookChapter.locator('.derivation-card').count());
     await bookCard.getByRole('button',{name:'逐步推演',exact:true}).click();
     assert.equal(await bookCard.locator('.derivation-step:visible').count(),1);
     await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
@@ -142,6 +160,15 @@ async function run(){
     assert.equal(await fallback.locator('.derivation-step:visible').count(),count);
     assert.ok(await fallback.locator('math').count()>=count);
     assert.equal(await fallback.locator('.derivation-step-tools').isVisible(),false);
+    await offline.goto(pathToFileURL(path.join(root,'chapters/06-vibrations.html')).href);
+    const reuseFallback=offline.locator('#section-1 [data-derivation-mode="reference"]');
+    await reuseFallback.locator('summary').click();
+    assert.equal(await reuseFallback.locator('.derivation-application').isVisible(),true);
+    assert.equal(await reuseFallback.locator('.derivation-source').getAttribute('href'),'#derive-mono');
+    await reuseFallback.locator('.derivation-source').click();
+    const firstFallback=offline.locator('#derive-mono');
+    await firstFallback.locator('summary').click();
+    assert.equal(await firstFallback.locator('.derivation-step:visible').count(),3);
     await noScript.close();
     assert.deepEqual(errors,[]);
     console.log('PASS: all derivation text and pre-rendered formulas remain readable offline with scripts disabled.');
