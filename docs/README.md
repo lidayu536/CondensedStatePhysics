@@ -8,6 +8,7 @@
 | 修改章节、习题、引用 | [course/README.md](../course/README.md) |
 | 修改逐题详解、选项分析 | [assessments/README.md](../course/assessments/README.md) |
 | 修改公式推导、依据与绑定 | [derivations/README.md](../course/derivations/README.md) |
+| 补充符号、运算中间行与易错点 | [details/README.md](../course/derivations/details/README.md) |
 | 修改逐步阅读与推导卡片 | [derivations/README.md](../assets/derivations/README.md) |
 | 修改章节交互图解 | [teaching/README.md](../assets/teaching/README.md) |
 | 查看生成的章节 | [chapters/README.md](../chapters/README.md) |
@@ -22,6 +23,7 @@
 - 源码：课程、样式、交互函数、模型定义、绘图与验证。优先修改源码。
 - 可阅读生成物：HTML、搜索索引、默认仿真结果、运行清单、索引与科学验证报告。随 Git 保存。
 - `formula-origins.json`：构建时生成的正文小节/算例、展示公式和推导锚点清单，不手工修改。`inline[].units[]` 的 `mode` 区分完整推导（`full`）与当地引用（`reference`）；前者的 `inputs` 记录前文结论与条件，后者的 `target/application` 记录首次证明与当地运用。自测详解及中间推演在各自单元内解释，不递归重复登记。它记录来源路径，不声称机器验证了全部科学论证。
+- 同一清单的 `detailed_units/calculation_lines/reading_guides` 汇总细算单元、中间行与符号说明数量，浏览器检查据此核对整本覆盖。步骤目标使用原有推导锚点加 `-step-序号`，章内、整本和离线均可导航。
 - 缓存：node_modules/、__pycache__/、.venv/，由 Git 忽略。
 - 截图和临时诊断：集中放在 test-results/，只保留目录 README 到 Git。
 

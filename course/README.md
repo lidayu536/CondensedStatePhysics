@@ -15,6 +15,7 @@
 | `lattice_models.py` | 31—35：二维经典模型 |
 | `assessments/` | 144 道题的逐题推导、公式、检查与选择题选项分析；[说明](assessments/README.md) |
 | `derivations/` | 每节正文与算例的推导、假设、定理条件、交叉引用和速查入口；[说明](derivations/README.md) |
+| `derivations/details/` | 核心推导的学习目标、符号表与逐行中间计算；[说明](derivations/details/README.md) |
 | `explorations.py` | 参数探索方法、14 项逐模型任务与 SSH 归档入口 |
 | `supplements.py` | 中英术语、符号、公式与周计划 |
 

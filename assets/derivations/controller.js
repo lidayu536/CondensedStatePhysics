@@ -22,10 +22,14 @@
       output.textContent=state.sequential?`已展开 ${state.index+1} / ${steps.length} 步`:`共 ${steps.length} 步`;
     }
     mode.addEventListener('click',()=>{state.sequential=!state.sequential;state.index=0;paint();});
-    prev.addEventListener('click',()=>{state.index=Math.max(0,state.index-1);paint();});
-    next.addEventListener('click',()=>{state.index=Math.min(steps.length-1,state.index+1);paint();});
+    function move(delta){
+      state.index=Math.max(0,Math.min(steps.length-1,state.index+delta));
+      paint();steps[state.index].scrollIntoView({block:'start'});
+    }
+    prev.addEventListener('click',()=>move(-1));
+    next.addEventListener('click',()=>move(1));
     tools.hidden=false;
-    states.set(card,{state,paint});
+    states.set(card,{state,paint,steps});
     paint();
   });
   document.querySelectorAll('.derivation-toolbar').forEach(toolbar=>{
@@ -45,8 +49,14 @@
   function revealTarget(){
     let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
     const target=document.getElementById(id);
-    if(!target || !target.classList.contains('derivation-card'))return;
-    target.open=true;
+    if(!target)return;
+    const card=target.closest('.derivation-card');
+    if(!card)return;
+    card.open=true;
+    const entry=states.get(card);
+    if(entry && target.classList.contains('derivation-step') && entry.state.sequential){
+      entry.state.index=entry.steps.indexOf(target);entry.paint();
+    }
     requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
   }
   window.addEventListener('hashchange',revealTarget);

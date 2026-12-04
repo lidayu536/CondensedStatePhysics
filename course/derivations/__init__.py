@@ -20,3 +20,4 @@ def bind(slug,sections,example):
 
 
 from . import foundations,lattices,electrons,collective,modern,practice,chains,lattice_models
+from . import details

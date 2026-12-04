@@ -79,6 +79,9 @@ async function run(){
     assert.match(await card.locator('.derivation-step').first().textContent(),/舍去/);
     assert.equal(await card.locator('[data-prior-result="02-quantum/mixing"] a').getAttribute('href'),'../chapters/02-quantum.html#derive-mixing');
     const count=await card.locator('.derivation-step').count();
+    assert.equal(await card.locator('.derivation-outline a').count(),count);
+    assert.equal(await card.locator('.derivation-symbols dt').count(),4);
+    assert.equal(await card.locator('.calculation-line').count(),9);
     await card.getByRole('button',{name:'逐步推演',exact:true}).click();
     assert.equal(await card.locator('.derivation-step:visible').count(),1);
     assert.equal(await card.getByRole('button',{name:'上一步',exact:true}).isDisabled(),true);
@@ -91,6 +94,14 @@ async function run(){
     assert.equal(await card.locator('.derivation-step:visible').count(),count-1);
     await card.getByRole('button',{name:'显示全部步骤',exact:true}).click();
     assert.equal(await card.locator('.derivation-step:visible').count(),count);
+    await card.getByRole('button',{name:'逐步推演',exact:true}).click();
+    await card.locator('.derivation-outline a').last().click();
+    await page.waitForFunction(()=>document.querySelectorAll('#derive-bcs .derivation-step:not([hidden])').length===6);
+    assert.match(page.url(),/#derive-bcs-step-6$/);
+    await card.locator('.derivation-outline a').first().click();
+    await page.waitForFunction(()=>document.querySelectorAll('#derive-bcs .derivation-step:not([hidden])').length===1);
+    assert.equal(await card.locator('.calculation-line:visible').count(),3);
+    await card.getByRole('button',{name:'显示全部步骤',exact:true}).click();
     await page.getByRole('button',{name:'收起本章全部推导',exact:true}).click();
     assert.equal(await page.locator('.derivation-card[open]').count(),0);
     const sameURL=page.url();
@@ -104,9 +115,18 @@ async function run(){
     await noOverflow();
     await card.scrollIntoViewIfNeeded();
     await page.screenshot({path:path.join(root,'test-results/derivation-desktop.png')});
+    await card.locator('.derivation-step').nth(1).evaluate(el=>el.scrollIntoView({block:'start'}));
+    await page.screenshot({path:path.join(root,'test-results/derivation-calculation-desktop.png')});
     console.log(`PASS: ${units} stable index destinations, exact formula links, compact local applications and earlier-result links, keyboard opening, sequential controls and chapter expand/collapse.`);
 
     await page.setViewportSize({width:390,height:844});
+    await page.goto(base+'/chapters/07-phonons.html#derive-debye-step-2');
+    assert.equal(await page.locator('#derive-debye').getAttribute('open'),'');
+    const debyeStep=page.locator('#derive-debye-step-2');
+    assert.equal(await debyeStep.locator('.calculation-line:visible').count(),3);
+    await page.waitForFunction(()=>{const r=document.getElementById('derive-debye-step-2').getBoundingClientRect();return r.top>=140 && r.top<250;});
+    await noOverflow();
+    await page.screenshot({path:path.join(root,'test-results/derivation-fine-mobile.png')});
     await page.goto(base+'/chapters/08-fermi-gas.html#section-3');
     await page.locator('#section-3').evaluate(el=>window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-90));
     await noOverflow();
@@ -146,6 +166,7 @@ async function run(){
     assert.equal(await page.locator('[data-derivation-primary="true"]').count(),units);
     assert.equal(await page.locator('.derivation-card:not([open])').count(),0);
     assert.equal(await bookCard.locator('.derivation-step:visible').count(),await bookCard.locator('.derivation-step').count());
+    assert.equal(await page.locator('.calculation-line:visible').count(),inventory.calculation_lines);
     assert.equal(await bookCard.locator('.derivation-step-tools').isVisible(),false);
     await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({media:'screen'});
@@ -160,6 +181,9 @@ async function run(){
     assert.equal(await fallback.locator('.derivation-step:visible').count(),count);
     assert.ok(await fallback.locator('math').count()>=count);
     assert.equal(await fallback.locator('.derivation-step-tools').isVisible(),false);
+    assert.equal(await fallback.locator('.calculation-line:visible').count(),9);
+    await fallback.locator('.derivation-outline a').nth(1).click();
+    assert.match(offline.url(),/#derive-bcs-step-2$/);
     await offline.goto(pathToFileURL(path.join(root,'chapters/06-vibrations.html')).href);
     const reuseFallback=offline.locator('#section-1 [data-derivation-mode="reference"]');
     await reuseFallback.locator('summary').click();

@@ -2,6 +2,9 @@
   "scope": "正文小节及算例的展示公式；逐步推导、自测详解和交互图解在各自内容中解释，不重复递归登记。结构覆盖不等于科学证明。",
   "chapters": 36,
   "units": 119,
+  "detailed_units": 40,
+  "calculation_lines": 135,
+  "reading_guides": 39,
   "sections": [
     {
       "chapter": "00-orientation",

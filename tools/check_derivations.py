@@ -19,6 +19,7 @@ from course.common import CHAPTERS,REFERENCES
 from course.derivations import DERIVATIONS,BINDINGS
 from course.derivations.reference import REFERENCE_TARGETS
 from course.derivations.reuse import PRIOR_RESULTS,APPLICATIONS
+from course.derivations.details import DETAILS,GUIDES
 from course.supplements import FORMULAS
 from tools.derivations import origin_inventory,DISPLAY
 
@@ -30,12 +31,14 @@ class InlinePositions(HTMLParser):
         if tag=='section':self.sections.append(a.get('id'))
         if tag=='details' and a.get('class')=='derivation-card':
             self.cards.append((self.sections[-1] if self.sections else None,a))
-            self.current=dict(steps=0,sources=[],inputs=[])
+            self.current=dict(steps=0,sources=[],inputs=[],calculations=0,outlines=0)
             self.metrics.append(self.current)
         if self.current is not None:
             if 'derivation-step' in a.get('class','').split():self.current['steps']+=1
             if a.get('class')=='derivation-source':self.current['sources'].append(a['href'])
             if a.get('data-prior-result'):self.current['inputs'].append(a['data-prior-result'])
+            if a.get('class')=='calculation-line':self.current['calculations']+=1
+            if a.get('class')=='derivation-outline':self.current['outlines']+=1
     def handle_endtag(self,tag):
         if tag=='section':self.sections.pop()
         if tag=='details':self.current=None
@@ -92,6 +95,13 @@ def coverage():
             assert set(d['refs'])<=set(REFERENCES)
             for st in d['steps']:
                 assert not any(ord(x)<32 for x in st['equation']),(slug,key,'control character')
+                for line in st.get('lines',[]):
+                    assert set(line)=={'why','equation','then'} and all(line.values()),(slug,key,'unexplained intermediate line')
+                    assert not any(ord(x)<32 for x in line['equation'])
+                if st.get('lines'):assert DETAILS[slug,key,st['title']]==st['lines']
+            if d.get('reading'):
+                assert GUIDES[slug,key]==d['reading']
+                assert d['reading']['goal'] and all(symbol and meaning for symbol,meaning in d['reading']['symbols'])
             steps+=len(d['steps']);units+=1
         text=(ROOT/'chapters'/f'{slug}.html').read_text(encoding='utf-8')
         blocks=sum(len(DISPLAY.findall(t)) for _,t in c['sections'])+len(DISPLAY.findall(c['example'][1]))
@@ -107,11 +117,14 @@ def coverage():
             if item['primary']:
                 assert metrics['steps']==len(ds[item['key']]['steps'])
                 assert metrics['inputs']==[p['target'] for p in item['inputs']]
+                assert metrics['outlines']==1
+                assert metrics['calculations']==sum(len(st.get('lines',[])) for st in ds[item['key']]['steps'])
+                for i in range(metrics['steps']):assert f'id="{item["anchor"]}-step-{i+1}"' in text
                 assert not metrics['sources']
             else:
                 target=f'#derive-{item["key"]}'
                 assert attrs['data-derivation-target']==target
-                assert metrics==dict(steps=0,sources=[target],inputs=[])
+                assert metrics==dict(steps=0,sources=[target],inputs=[],calculations=0,outlines=0)
                 assert escape(item['application']) in text
         assert text.count('data-derivation-primary="true"')==len(ds)
         for key in ds:
@@ -127,11 +140,15 @@ def coverage():
     assert book.count('class="derivation-card"')==instances
     assert book.count('data-derivation-primary="true"')==units
     assert book.count('data-derivation-mode="reference"')==instances-units
+    assert book.count('class="derivation-outline"')==units
+    assert book.count('class="calculation-line"')==inventory['calculation_lines']
+    assert book.count('class="derivation-reading"')==inventory['reading_guides']
     assert 'class="derivation-gallery"' not in book
     for slug,ds in DERIVATIONS.items():
         for key in ds:assert f'id="{slug}-derive-{key}"' in book
     assert json.loads((ROOT/'docs/formula-origins.json').read_text(encoding='utf-8'))==inventory
     print(f'PASS: {units} unique derivations, {steps} authored steps, {instances} in-place cards in {sections} sections/examples, {formulas} displayed source formulas, {len(FORMULAS)} exact reference links and complete inline book coverage.')
+    print(f'PASS: {inventory["detailed_units"]} units contain {inventory["calculation_lines"]} reasoned intermediate lines; {inventory["reading_guides"]} goal/symbol guides; all {units} full derivations have linked step outlines.')
 
 
 def integrate(f,a,b,n=16000):
