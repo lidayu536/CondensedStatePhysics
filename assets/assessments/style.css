@@ -1,0 +1,12 @@
+.quiz-bank{min-width:0}
+.quiz-nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.quiz-nav a{padding:6px 12px;border:1px solid var(--line);border-radius:5px;font-size:1rem;background:var(--paper)}
+.quiz-bank .quick-quiz{margin-top:22px;min-width:0;scroll-margin-top:110px}
+.quiz-bank .quick-quiz h3{font-size:1.05rem;margin:0 0 14px;color:var(--green)}
+.quiz-bank .quick-quiz label{font-size:1rem;line-height:1.8}
+.quiz-bank .quiz-question{font-size:1rem;line-height:1.95}
+.quiz-bank .solution-detail,.quiz-bank .quiz-options-analysis{min-width:0;max-width:100%}
+.quiz-bank .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 0}
+.quiz-bank .teaching-experiment{margin-top:28px;scroll-margin-top:110px}
+@media(max-width:760px){.quiz-nav a{font-size:.9rem}.quiz-bank .quick-quiz{padding:20px 14px}.quiz-bank .quick-quiz h3{font-size:1rem}}
+@media print{.quiz-nav{display:none}.quiz-bank .quick-quiz{display:block!important;break-inside:auto}.quiz-bank .katex-display{overflow:visible}.quiz-bank .solution-visual-link{display:none}}

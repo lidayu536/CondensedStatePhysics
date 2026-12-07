@@ -20,3 +20,13 @@ def register(slug,quiz,options,exercises):
 
 
 from . import foundations,lattices,electrons,collective,modern,practice,chains,lattice_models
+
+from .choices import BANK
+
+def quizzes_for(chapter):
+    """Preserve the original question and its anchors, then append stable IDs."""
+    slug=chapter['slug'];question,options,answer,explanation=chapter['quiz']
+    solutions=SOLUTIONS[slug]
+    return [dict(key='core',kind='概念',question=question,options=options,
+                 answer=answer,explanation=explanation,reasons=solutions['options'],
+                 solution=solutions['quiz'],derive=None),*BANK[slug]]

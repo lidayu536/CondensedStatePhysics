@@ -7,6 +7,8 @@
 | 阅读教程 | 根目录 index.html、models.html、explore.html、book.html；[项目说明](../README.md) |
 | 修改章节、习题、引用 | [course/README.md](../course/README.md) |
 | 修改逐题详解、选项分析 | [assessments/README.md](../course/assessments/README.md) |
+| 新增计算与条件辨析选择题 | [choices/README.md](../course/assessments/choices/README.md) |
+| 调整选择题题组排版 | [assets/assessments/README.md](../assets/assessments/README.md) |
 | 修改公式推导、依据与绑定 | [derivations/README.md](../course/derivations/README.md) |
 | 修改引用处重列的主要公式 | [recall.py](../course/derivations/recall.py) 与 [reuse.py](../course/derivations/reuse.py)；规范见推导目录 README |
 | 补充符号、运算中间行与易错点 | [details/README.md](../course/derivations/details/README.md) |

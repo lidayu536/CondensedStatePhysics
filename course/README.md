@@ -13,7 +13,8 @@
 | `practice.py` | 23—24：实验与综合项目 |
 | `chains.py` | 25—30：一维经典模型 |
 | `lattice_models.py` | 31—35：二维经典模型 |
-| `assessments/` | 144 道题的逐题推导、公式、检查与选择题选项分析；[说明](assessments/README.md) |
+| `assessments/` | 216 道题的逐题推导、公式、检查与选择题选项分析；[说明](assessments/README.md) |
+| `assessments/choices/` | 72 道补充四选一题，与原概念题合为每章三题；[说明](assessments/choices/README.md) |
 | `derivations/` | 每节正文与算例的推导、假设、定理条件、交叉引用和速查入口；[说明](derivations/README.md) |
 | `derivations/details/` | 核心推导的学习目标、符号表与逐行中间计算；[说明](derivations/details/README.md) |
 | `explorations.py` | 参数探索方法、14 项逐模型任务与 SSH 归档入口 |

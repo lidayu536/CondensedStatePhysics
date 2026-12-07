@@ -45,12 +45,13 @@ async function run(){
     console.log('PASS: full-text search, empty results, keyboard shortcut and persistent theme.');
     await page.goto(base+'/chapters/10-tight-binding.html');
     assert.ok(await page.locator('math').count()>=3);
-    await page.locator('.quick-quiz input[type=radio][value="0"]').check();
-    await page.locator('.quick-quiz button[type=submit]').click();
-    assert.match(await page.locator('.quiz-result').innerText(),/再想/);
-    await page.locator('.quick-quiz input[type=radio][value="2"]').check();
-    await page.locator('.quick-quiz button[type=submit]').click();
-    assert.match(await page.locator('.quiz-result').innerText(),/答对/);
+    const core=page.locator('.quick-quiz').first();
+    await core.locator('input[type=radio][value="0"]').check();
+    await core.locator('button[type=submit]').click();
+    assert.match(await core.locator('.quiz-result').innerText(),/再想/);
+    await core.locator('input[type=radio][value="2"]').check();
+    await core.locator('button[type=submit]').click();
+    assert.match(await core.locator('.quiz-result').innerText(),/答对/);
     await page.locator('#reset-progress').click();
     await page.locator('.mark-complete').click();
     assert.equal(await page.locator('#progress-label').innerText(),'1 / 36');
@@ -87,6 +88,7 @@ async function run(){
     assert.equal(await page.locator('.model-gallery-card').count(),simulationCatalog.cases.length);
     assert.equal(await page.locator('.model-topic-list li').count(),11);
     await page.screenshot({path:path.join(output,'models-gallery-desktop.png')});
+    let quizCount=0,choiceCount=0;
     for(const file of files.filter(f=>f.startsWith('chapters/'))){
       await page.goto(base+'/'+file);
       for(const img of await page.locator('.simulation-figure img').all()){
@@ -96,21 +98,33 @@ async function run(){
         assert.ok((await img.getAttribute('alt')).length>8);
       }
       assert.equal(await page.locator('.exercise .solution-detail').count(),3);
-      const quiz=page.locator('.quick-quiz');
-      const correct=Number(await quiz.getAttribute('data-answer'));
-      for(let option=0;option<3;option++){
-        await quiz.locator(`input[type=radio][value="${option}"]`).check();
-        await quiz.locator('button[type=submit]').click();
-        assert.match(await quiz.locator('.quiz-result').innerText(),option===correct?/答对/:/再想/);
-        assert.equal(await quiz.locator('.quiz-solution').getAttribute('open'),'');
-        assert.equal(await quiz.locator('.quiz-options-analysis tbody tr').count(),3);
-        assert.ok(await quiz.locator('.quiz-solution math').count()>0);
+      const cards=page.locator('.quick-quiz');
+      assert.ok(await cards.count()>=3);
+      for(const quiz of await cards.all()){
+        quizCount++;choiceCount+=await quiz.locator('input[type=radio]').count();
+        const issues=await quiz.evaluate(card=>{
+          const errors=[],form=card.querySelector('form'),answer=Number(card.dataset.answer);
+          const siblings=[...card.parentElement.querySelectorAll('.quick-quiz')].filter(q=>q!==card);
+          const state=q=>JSON.stringify([q.querySelector('input:checked')?.value,q.querySelector('.quiz-result').textContent,q.querySelector('.quiz-solution').open]);
+          const before=siblings.map(state),radios=[...form.querySelectorAll('input[type=radio]')];
+          if(card.querySelectorAll('.quiz-options-analysis tbody tr').length!==radios.length)errors.push('missing option explanations');
+          if(!card.querySelector('.quiz-solution math'))errors.push('missing worked formulas');
+          for(const radio of radios){
+            radio.click();form.requestSubmit();
+            const result=card.querySelector('.quiz-result').textContent;
+            if(!(Number(radio.value)===answer?result.startsWith('答对'):result.startsWith('再想')))errors.push('wrong feedback: '+radio.value);
+            if(!card.querySelector('.quiz-solution').open)errors.push('solution did not open');
+            if(!radio.checked || form.querySelectorAll('input:checked').length!==1)errors.push('radio group not isolated');
+          }
+          card.querySelector('.quiz-retry').click();
+          if(form.querySelector('input:checked') || card.querySelector('.quiz-result').textContent || card.querySelector('.quiz-solution').open)errors.push('retry failed');
+          if(siblings.some((q,i)=>state(q)!==before[i]))errors.push('changed neighbouring question');
+          return errors;
+        });
+        assert.deepEqual(issues,[],file+' '+await quiz.getAttribute('data-quiz-key'));
       }
-      await quiz.locator('.quiz-retry').click();
-      assert.equal(await quiz.locator('input[type=radio]:checked').count(),0);
-      assert.equal(await quiz.locator('.quiz-solution').getAttribute('open'),null);
-      await quiz.locator('.teaching-experiment>summary').click();
-      const teaching=quiz.locator('[data-teaching]');
+      await page.locator('.teaching-experiment>summary').click();
+      const teaching=page.locator('[data-teaching]');
       assert.equal(await teaching.locator('.teaching-chart title').count(),1);
       const first=teaching.locator('input[type=range]').first();
       const initial=await teaching.locator('.teaching-readout').innerText();
@@ -122,7 +136,23 @@ async function run(){
       assert.equal(await teaching.locator('.teaching-readout').innerText(),initial);
       await noOverflow();
     }
-    console.log('PASS: all 108 quiz choices, 36 worked quiz solutions, 108 exercise explanations and all chapter sliders/reset controls.');
+    console.log(`PASS: all ${choiceCount} options in ${quizCount} independent quizzes, every retry and neighbour isolation, 108 exercise explanations and all chapter sliders/reset controls.`);
+    await page.goto(base+'/chapters/28-ssh-boundaries.html#quiz-ssh-probability-ratio');
+    const added=page.locator('#quiz-ssh-probability-ratio'),neighbour=page.locator('#quiz-ssh-cut');
+    await added.locator('input[value="3"]').check();
+    await added.locator('button[type=submit]').click();
+    assert.match(await added.locator('.quiz-result').innerText(),/答对/);
+    await neighbour.locator('input[value="0"]').check();
+    await neighbour.locator('button[type=submit]').click();
+    await added.locator('.quiz-retry').click();
+    assert.equal(await neighbour.locator('input[value="0"]').isChecked(),true);
+    assert.match(await neighbour.locator('.quiz-result').innerText(),/再想/);
+    assert.equal(await neighbour.locator('.quiz-solution').getAttribute('open'),'');
+    await added.locator('input[value="3"]').focus();
+    await page.keyboard.press('Space');
+    await added.locator('button[type=submit]').click();
+    await added.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+    await page.screenshot({path:path.join(output,'choice-bank-desktop.png')});
     await page.goto(base+'/chapters/28-ssh-boundaries.html#selftest');
     await page.locator('.teaching-experiment>summary').click();
     await page.locator('.teaching-widget').scrollIntoViewIfNeeded();
@@ -151,8 +181,8 @@ async function run(){
     await page.keyboard.press('Escape');
     console.log('PASS: parameter workshop, real SSH data, model tasks, commands and full-text search.');
     await page.goto(base+'/book.html');
-    assert.equal(await page.locator('.quick-quiz').count(),36);
-    assert.equal(await page.locator('.solution-detail').count(),144);
+    assert.equal(await page.locator('.quick-quiz').count(),quizCount);
+    assert.equal(await page.locator('.solution-detail').count(),108+quizCount);
     assert.equal(await page.locator('[data-teaching]').count(),36);
     assert.equal(await page.locator('.parameter-task').count(),simulationCatalog.cases.length);
     assert.equal(await page.locator('#book-explore-ssh-study tbody tr').count(),3);
@@ -162,6 +192,8 @@ async function run(){
     assert.equal(await page.locator('.topbar').isVisible(),false);
     assert.equal(await page.locator('.quick-quiz').first().isVisible(),true);
     assert.equal(await page.locator('.quiz-solution').first().isVisible(),true);
+    assert.equal(await page.locator('.quiz-solution:visible').count(),quizCount);
+    assert.equal(await page.locator('.quiz-print-options:visible').count(),quizCount);
     assert.equal(await page.locator('.teaching-chart').first().isVisible(),true);
     assert.equal(await page.locator('.parameter-task .reproduce').first().isVisible(),true);
     assert.equal(await page.locator('.parameter-task pre').first().isVisible(),true);
@@ -176,12 +208,18 @@ async function run(){
     await page.screenshot({path:path.join(output,'parameter-exploration-mobile.png')});
     for(const file of ['02-quantum','18-response','28-ssh-boundaries','35-chern-models']){
       await page.goto(base+'/chapters/'+file+'.html#selftest');
-      await page.locator('.quiz-solution>summary').click();
+      for(const summary of await page.locator('.quiz-solution>summary').all())await summary.click();
       await page.locator('.teaching-experiment>summary').click();
       await noOverflow();
     }
     await page.locator('.teaching-widget').evaluate(el=>window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-90));
     await page.screenshot({path:path.join(output,'worked-quiz-interactive-mobile.png')});
+    await page.goto(base+'/chapters/28-ssh-boundaries.html#quiz-ssh-probability-ratio');
+    await page.locator('#quiz-ssh-probability-ratio input[value="3"]').check();
+    await page.locator('#quiz-ssh-probability-ratio button[type=submit]').click();
+    await page.locator('#quiz-ssh-probability-ratio').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+    await noOverflow();
+    await page.screenshot({path:path.join(output,'choice-bank-mobile.png')});
     await page.goto(base+'/index.html');
     await page.screenshot({path:path.join(output,'home-mobile.png'),fullPage:true});
     await page.locator('#menu-toggle').click();
@@ -220,7 +258,8 @@ async function run(){
     const noScript=await browser.newContext({javaScriptEnabled:false,offline:true,viewport:{width:1280,height:900}});
     const readable=await noScript.newPage();
     await readable.goto(pathToFileURL(path.join(root,'chapters/18-response.html')).href);
-    await readable.locator('.quiz-solution>summary').click();
+    for(const summary of await readable.locator('.quiz-solution>summary').all())await summary.click();
+    assert.equal(await readable.locator('.quiz-solution[open]').count(),3);
     await readable.locator('.teaching-experiment>summary').click();
     assert.ok(await readable.locator('.quiz-solution math').count()>0);
     assert.ok(await readable.locator('.teaching-chart .teaching-line').count()>0);

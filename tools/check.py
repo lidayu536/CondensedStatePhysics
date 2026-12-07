@@ -11,7 +11,7 @@ sys.path.insert(0,str(ROOT))
 from course import foundations,lattices,electrons,collective,modern,practice,chains,lattice_models
 from course.common import CHAPTERS
 from course.explorations import INVESTIGATIONS
-from course.assessments import SOLUTIONS
+from course.assessments import SOLUTIONS,BANK,quizzes_for
 from course.derivations import DERIVATIONS
 
 class Page(HTMLParser):
@@ -63,18 +63,31 @@ def main():
     if sum(len(c['exercises']) for c in CHAPTERS)!=3*len(CHAPTERS):errors.append('Exercise count is incorrect')
     if not all(len(c['sections'])>=4 and c.get('quiz') and len(c['goals'])==3 for c in CHAPTERS):errors.append('Incomplete chapter')
     if set(SOLUTIONS)!={c['slug'] for c in CHAPTERS}:errors.append('Detailed answer coverage differs from chapter coverage')
+    if set(BANK)!=set(SOLUTIONS):errors.append('Supplementary choices must cover every chapter')
+    quiz_count=sum(len(quizzes_for(c)) for c in CHAPTERS)
+    worked_count=quiz_count+sum(len(c['exercises']) for c in CHAPTERS)
     for chapter in CHAPTERS:
         slug=chapter['slug'];answers=SOLUTIONS[slug]
+        quizzes=quizzes_for(chapter)
         if len(answers['exercises'])!=3 or len(answers['options'])!=3:errors.append('Incomplete explanations '+slug)
-        for answer in [answers['quiz'],*answers['exercises']]:
+        if len(quizzes)<3 or len({q['key'] for q in quizzes})!=len(quizzes):errors.append('Too few or duplicate choice questions '+slug)
+        if {q['kind'] for q in quizzes}!={'概念','计算','辨析'}:errors.append('Missing learning objective '+slug)
+        for q in quizzes:
+            if not 0<=q['answer']<len(q['options']) or len(set(q['options']))!=len(q['options']) or len(q['reasons'])!=len(q['options']) or not all(q['reasons']):
+                errors.append('Invalid choice answer/options '+slug+'/'+q['key'])
+            if not re.fullmatch(r'[a-z][a-z0-9-]*',q['key']):errors.append('Unstable quiz ID '+slug)
+            if q['key']!='core' and (len(q['options'])!=4 or q['derive'] not in DERIVATIONS[slug]):errors.append('Missing four-option explanation or derivation '+slug)
+        for answer in [*(q['solution'] for q in quizzes),*answers['exercises']]:
             if answer.count('<h4>')!=3 or '\\[' not in answer or len(re.findall(r'[\u4e00-\u9fff]',answer))<70:
                 errors.append('Missing worked reasoning/formula/check '+slug)
         chapter_text=(ROOT/'chapters'/f'{slug}.html').read_text(encoding='utf-8')
-        if chapter_text.count('class="solution-detail"')!=4 or chapter_text.count('class="quiz-solution"')!=1 or chapter_text.count('data-teaching="')!=1:
+        if chapter_text.count('class="solution-detail"')!=3+len(quizzes) or chapter_text.count('class="quiz-solution"')!=len(quizzes) or chapter_text.count('data-teaching="')!=1:
             errors.append('Generated answer or diagram coverage incomplete '+slug)
+        for q in quizzes:
+            if f'data-quiz-key="{q["key"]}"' not in chapter_text:errors.append('Missing generated question '+slug+'/'+q['key'])
     book_text=(ROOT/'book.html').read_text(encoding='utf-8')
-    if book_text.count('class="solution-detail"')!=144 or book_text.count('class="quiz-solution"')!=36 or book_text.count('data-teaching="')!=36:
-        errors.append('Print book must retain all 144 worked answers, 36 quizzes and 36 diagrams')
+    if book_text.count('class="solution-detail"')!=worked_count or book_text.count('class="quiz-solution"')!=quiz_count or book_text.count('data-teaching="')!=len(CHAPTERS):
+        errors.append('Print book must retain all worked answers, quizzes and chapter diagrams')
     if len(files)!=len(CHAPTERS)+9:errors.append(f'Expected {len(CHAPTERS)+9} HTML files, got {len(files)}')
     catalog=json.loads((ROOT/'simulations/catalog.json').read_text(encoding='utf-8'))
     known={c['key'] for c in catalog['cases']}
@@ -120,7 +133,7 @@ def main():
                 errors.append(f'{readme.relative_to(ROOT)}: missing README target {link}')
     if errors:
         print('\n'.join(errors));raise SystemExit(1)
-    chinese=sum(len(re.findall(r'[\u4e00-\u9fff]',str(c))) for c in CHAPTERS)+len(re.findall(r'[\u4e00-\u9fff]',str(SOLUTIONS)))+len(re.findall(r'[\u4e00-\u9fff]',str(DERIVATIONS)))
-    print(f'PASS: {len(files)} HTML pages; {links} local links; {sum(p.math for p in pages.values())} rendered formulas; {len(CHAPTERS)} complete chapters; 144 detailed answers; 36 chapter explainers; {len(known)} numerical cases; about {chinese:,} Chinese characters in chapters and explanations.')
+    chinese=sum(len(re.findall(r'[\u4e00-\u9fff]',str(c))) for c in CHAPTERS)+len(re.findall(r'[\u4e00-\u9fff]',str(SOLUTIONS)+str(BANK)))+len(re.findall(r'[\u4e00-\u9fff]',str(DERIVATIONS)))
+    print(f'PASS: {len(files)} HTML pages; {links} local links; {sum(p.math for p in pages.values())} rendered formulas; {len(CHAPTERS)} complete chapters; {worked_count} detailed answers, {quiz_count} choice questions; 36 chapter explainers; {len(known)} numerical cases; about {chinese:,} Chinese characters in chapters and explanations.')
 
 if __name__=='__main__':main()
