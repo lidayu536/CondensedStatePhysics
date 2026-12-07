@@ -29,6 +29,12 @@ async function run(){
           const section=card.closest('section');
           if(!section || !/^(section-\d+|example)$/.test(section.id))errors.push('card outside lesson result: '+card.id);
           if(card.open)errors.push('card not initially collapsed: '+card.id);
+          const expected=card.dataset.derivationMode==='reference'?1:card.querySelectorAll('[data-prior-result]').length;
+          const recalls=card.querySelectorAll('.derivation-recalled');
+          if(recalls.length!==expected)errors.push('missing result restatement: '+card.id);
+          for(const recall of recalls){
+            if(!recall.querySelector('.katex-display math annotation[encoding="application/x-tex"]'))errors.push('missing rendered input formula: '+card.id);
+          }
         }
         for(const equation of document.querySelectorAll('.lesson > section > .katex-display')){
           const next=equation.nextElementSibling;
@@ -38,7 +44,7 @@ async function run(){
       });
       assert.deepEqual(issues,[],slug);
     }
-    console.log('PASS: all 36 chapters place collapsed derivations directly in their result sections, immediately after each display-formula group.');
+    console.log('PASS: all 36 chapters keep derivations beside their results and restate rendered input formulas at every earlier-result citation and local application.');
     await page.goto(base+'/derivations.html');
     const units=await page.locator('.derivation-index-group li').count();
     assert.equal(units,inventory.units);
@@ -64,9 +70,13 @@ async function run(){
     assert.equal(await repeated.getAttribute('data-derivation-mode'),'reference');
     assert.equal(await repeated.locator('.derivation-step').count(),0);
     assert.equal(await repeated.locator('.derivation-step-tools').count(),0);
+    assert.equal(await repeated.locator('.derivation-recalled .katex-display:visible').count(),1);
+    assert.match(await repeated.locator('.derivation-recalled annotation').textContent(),/M\\ddot u_j=K/);
     assert.match(await repeated.locator('.derivation-application').textContent(),/代入平面波/);
     assert.equal(await repeated.locator('.derivation-source').getAttribute('href'),'#derive-mono');
     assert.equal(await page.locator('#derive-mono').getAttribute('open'),null);
+    await repeated.scrollIntoViewIfNeeded();
+    await page.screenshot({path:path.join(root,'test-results/derivation-recalled-desktop.png')});
     await repeated.locator('.derivation-source').click();
     assert.match(page.url(),/#derive-mono$/);
     assert.equal(await page.locator('#derive-mono').getAttribute('open'),'');
@@ -75,6 +85,8 @@ async function run(){
     const card=page.locator('#derive-bcs');
     assert.equal(await card.getAttribute('open'),'');
     assert.equal(await card.locator('[data-prior-result]').count(),2);
+    assert.equal(await card.locator('.derivation-prior .derivation-recalled .katex-display:visible').count(),2);
+    assert.match(await card.locator('[data-prior-result="02-quantum/mixing"] annotation').textContent(),/E_1\+E_2/);
     assert.match(await card.locator('.derivation-prior').textContent(),/E₁=ξ/);
     assert.match(await card.locator('.derivation-step').first().textContent(),/舍去/);
     assert.equal(await card.locator('[data-prior-result="02-quantum/mixing"] a').getAttribute('href'),'../chapters/02-quantum.html#derive-mixing');
@@ -120,6 +132,13 @@ async function run(){
     console.log(`PASS: ${units} stable index destinations, exact formula links, compact local applications and earlier-result links, keyboard opening, sequential controls and chapter expand/collapse.`);
 
     await page.setViewportSize({width:390,height:844});
+    await page.goto(base+'/chapters/06-vibrations.html#derive-mono-at-section-1-formula-0');
+    const mobileRecall=page.locator('#derive-mono-at-section-1-formula-0');
+    assert.equal(await mobileRecall.locator('.derivation-recalled .katex-display:visible').count(),1);
+    assert.equal(await page.locator('#derive-mono').getAttribute('open'),null);
+    await page.waitForFunction(()=>{const r=document.getElementById('derive-mono-at-section-1-formula-0').getBoundingClientRect();return r.top>=60 && r.top<200;});
+    await noOverflow();
+    await page.screenshot({path:path.join(root,'test-results/derivation-recalled-mobile.png')});
     await page.goto(base+'/chapters/07-phonons.html#derive-debye-step-2');
     assert.equal(await page.locator('#derive-debye').getAttribute('open'),'');
     const debyeStep=page.locator('#derive-debye-step-2');
@@ -167,6 +186,8 @@ async function run(){
     assert.equal(await page.locator('.derivation-card:not([open])').count(),0);
     assert.equal(await bookCard.locator('.derivation-step:visible').count(),await bookCard.locator('.derivation-step').count());
     assert.equal(await page.locator('.calculation-line:visible').count(),inventory.calculation_lines);
+    const recalledCount=inventory.sections.reduce((sum,row)=>sum+row.inline.reduce((n,group)=>n+group.units.reduce((m,item)=>m+(item.primary?item.inputs.length:1),0),0),0);
+    assert.equal(await page.locator('.derivation-recalled .katex-display:visible').count(),recalledCount);
     assert.equal(await bookCard.locator('.derivation-step-tools').isVisible(),false);
     await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({media:'screen'});
@@ -187,6 +208,7 @@ async function run(){
     await offline.goto(pathToFileURL(path.join(root,'chapters/06-vibrations.html')).href);
     const reuseFallback=offline.locator('#section-1 [data-derivation-mode="reference"]');
     await reuseFallback.locator('summary').click();
+    assert.equal(await reuseFallback.locator('.derivation-recalled .katex-display:visible').count(),1);
     assert.equal(await reuseFallback.locator('.derivation-application').isVisible(),true);
     assert.equal(await reuseFallback.locator('.derivation-source').getAttribute('href'),'#derive-mono');
     await reuseFallback.locator('.derivation-source').click();

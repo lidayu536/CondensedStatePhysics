@@ -73,7 +73,11 @@
               "primary": false,
               "mode": "reference",
               "target": "00-orientation/question",
-              "application": "这里沿用前文“自由度—模型—观测量”的建模顺序，把问题落实为边界、能标、可计算量与近似范围。"
+              "application": "这里沿用前文“自由度—模型—观测量”的建模顺序，把问题落实为边界、能标、可计算量与近似范围。",
+              "recall": {
+                "result": "沿用的建模流程是先说明自由度与假设，再连接状态和观测量。",
+                "equation": "\\text{自由度与假设}\\longrightarrow H\\longrightarrow\\text{状态}\\longrightarrow\\text{观测量}"
+              }
             }
           ]
         }
@@ -98,7 +102,11 @@
               "primary": false,
               "mode": "reference",
               "target": "00-orientation/question",
-              "application": "学习路线沿用前文的建模检查：读完后能说明模型前提，再用习题和交互图解核对其结果。"
+              "application": "学习路线沿用前文的建模检查：读完后能说明模型前提，再用习题和交互图解核对其结果。",
+              "recall": {
+                "result": "学习各章时都按同一流程检查模型如何产生可测结论。",
+                "equation": "\\text{自由度与假设}\\longrightarrow H\\longrightarrow\\text{状态}\\longrightarrow\\text{观测量}"
+              }
             }
           ]
         }
@@ -125,7 +133,11 @@
               "primary": false,
               "mode": "reference",
               "target": "00-orientation/scales",
-              "application": "把算例温度代入前文 kBT 的换算，再计算 E/(kBT)；无量纲比值才可放进 Boltzmann 指数。"
+              "application": "把算例温度代入前文 kBT 的换算，再计算 E/(kBT)；无量纲比值才可放进 Boltzmann 指数。",
+              "recall": {
+                "result": "温度先换成能量，再与所比较的能级差 E 构成无量纲指数。",
+                "equation": "k_B=8.61733\\times10^{-5}\\ {\\rm eV/K},\\quad \\frac{P_1}{P_0}=e^{-E/(k_BT)}"
+              }
             }
           ]
         }
@@ -218,7 +230,11 @@
               "primary": false,
               "mode": "reference",
               "target": "01-math/fourier",
-              "application": "本式就是前文几何级数在两个允许波矢上的结果；相同波矢和为 N，不同波矢和为零。"
+              "application": "本式就是前文几何级数在两个允许波矢上的结果；相同波矢和为 N，不同波矢和为零。",
+              "recall": {
+                "result": "允许波矢上的相位和给出离散正交性及这套正逆变换。",
+                "equation": "\\begin{gathered}\\sum_{j=0}^{N-1}e^{i(k-k^\\prime)ja}=N\\delta_{k,k^\\prime},\\qquad k_m=2\\pi m/(Na)\\\\[0.5em]u_j=N^{-1/2}\\sum_k u_ke^{ikja},\\qquad u_k=N^{-1/2}\\sum_j u_je^{-ikja}\\end{gathered}"
+              }
             }
           ]
         }
@@ -271,7 +287,11 @@
               "primary": false,
               "mode": "reference",
               "target": "01-math/eigen",
-              "application": "把本例矩阵的对角元与耦合代入前文二阶本征方程，再将本征向量归一化并代回检查。"
+              "application": "把本例矩阵的对角元与耦合代入前文二阶本征方程，再将本征向量归一化并代回检查。",
+              "recall": {
+                "result": "本征值必须使齐次方程有非零解；相应本征向量再归一化。",
+                "equation": "(A-\\lambda I)v=0,\\quad \\det(A-\\lambda I)=0,\\quad v^\\dagger v=1"
+              }
             }
           ]
         }
@@ -398,7 +418,11 @@
               "primary": false,
               "mode": "reference",
               "target": "02-quantum/mixing",
-              "application": "将本例 E₁、E₂、v 代入已得二态通式；失谐为零时直接使用间隙 2|v|，不再重解行列式。"
+              "application": "将本例 E₁、E₂、v 代入已得二态通式；失谐为零时直接使用间隙 2|v|，不再重解行列式。",
+              "recall": {
+                "result": "二态厄米矩阵的通式与简并点间隙如下，v 是非对角耦合。",
+                "equation": "E_\\pm=\\frac{E_1+E_2}{2}\\pm\\sqrt{[(E_1-E_2)/2]^2+|v|^2},\\quad \\Delta_{\\rm gap}=2|v|\\quad(E_1=E_2)"
+              }
             }
           ]
         }
@@ -529,7 +553,11 @@
               "primary": false,
               "mode": "reference",
               "target": "03-statistics/thermal",
-              "application": "将温度写成 x=Δ/(kBT)，代入已求出的两能级热容；低温与高温趋零是同一个表达式的两个极限。"
+              "application": "将温度写成 x=Δ/(kBT)，代入已求出的两能级热容；低温与高温趋零是同一个表达式的两个极限。",
+              "recall": {
+                "result": "对能量为 0、Δ 的两态，已得热容只依赖 x。",
+                "equation": "C_V=k_Bx^2\\frac{e^x}{(1+e^x)^2},\\quad x=\\Delta/(k_BT)"
+              }
             }
           ]
         }
@@ -604,7 +632,11 @@
               "primary": false,
               "mode": "reference",
               "target": "04-crystals/counting",
-              "application": "沿用原胞与共享计数定义：角点、面心、体心各按实际共享数计入。每胞点数与最近邻数分开计算。"
+              "application": "沿用原胞与共享计数定义：角点、面心、体心各按实际共享数计入。每胞点数与最近邻数分开计算。",
+              "recall": {
+                "result": "常规胞中每个共享位置只计相应分数；胞中点数并非配位数。",
+                "equation": "N_{\\rm bcc}=8/8+1=2,\\quad N_{\\rm fcc}=8/8+6/2=4"
+              }
             }
           ]
         }
@@ -653,7 +685,11 @@
               "primary": false,
               "mode": "reference",
               "target": "04-crystals/counting",
-              "application": "本例直接用前文 FCC 最近邻位移的长度和排列计数：两个非零分量各为 ±a/2，得到 a/√2 与 12 个邻居。"
+              "application": "本例直接用前文 FCC 最近邻位移的长度和排列计数：两个非零分量各为 ±a/2，得到 a/√2 与 12 个邻居。",
+              "recall": {
+                "result": "FCC 最近邻位移有两个模为 a/2 的分量；共有三种零分量选择、四种正负号。",
+                "equation": "d_{\\rm nn}=\\sqrt{(a/2)^2+(a/2)^2}=a/\\sqrt2,\\quad z_{\\rm fcc}=3\\times4=12"
+              }
             }
           ]
         }
@@ -763,7 +799,11 @@
               "primary": false,
               "mode": "reference",
               "target": "05-reciprocal/bragg",
-              "application": "这里使用前文 k 与 k−G 等能的条件 k·G=G²/2，把 Bragg 平面解释为倒格点的垂直平分面。"
+              "application": "这里使用前文 k 与 k−G 等能的条件 k·G=G²/2，把 Bragg 平面解释为倒格点的垂直平分面。",
+              "recall": {
+                "result": "连接 k 与 k−G 的两个自由粒子态等能，等价于垂直平分面条件。",
+                "equation": "|\\mathbf k|^2=|\\mathbf k-\\mathbf G|^2\\quad\\Longleftrightarrow\\quad \\mathbf k\\cdot\\mathbf G=G^2/2"
+              }
             }
           ]
         }
@@ -788,7 +828,11 @@
               "primary": false,
               "mode": "reference",
               "target": "05-reciprocal/interference",
-              "application": "将两原子位置 0、a/2 代入已得结构因子；q=2πh/a 使相对相位为 (−1)ʰ，所以奇 h 相消。"
+              "application": "将两原子位置 0、a/2 代入已得结构因子；q=2πh/a 使相对相位为 (−1)ʰ，所以奇 h 相消。",
+              "recall": {
+                "result": "胞内结构因子是原子散射振幅的相干和；两相同原子时如下。",
+                "equation": "F(\\mathbf q)=\\sum_\\alpha f_\\alpha e^{i\\mathbf q\\cdot\\boldsymbol\\tau_\\alpha},\\quad F_h=f[1+(-1)^h]\\quad(q=2\\pi h/a)"
+              }
             }
           ]
         }
@@ -825,7 +869,7 @@
                   "target": "01-math/fourier",
                   "result": "周期链的平面波是归一的完整基。",
                   "conditions": "N 点周期边界，保留与正文一致的 a。",
-                  "equation": ""
+                  "equation": "u_j=N^{-1/2}\\sum_k u_ke^{ikja},\\quad k_m=2\\pi m/(Na),\\quad\\sum_j e^{i(k-k^\\prime)ja}=N\\delta_{k,k^\\prime}"
                 }
               ]
             }
@@ -855,7 +899,11 @@
               "primary": false,
               "mode": "reference",
               "target": "06-vibrations/mono",
-              "application": "本节沿用上一小节的谐链运动方程，只需代入平面波并用 eⁱᵏᵃ+e⁻ⁱᵏᵃ−2=−4sin²(ka/2)，不必重新展开势能。"
+              "application": "本节沿用上一小节的谐链运动方程，只需代入平面波并用 eⁱᵏᵃ+e⁻ⁱᵏᵃ−2=−4sin²(ka/2)，不必重新展开势能。",
+              "recall": {
+                "result": "调用的是已由弹簧势求导得到的运动方程，以及平面波代入方式。",
+                "equation": "M\\ddot u_j=K(u_{j+1}+u_{j-1}-2u_j),\\quad u_j(t)=u\\,e^{i(kja-\\omega t)}"
+              }
             }
           ]
         }
@@ -930,7 +978,11 @@
               "primary": false,
               "mode": "reference",
               "target": "06-vibrations/mono",
-              "application": "直接把 a、K、M 代入 cₛ=a√(K/M)；最大角频率为 2√(K/M)，普通频率再除 2π。"
+              "application": "直接把 a、K、M 代入 cₛ=a√(K/M)；最大角频率为 2√(K/M)，普通频率再除 2π。",
+              "recall": {
+                "result": "从色散的长波斜率与区边界值读取声速和最高角频率。",
+                "equation": "c_s=a\\sqrt{K/M},\\quad \\omega_{\\max}=2\\sqrt{K/M},\\quad f_{\\max}=\\omega_{\\max}/(2\\pi)"
+              }
             }
           ]
         }
@@ -996,7 +1048,11 @@
               "primary": false,
               "mode": "reference",
               "target": "07-phonons/quantize",
-              "application": "将已经得到的逐模平均能量 ℏωnB 按 DOS 定义求和转积分；零点项与温度无关，不进入谐近似热容。"
+              "application": "将已经得到的逐模平均能量 ℏωnB 按 DOS 定义求和转积分；零点项与温度无关，不进入谐近似热容。",
+              "recall": {
+                "result": "声子热能按模求和，也可用频率态密度写成同一个积分。",
+                "equation": "U_{\\rm th}=\\sum_\\nu\\frac{\\hbar\\omega_\\nu}{e^{\\beta\\hbar\\omega_\\nu}-1}=\\int d\\omega\\,D(\\omega)\\frac{\\hbar\\omega}{e^{\\beta\\hbar\\omega}-1}"
+              }
             }
           ]
         }
@@ -1050,7 +1106,11 @@
               "primary": false,
               "mode": "reference",
               "target": "07-phonons/debye",
-              "application": "沿用上一式的 Debye 热容积分；T≪ΘD 时上限可延至无穷，代入已算出的积分 4π⁴/15 即得 T³ 系数。"
+              "application": "沿用上一式的 Debye 热容积分；T≪ΘD 时上限可延至无穷，代入已算出的积分 4π⁴/15 即得 T³ 系数。",
+              "recall": {
+                "result": "这里调用 Debye 热容积分及其低温无穷上限积分值。",
+                "equation": "C_V=9Nk_B(T/\\Theta_D)^3\\int_0^{\\Theta_D/T}\\frac{x^4e^x}{(e^x-1)^2}dx,\\quad \\int_0^\\infty\\frac{x^4e^x}{(e^x-1)^2}dx=\\frac{4\\pi^4}{15}"
+              }
             }
           ]
         }
@@ -1079,7 +1139,7 @@
                   "target": "07-phonons/debye",
                   "result": "三维线性声学谱的低温热容系数已经求出。",
                   "conditions": "T≪ΘD；此处只将声子项写成 βphT³。",
-                  "equation": "C_{\\rm ph}=\\beta_{\\rm ph}T^3"
+                  "equation": "C_{\\rm ph}=\\beta_{\\rm ph}T^3,\\quad\\beta_{\\rm ph}=12\\pi^4Nk_B/(5\\Theta_D^3)"
                 }
               ]
             }
@@ -1106,7 +1166,11 @@
               "primary": false,
               "mode": "reference",
               "target": "07-phonons/limits",
-              "application": "将已得电子 γT 与声子 βphT³ 相加再除 T；于是 C/T 对 T² 的截距为 γ、斜率为 βph。"
+              "application": "将已得电子 γT 与声子 βphT³ 相加再除 T；于是 C/T 对 T² 的截距为 γ、斜率为 βph。",
+              "recall": {
+                "result": "低温电子与三维声子的两项之和，可在 C/T 对 T² 图上分别读出。",
+                "equation": "C=\\gamma T+\\beta_{\\rm ph}T^3,\\quad C/T=\\gamma+\\beta_{\\rm ph}T^2,\\quad \\beta_{\\rm ph}=\\frac{12\\pi^4Nk_B}{5\\Theta_D^3}"
+              }
             }
           ]
         }
@@ -1173,7 +1237,11 @@
               "primary": false,
               "mode": "reference",
               "target": "08-fermi-gas/count",
-              "application": "沿用前文费米球累计态数，改以 ε 为自变量求导得到 DOS；自旋二重简并仍只计一次。"
+              "application": "沿用前文费米球累计态数，改以 ε 为自变量求导得到 DOS；自旋二重简并仍只计一次。",
+              "recall": {
+                "result": "先对费米球累计计数，再把球半径写成能量的函数；自旋二重简并已包含。",
+                "equation": "N(k)=2\\frac{V}{(2\\pi)^3}\\frac{4\\pi k^3}{3},\\quad \\varepsilon=\\frac{\\hbar^2k^2}{2m},\\quad D(\\varepsilon)=\\frac{dN}{d\\varepsilon}"
+              }
             }
           ]
         }
@@ -1198,7 +1266,11 @@
               "primary": false,
               "mode": "reference",
               "target": "08-fermi-gas/count",
-              "application": "用已定义的 TF=EF/kB 比较 T/TF；若该比值很小，只有费米面附近约 kBT 的窗口显著重排。"
+              "application": "用已定义的 TF=EF/kB 比较 T/TF；若该比值很小，只有费米面附近约 kBT 的窗口显著重排。",
+              "recall": {
+                "result": "费米温度把费米能换成温标；简并程度由温度比决定。",
+                "equation": "T_F=E_F/k_B,\\quad T/T_F=k_BT/E_F"
+              }
             }
           ]
         }
@@ -1256,7 +1328,11 @@
               "primary": false,
               "mode": "reference",
               "target": "08-fermi-gas/count",
-              "application": "把算例密度代入 kF=(3π²n)¹⁄³，再依次求 EF、TF、vF；不能把 vF 当成净漂移速度。"
+              "application": "把算例密度代入 kF=(3π²n)¹⁄³，再依次求 EF、TF、vF；不能把 vF 当成净漂移速度。",
+              "recall": {
+                "result": "三维、两自旋自由电子气中，密度依次确定这些费米量。",
+                "equation": "k_F=(3\\pi^2n)^{1/3},\\quad E_F=\\hbar^2k_F^2/(2m),\\quad T_F=E_F/k_B,\\quad v_F=\\hbar k_F/m"
+              }
             }
           ]
         }
@@ -1319,7 +1395,7 @@
                   "target": "05-reciprocal/bragg",
                   "result": "Bragg 平面上两条自由粒子能量相等。",
                   "conditions": "同一倒格矢 G，弱周期势近似。",
-                  "equation": ""
+                  "equation": "|\\mathbf k|^2=|\\mathbf k-\\mathbf G|^2\\quad\\Longleftrightarrow\\quad\\mathbf k\\cdot\\mathbf G=G^2/2"
                 }
               ]
             }
@@ -1346,7 +1422,11 @@
               "primary": false,
               "mode": "reference",
               "target": "09-bloch/translation",
-              "application": "沿用 k 与 k+G 具有相同平移本征值的结论。折叠时保留能带编号，态的总数并没有减少。"
+              "application": "沿用 k 与 k+G 具有相同平移本征值的结论。折叠时保留能带编号，态的总数并没有减少。",
+              "recall": {
+                "result": "Bloch 标签来自平移本征值；加一个倒格矢不改变该本征值。",
+                "equation": "T_{\\mathbf R}\\psi_{n\\mathbf k}=e^{i\\mathbf k\\cdot\\mathbf R}\\psi_{n\\mathbf k},\\quad e^{i(\\mathbf k+\\mathbf G)\\cdot\\mathbf R}=e^{i\\mathbf k\\cdot\\mathbf R}"
+              }
             }
           ]
         }
@@ -1371,7 +1451,11 @@
               "primary": false,
               "mode": "reference",
               "target": "09-bloch/translation",
-              "application": "这里直接检查 Bloch 证明的前提 [H,TR]=0。无序破坏该条件时，不能继续使用严格的单粒子 Bloch 标签。"
+              "application": "这里直接检查 Bloch 证明的前提 [H,TR]=0。无序破坏该条件时，不能继续使用严格的单粒子 Bloch 标签。",
+              "recall": {
+                "result": "严格周期的 Hamiltonian 与晶格平移对易，这是使用 Bloch 形式的前提。",
+                "equation": "[H,T_{\\mathbf R}]=0,\\quad \\psi_{n\\mathbf k}(\\mathbf r)=e^{i\\mathbf k\\cdot\\mathbf r}u_{n\\mathbf k}(\\mathbf r),\\quad u_{n\\mathbf k}(\\mathbf r+\\mathbf R)=u_{n\\mathbf k}(\\mathbf r)"
+              }
             }
           ]
         }
@@ -1396,7 +1480,11 @@
               "primary": false,
               "mode": "reference",
               "target": "09-bloch/gap",
-              "application": "在 Bragg 简并点使用已得 Δgap=2|VG|，将势的 Fourier 分量代入即可，不能把 |VG| 本身当带隙。"
+              "application": "在 Bragg 简并点使用已得 Δgap=2|VG|，将势的 Fourier 分量代入即可，不能把 |VG| 本身当带隙。",
+              "recall": {
+                "result": "Bragg 简并点的两态劈裂是势 Fourier 分量模的两倍。",
+                "equation": "\\Delta_{\\rm gap}=2|V_{\\mathbf G}|"
+              }
             }
           ]
         }
@@ -1427,7 +1515,7 @@
                   "target": "01-math/fourier",
                   "result": "离散 Fourier 基的归一化和正交性已证明。",
                   "conditions": "正交局域轨道、周期边界；此处只变换跃迁矩阵。",
-                  "equation": ""
+                  "equation": "|k\\rangle=N^{-1/2}\\sum_j e^{ikja}|j\\rangle,\\quad\\langle k^\\prime|k\\rangle=\\delta_{k,k^\\prime}"
                 }
               ]
             }
@@ -1456,7 +1544,11 @@
               "primary": false,
               "mode": "reference",
               "target": "10-tight-binding/projection",
-              "application": "将正文的归一 Fourier 态代入已定义的最近邻矩阵，左右跃迁各给一个 e±ika，合并成 −2tcoska。"
+              "application": "将正文的归一 Fourier 态代入已定义的最近邻矩阵，左右跃迁各给一个 e±ika，合并成 −2tcoska。",
+              "recall": {
+                "result": "归一平面波投影到最近邻链后，左右跃迁分别给出相反相位。",
+                "equation": "|k\\rangle=N^{-1/2}\\sum_j e^{ikja}|j\\rangle,\\quad E(k)=\\varepsilon_0-t(e^{ika}+e^{-ika})=\\varepsilon_0-2t\\cos ka"
+              }
             }
           ]
         }
@@ -1507,7 +1599,11 @@
               "primary": false,
               "mode": "reference",
               "target": "10-tight-binding/projection",
-              "application": "沿用同一 Fourier 投影方法，只把轨道标签保留下来；每个 k 需解胞内矩阵，而不是重新计数整条链。"
+              "application": "沿用同一 Fourier 投影方法，只把轨道标签保留下来；每个 k 需解胞内矩阵，而不是重新计数整条链。",
+              "recall": {
+                "result": "多轨道时相同投影保留轨道指标；每个 k 解一个胞内本征方程。",
+                "equation": "H_{\\alpha\\beta}(k)=\\sum_R h_{0\\alpha,R\\beta}e^{ikR},\\quad \\det[H(k)-E_n(k)I]=0"
+              }
             }
           ]
         }
@@ -1532,7 +1628,11 @@
               "primary": false,
               "mode": "reference",
               "target": "10-tight-binding/mass",
-              "application": "把本例 t、a 代入前文 m*=ℏ²/(2ta²)，先统一 eV 与 SI 单位；该质量只适用于带底抛物区。"
+              "application": "把本例 t、a 代入前文 m*=ℏ²/(2ta²)，先统一 eV 与 SI 单位；该质量只适用于带底抛物区。",
+              "recall": {
+                "result": "最近邻单带在带底的曲率给出此有效质量，t 须用能量单位。",
+                "equation": "E(k)\\simeq\\varepsilon_0-2t+ta^2k^2,\\quad m^*=\\hbar^2/(2ta^2)"
+              }
             }
           ]
         }
@@ -1561,7 +1661,7 @@
                   "target": "10-tight-binding/mass",
                   "result": "孤立带的速度由能量梯度给出，带边质量来自曲率。",
                   "conditions": "本节沿用缓变波包近似；对完整周期 BZ 积分。",
-                  "equation": "\\mathbf v=\\hbar^{-1}\\nabla_kE"
+                  "equation": "\\mathbf v=\\hbar^{-1}\\nabla_kE,\\quad(m^{*-1})_{ij}=\\hbar^{-2}\\partial_{k_i}\\partial_{k_j}E"
                 }
               ]
             }
@@ -1588,7 +1688,11 @@
               "primary": false,
               "mode": "reference",
               "target": "11-semiconductors/holes",
-              "application": "使用前文带边曲率与缺占据的定义，把价带顶电子的负曲率改记为空穴的正激发能和正质量。"
+              "application": "使用前文带边曲率与缺占据的定义，把价带顶电子的负曲率改记为空穴的正激发能和正质量。",
+              "recall": {
+                "result": "去掉一个价带电子产生正的激发能；带顶电子曲率为负。",
+                "equation": "E_h(k)=E_V-E_v(k),\\quad \\frac1{m_h^*}=-\\frac1{\\hbar^2}\\frac{d^2E_v}{dk^2}>0"
+              }
             }
           ]
         }
@@ -1625,7 +1729,7 @@
                   "target": "01-math/integral",
                   "result": "三维态求和可换成动量积分。",
                   "conditions": "简并 g 需独立计入，不能重复算自旋。",
-                  "equation": ""
+                  "equation": "\\sum_{\\mathbf k}\\longrightarrow\\frac V{(2\\pi)^3}\\int d^3k"
                 }
               ]
             }
@@ -1656,7 +1760,7 @@
                   "target": "11-semiconductors/carriers",
                   "result": "质量作用定律消去了化学势。",
                   "conditions": "局域热平衡、非简并载流子；完全电离另作本节近似。",
-                  "equation": "np=n_i^2"
+                  "equation": "np=n_i^2,\\quad n_i=\\sqrt{N_CN_V}e^{-E_g/(2k_BT)}"
                 }
               ]
             }
@@ -1683,7 +1787,11 @@
               "primary": false,
               "mode": "reference",
               "target": "11-semiconductors/carriers",
-              "application": "使用已求出的 ni 指数因子比较两个温度；若忽略 NC、NV 的 T³⁄² 前因子，必须保留这一近似说明。"
+              "application": "使用已求出的 ni 指数因子比较两个温度；若忽略 NC、NV 的 T³⁄² 前因子，必须保留这一近似说明。",
+              "recall": {
+                "result": "本征浓度含能隙指数与温变的有效态数前因子。",
+                "equation": "n_i(T)=\\sqrt{N_C(T)N_V(T)}e^{-E_g/(2k_BT)},\\quad N_C,N_V\\propto T^{3/2}"
+              }
             }
           ]
         }
@@ -1767,7 +1875,11 @@
               "primary": false,
               "mode": "reference",
               "target": "12-transport/drude",
-              "application": "这里沿用 ℓmfp≈vFτ，把“碰撞时间”换成传播长度；有限电阻仍取决于使电流衰减的散射机制。"
+              "application": "这里沿用 ℓmfp≈vFτ，把“碰撞时间”换成传播长度；有限电阻仍取决于使电流衰减的散射机制。",
+              "recall": {
+                "result": "平均自由程把费米速度与动量弛豫时间联系起来。",
+                "equation": "\\ell_{\\rm mfp}\\simeq v_F\\tau"
+              }
             }
           ]
         }
@@ -1803,8 +1915,8 @@
                 {
                   "target": "08-fermi-gas/sommerfeld",
                   "result": "光滑能量权重的低温积分可以按热窗展开。",
-                  "conditions": "输运谱在 kBT 内光滑；本节把 φ 换为输运权重。",
-                  "equation": ""
+                  "conditions": "输运谱在 kBT 内光滑；本节把 φ 换为输运权重，并对 μ 求导得到 −f′ 热窗。",
+                  "equation": "\\int_0^\\infty\\phi(\\varepsilon)f\\,d\\varepsilon=\\int_0^\\mu\\phi(\\varepsilon)d\\varepsilon+\\frac{\\pi^2}{6}(k_BT)^2\\phi^\\prime(\\mu)+O(T^4)"
                 }
               ]
             }
@@ -1831,7 +1943,11 @@
               "primary": false,
               "mode": "reference",
               "target": "12-transport/drude",
-              "application": "将算例 n、τ、m 代入已经求出的 σ₀=ne²τ/m，检查单位为 S/m；不重新求解速度微分方程。"
+              "application": "将算例 n、τ、m 代入已经求出的 σ₀=ne²τ/m，检查单位为 S/m；不重新求解速度微分方程。",
+              "recall": {
+                "result": "Drude 直流电导率已由稳态速度与电流求出。",
+                "equation": "\\sigma_0=ne^2\\tau/m"
+              }
             }
           ]
         }
@@ -1860,7 +1976,7 @@
                   "target": "02-quantum/spin",
                   "result": "相同完整单粒子态的费米双占据被反对称性排除。",
                   "conditions": "模标签必须包括自旋和轨道。",
-                  "equation": ""
+                  "equation": "\\Psi_{ab}(1,2)=\\frac{\\phi_a(1)\\phi_b(2)-\\phi_b(1)\\phi_a(2)}{\\sqrt2},\\quad a=b\\Rightarrow\\Psi_{aa}=0"
                 }
               ]
             }
@@ -1890,7 +2006,11 @@
               "primary": false,
               "mode": "reference",
               "target": "13-second-quantization/fock",
-              "application": "算符交换代数沿用前文的粒子统计输入；将其用于同一模，利用 c²=0 与 cc†=1−c†c 就得到 n²=n。"
+              "application": "算符交换代数沿用前文的粒子统计输入；将其用于同一模，利用 c²=0 与 cc†=1−c†c 就得到 n²=n。",
+              "recall": {
+                "result": "同模费米算符的反对易关系只允许 0、1 占据。",
+                "equation": "c_i^2=0,\\quad c_ic_i^\\dagger=1-c_i^\\dagger c_i,\\quad n_i=c_i^\\dagger c_i,\\quad n_i^2=n_i"
+              }
             }
           ]
         },
@@ -1904,7 +2024,11 @@
               "primary": false,
               "mode": "reference",
               "target": "13-second-quantization/fock",
-              "application": "算符交换代数沿用前文的粒子统计输入；将其用于同一模，利用 c²=0 与 cc†=1−c†c 就得到 n²=n。"
+              "application": "算符交换代数沿用前文的粒子统计输入；将其用于同一模，利用 c²=0 与 cc†=1−c†c 就得到 n²=n。",
+              "recall": {
+                "result": "同模费米算符的反对易关系只允许 0、1 占据。",
+                "equation": "c_i^2=0,\\quad c_ic_i^\\dagger=1-c_i^\\dagger c_i,\\quad n_i=c_i^\\dagger c_i,\\quad n_i^2=n_i"
+              }
             }
           ]
         }
@@ -1935,13 +2059,13 @@
                   "target": "13-second-quantization/fock",
                   "result": "产生、湮灭算符的代数和占据数定义已经建立。",
                   "conditions": "选定并固定同一套正交单粒子模。",
-                  "equation": ""
+                  "equation": "\\{c_i,c_j^\\dagger\\}=\\delta_{ij},\\quad\\{c_i,c_j\\}=0,\\quad n_i=c_i^\\dagger c_i,\\quad n_i^2=n_i"
                 },
                 {
                   "target": "10-tight-binding/projection",
                   "result": "局域投影的单粒子矩阵元为 hij=⟨i|H|j⟩。",
                   "conditions": "此处把同一个矩阵写成 Fock 空间算符，并非另造跃迁参数。",
-                  "equation": ""
+                  "equation": "h_{ij}=\\langle i|H|j\\rangle,\\quad H=\\sum_{ij}h_{ij}|i\\rangle\\langle j|"
                 }
               ]
             }
@@ -1970,7 +2094,11 @@
               "primary": false,
               "mode": "reference",
               "target": "13-second-quantization/operators",
-              "application": "这里取前文四算符两体势的同轨道矩阵元 U；同自旋项被 Pauli 排除，两种异自旋次序消去 1/2 的重复计数。"
+              "application": "这里取前文四算符两体势的同轨道矩阵元 U；同自旋项被 Pauli 排除，两种异自旋次序消去 1/2 的重复计数。",
+              "recall": {
+                "result": "调用两体势的四算符形式；同一轨道矩阵元产生 Hubbard 在位项。",
+                "equation": "H_{\\rm int}=\\tfrac12\\sum_{ijkl,\\sigma\\sigma^\\prime}V_{ijkl}c_{i\\sigma}^\\dagger c_{j\\sigma^\\prime}^\\dagger c_{k\\sigma^\\prime}c_{l\\sigma},\\quad H_U=U\\sum_i n_{i\\uparrow}n_{i\\downarrow}"
+              }
             }
           ]
         }
@@ -1995,7 +2123,11 @@
               "primary": false,
               "mode": "reference",
               "target": "13-second-quantization/fock",
-              "application": "直接列举同格点两种自旋模的 0/1 占据组合，共四态；只有同时占据上下自旋时才付出 U。"
+              "application": "直接列举同格点两种自旋模的 0/1 占据组合，共四态；只有同时占据上下自旋时才付出 U。",
+              "recall": {
+                "result": "每个格点有上下自旋两个独立费米模，各自取 0 或 1。",
+                "equation": "(n_\\uparrow,n_\\downarrow)\\in\\{(0,0),(1,0),(0,1),(1,1)\\},\\quad \\dim\\mathcal H_{\\rm site}=4"
+              }
             }
           ]
         }
@@ -2105,7 +2237,11 @@
               "primary": false,
               "mode": "reference",
               "target": "14-interactions/exchange",
-              "application": "沿用前文已计算的 singlet 二阶降能与 triplet 零修正，其能差就是反铁磁交换 Jex=4t²/U。"
+              "application": "沿用前文已计算的 singlet 二阶降能与 triplet 零修正，其能差就是反铁磁交换 Jex=4t²/U。",
+              "recall": {
+                "result": "已算出的单重态二阶降能与三重态零修正决定交换能差。",
+                "equation": "\\delta E_s=-4t^2/U,\\quad \\delta E_t=0,\\quad J_{\\rm ex}=E_t-E_s=4t^2/U\\quad(U\\gg t)"
+              }
             }
           ]
         }
@@ -2130,7 +2266,11 @@
               "primary": false,
               "mode": "reference",
               "target": "14-interactions/exchange",
-              "application": "将给定 t、U 代入 Jex=4t²/U，再除 kB 得温度能标；这一步仍要求 U≫t。"
+              "application": "将给定 t、U 代入 Jex=4t²/U，再除 kB 得温度能标；这一步仍要求 U≫t。",
+              "recall": {
+                "result": "强耦合交换首项可再除以 Boltzmann 常数，得到温度能标。",
+                "equation": "J_{\\rm ex}\\simeq4t^2/U,\\quad T_{\\rm ex}=J_{\\rm ex}/k_B\\quad(U\\gg t)"
+              }
             }
           ]
         }
@@ -2160,7 +2300,7 @@
                   "target": "03-statistics/canonical",
                   "result": "两态的平衡权重由正则配分函数给出。",
                   "conditions": "本节新增独立磁矩模型，能量为 ∓μB。",
-                  "equation": ""
+                  "equation": "P_s=e^{-\\beta E_s}/Z,\\quad Z=\\sum_s e^{-\\beta E_s},\\quad\\beta=1/(k_BT)"
                 }
               ]
             },
@@ -2173,8 +2313,8 @@
                 {
                   "target": "08-fermi-gas/count",
                   "result": "T=0 电子填满到 EF，D(EF) 对两种自旋总计。",
-                  "conditions": "弱场与光滑 DOS，Zeeman 能远小于费米能。",
-                  "equation": ""
+                  "conditions": "弱场与光滑 DOS，Zeeman 能远小于费米能；每种自旋的 DOS 为 D/2。",
+                  "equation": "N=\\int_0^{E_F}D(\\varepsilon)d\\varepsilon,\\quad \\frac{D(\\varepsilon)}V=\\frac1{2\\pi^2}\\left(\\frac{2m}{\\hbar^2}\\right)^{3/2}\\sqrt\\varepsilon"
                 }
               ]
             }
@@ -2204,7 +2344,11 @@
               "primary": false,
               "mode": "reference",
               "target": "15-magnetism/moments",
-              "application": "直接按前文模型的正负号比较单键能量：−Jsisj 的正 J 偏好同向，+J Si·Sj 的正 J 偏好 singlet。"
+              "application": "直接按前文模型的正负号比较单键能量：−Jsisj 的正 J 偏好同向，+J Si·Sj 的正 J 偏好 singlet。",
+              "recall": {
+                "result": "两种常用 Hamiltonian 的正 J 约定不同，须比较对应本征能。",
+                "equation": "E_{\\rm Ising}^{\\parallel}=-J,\\quad E_{\\rm Ising}^{\\rm anti}=J,\\quad E_s^{\\rm Heis}=-3J/4,\\quad E_t^{\\rm Heis}=J/4"
+              }
             }
           ]
         }
@@ -2279,7 +2423,11 @@
               "primary": false,
               "mode": "reference",
               "target": "15-magnetism/meanfield",
-              "application": "将一维配位数 z=2 代入已得平均场 Tc；其有限值说明该近似漏掉长程涨落，不构成一维真实相变的证明。"
+              "application": "将一维配位数 z=2 代入已得平均场 Tc；其有限值说明该近似漏掉长程涨落，不构成一维真实相变的证明。",
+              "recall": {
+                "result": "单自旋平均场方程在零磁化处失稳，给出平均场临界温度。",
+                "equation": "m=\\tanh[\\beta(zJm+h)],\\quad k_BT_c^{\\rm MF}=zJ"
+              }
             }
           ]
         }
@@ -2332,7 +2480,11 @@
               "primary": false,
               "mode": "reference",
               "target": "16-phase-transitions/landau",
-              "application": "沿用刚引入的自由能多项式，只做一阶求导与二阶稳定性检查；驻点方程本身并不保证是极小值。"
+              "application": "沿用刚引入的自由能多项式，只做一阶求导与二阶稳定性检查；驻点方程本身并不保证是极小值。",
+              "recall": {
+                "result": "沿用偶次自由能展开，并同时检查驻点和曲率。",
+                "equation": "f=f_0+\\tfrac12am^2+\\tfrac14bm^4-hm,\\quad f^\\prime=am+bm^3-h,\\quad f^{\\prime\\prime}=a+3bm^2"
+              }
             }
           ]
         }
@@ -2363,7 +2515,7 @@
                   "target": "16-phase-transitions/landau",
                   "result": "无序相均匀自由能的二次曲率为 a>0。",
                   "conditions": "现在只增加最小的缓变梯度项，并在 Gaussian 近似下求响应。",
-                  "equation": ""
+                  "equation": "f=f_0+\\tfrac12am^2+\\tfrac14bm^4-hm,\\quad f^{\\prime\\prime}(0)=a>0"
                 },
                 {
                   "target": "01-math/fourier",
@@ -2420,7 +2572,11 @@
               "primary": false,
               "mode": "reference",
               "target": "16-phase-transitions/landau",
-              "application": "把算例 a、b 代入 m²=−a/b 与 Δf=−a²/(4b)，再用曲率确认两非零解稳定。"
+              "application": "把算例 a、b 代入 m²=−a/b 与 Δf=−a²/(4b)，再用曲率确认两非零解稳定。",
+              "recall": {
+                "result": "零场、a<0、b>0 的非零解及其自由能差如下。",
+                "equation": "m_0^2=-a/b,\\quad f(m_0)-f(0)=-a^2/(4b),\\quad f^{\\prime\\prime}(m_0)=-2a>0"
+              }
             }
           ]
         }
@@ -2490,13 +2646,13 @@
                   "target": "02-quantum/mixing",
                   "result": "二态厄米矩阵的能量可直接代入通式。",
                   "conditions": "先由配对平均场构造 Nambu 块；固定 Δ 实数，取 E₁=ξ、E₂=−ξ、v=−Δ。",
-                  "equation": "E_\\pm=\\pm\\sqrt{\\xi^2+|\\Delta|^2}"
+                  "equation": "E_\\pm=\\frac{E_1+E_2}{2}\\pm\\sqrt{[(E_1-E_2)/2]^2+|v|^2},\\quad E_\\pm=\\pm\\sqrt{\\xi^2+|\\Delta|^2}"
                 },
                 {
                   "target": "03-statistics/occupation",
                   "result": "独立费米模式的热平均由 Fermi 分布给出。",
                   "conditions": "先在二次矩阵的能量基中使用 f(±E)，再变回 Nambu 基底。",
-                  "equation": "f(-E)-f(E)=\\tanh(\\beta E/2)"
+                  "equation": "f(E)=1/(e^{\\beta E}+1),\\quad f(-E)-f(E)=\\tanh(\\beta E/2)"
                 }
               ]
             }
@@ -2543,7 +2699,7 @@
                   "target": "16-phase-transitions/landau",
                   "result": "自由能按序参量展开后，要用变分与曲率检查平衡解。",
                   "conditions": "GL 额外采用带电复场和规范协变梯度；这些新增模型假设在本单元明示。",
-                  "equation": ""
+                  "equation": "f=f_0+\\tfrac12am^2+\\tfrac14bm^4-hm,\\quad \\partial_m f=am+bm^3-h=0,\\quad \\partial_m^2f=a+3bm^2"
                 },
                 {
                   "target": "17-superconductivity/london",
@@ -2562,8 +2718,8 @@
                 {
                   "target": "17-superconductivity/gl",
                   "result": "GL 泛函与 ξ、λ 的定义已给出。",
-                  "conditions": "仅使用同一单分量局域 GL 模型，不能移用于任意多组分超导。",
-                  "equation": ""
+                  "conditions": "仅使用同一单分量局域 GL 模型，不能移用于任意多组分超导；这里重列界面计算直接使用的泛函与长度定义。",
+                  "equation": "\\begin{gathered}F=\\int d^3r\\left[\\alpha|\\psi|^2+\\tfrac\\beta2|\\psi|^4+\\tfrac1{2m^*}|(-i\\hbar\\nabla-q\\mathbf A)\\psi|^2+\\tfrac{B^2}{2\\mu_0}\\right]\\\\[0.5em]\\xi^2=\\frac{\\hbar^2}{2m^*|\\alpha|},\\qquad\\lambda^2=\\frac{m^*}{\\mu_0q^2|\\psi|^2},\\qquad\\kappa=\\lambda/\\xi\\end{gathered}"
                 }
               ]
             }
@@ -2624,7 +2780,11 @@
               "primary": false,
               "mode": "reference",
               "target": "17-superconductivity/bcs",
-              "application": "只在弱耦合各向同性 s 波前提下使用已得 Δ₀/(kBTc)=πe⁻ᵞ；将 Tc 代入并区分 Δ₀ 与破对门槛 2Δ₀。"
+              "application": "只在弱耦合各向同性 s 波前提下使用已得 Δ₀/(kBTc)=πe⁻ᵞ；将 Tc 代入并区分 Δ₀ 与破对门槛 2Δ₀。",
+              "recall": {
+                "result": "各向同性 s 波弱耦合 BCS 的零温能隙比，与破对能 2Δ₀ 要区分。",
+                "equation": "\\Delta_0/(k_BT_c)=\\pi e^{-\\gamma_E}\\simeq1.76388,\\quad 2\\Delta_0/(k_BT_c)\\simeq3.52775"
+              }
             },
             {
               "key": "phase",
@@ -2632,7 +2792,11 @@
               "primary": false,
               "mode": "reference",
               "target": "17-superconductivity/phase",
-              "application": "将本例直流电压代入前文相位演化关系，频率为相位角速度除以 2π，即 fJ=2eV/h。"
+              "application": "将本例直流电压代入前文相位演化关系，频率为相位角速度除以 2π，即 fJ=2eV/h。",
+              "recall": {
+                "result": "直流电压产生相位角速度；普通频率取其模后除以 2π。",
+                "equation": "\\dot\\varphi=2eV/\\hbar,\\quad f_J=|\\dot\\varphi|/(2\\pi)=2e|V|/h"
+              }
             }
           ]
         }
@@ -2683,7 +2847,11 @@
               "primary": false,
               "mode": "reference",
               "target": "18-response/kubo",
-              "application": "这里引用前文由对易子谱表示得到的涨落耗散关系；使用时保持同一个 Fourier 约定与扰动符号。"
+              "application": "这里引用前文由对易子谱表示得到的涨落耗散关系；使用时保持同一个 Fourier 约定与扰动符号。",
+              "recall": {
+                "result": "同一 Fourier 与扰动约定下，响应虚部由平衡涨落谱决定。",
+                "equation": "S(-\\omega)=e^{-\\beta\\hbar\\omega}S(\\omega),\\quad \\chi^{\\prime\\prime}(\\omega)=\\frac{1-e^{-\\beta\\hbar\\omega}}{2\\hbar}S(\\omega)"
+              }
             }
           ]
         }
@@ -2714,8 +2882,8 @@
                 {
                   "target": "02-quantum/postulates",
                   "result": "时间无关本征模的振幅随 e⁻ⁱEt/ℏ 演化。",
-                  "conditions": "先计算无相互作用单模的推迟函数。",
-                  "equation": ""
+                  "conditions": "先计算无相互作用单模的推迟函数，将本征能量记为 ξ。",
+                  "equation": "c_n(t)=c_n(0)e^{-iE_nt/\\hbar}"
                 },
                 {
                   "target": "14-interactions/quasiparticle",
@@ -2737,7 +2905,11 @@
               "primary": false,
               "mode": "reference",
               "target": "18-response/spectral",
-              "application": "沿用自由推迟函数的分母形式，以自能定义相互作用修正；取负虚部除 π 给谱函数，单峰近似下才化成 Lorentz 线型。"
+              "application": "沿用自由推迟函数的分母形式，以自能定义相互作用修正；取负虚部除 π 给谱函数，单峰近似下才化成 Lorentz 线型。",
+              "recall": {
+                "result": "从自由推迟函数引入自能，谱函数由推迟函数的负虚部读取。",
+                "equation": "G_0^R(E)=\\frac1{E-\\xi+i0^+},\\quad G^R(E)=\\frac1{E-\\xi-\\Sigma^R(E)},\\quad A(E)=-\\frac1\\pi\\operatorname{Im}G^R(E)"
+              }
             }
           ]
         }
@@ -2788,7 +2960,11 @@
               "primary": false,
               "mode": "reference",
               "target": "18-response/spectral",
-              "application": "使用已得 Lorentz 线型：先读半宽 Γ，再得 FWHM=2Γ 与占据寿命 ℏ/(2Γ)，不把振幅寿命混入。"
+              "application": "使用已得 Lorentz 线型：先读半宽 Γ，再得 FWHM=2Γ 与占据寿命 ℏ/(2Γ)，不把振幅寿命混入。",
+              "recall": {
+                "result": "单位权重 Lorentz 峰的半宽为 Γ，以下寿命指占据衰减。",
+                "equation": "A(E)=\\frac{\\Gamma/\\pi}{(E-E^*)^2+\\Gamma^2},\\quad {\\rm FWHM}=2\\Gamma,\\quad \\tau_{\\rm occupation}=\\hbar/(2\\Gamma)"
+              }
             }
           ]
         }
@@ -2839,7 +3015,11 @@
               "primary": false,
               "mode": "reference",
               "target": "19-disorder/scales",
-              "application": "按前文定义比较 L、平均自由程、局域长度和去相干长度，区分弹道、扩散与可见局域化区间。"
+              "application": "按前文定义比较 L、平均自由程、局域长度和去相干长度，区分弹道、扩散与可见局域化区间。",
+              "recall": {
+                "result": "弹道、扩散与相干局域化按长度比较；ξamp 是幅度局域长度。",
+                "equation": "\\ell\\simeq v\\tau,\\quad \\langle r^2(t)\\rangle=2dDt,\\quad D\\simeq v^2\\tau/d,\\quad g(L)\\propto e^{-2L/\\xi_{\\rm amp}}"
+              }
             }
           ]
         }
@@ -2914,7 +3094,11 @@
               "primary": false,
               "mode": "reference",
               "target": "19-disorder/ipr",
-              "application": "直接用归一概率的平方和：均匀铺在 M 点时每点概率 1/M，IPR 为 1/M，不必重新证明上下界。"
+              "application": "直接用归一概率的平方和：均匀铺在 M 点时每点概率 1/M，IPR 为 1/M，不必重新证明上下界。",
+              "recall": {
+                "result": "归一概率的平方和定义 IPR，其倒数为有效参与点数。",
+                "equation": "{\\rm IPR}=\\sum_jp_j^2,\\quad \\sum_jp_j=1,\\quad N_{\\rm eff}=1/{\\rm IPR}"
+              }
             }
           ]
         }
@@ -2972,7 +3156,7 @@
                   "target": "10-tight-binding/projection",
                   "result": "周期跃迁可按胞 Fourier 变换；多轨道留下胞内矩阵。",
                   "conditions": "固定两轨道晶胞与键方向，t₁、t₂ 取实正。",
-                  "equation": ""
+                  "equation": "H_{\\alpha\\beta}(k)=\\sum_R h_{0\\alpha,R\\beta}e^{ikR},\\quad \\det[H(k)-E_n(k)I]=0"
                 },
                 {
                   "target": "02-quantum/mixing",
@@ -3005,7 +3189,11 @@
               "primary": false,
               "mode": "reference",
               "target": "20-topology/ssh",
-              "application": "引用前文的手征反对易与固定晶胞绕数；边界零模还需对应的实际截断和开链方程，不能只从近零本征值判断。"
+              "application": "引用前文的手征反对易与固定晶胞绕数；边界零模还需对应的实际截断和开链方程，不能只从近零本征值判断。",
+              "recall": {
+                "result": "在已固定的晶胞中，手征对称性和复平面绕数一起使用。",
+                "equation": "\\sigma_zH\\sigma_z=-H,\\quad q(k)=t_1+t_2e^{ika},\\quad \\nu=\\frac1{2\\pi}\\int_{-\\pi/a}^{\\pi/a}\\partial_k\\arg q(k)\\,dk"
+              }
             }
           ]
         }
@@ -3035,7 +3223,11 @@
               "primary": false,
               "mode": "reference",
               "target": "20-topology/berry",
-              "application": "这里沿用 Berry 曲率与规范拼接的整数性。当前只把一维闭环几何相位推广为二维 BZ 上的面积分。"
+              "application": "这里沿用 Berry 曲率与规范拼接的整数性。当前只把一维闭环几何相位推广为二维 BZ 上的面积分。",
+              "recall": {
+                "result": "曲率是 Berry 联络的旋度；有隙孤立带在整个二维 BZ 上的积分给出整数。",
+                "equation": "\\mathbf A=i\\langle u|\\nabla_k u\\rangle,\\quad \\Omega_{xy}=\\partial_{k_x}A_y-\\partial_{k_y}A_x,\\quad C=\\frac1{2\\pi}\\int_{\\rm BZ}\\Omega_{xy}\\,d^2k\\in\\mathbb Z"
+              }
             },
             {
               "key": "hall",
@@ -3094,7 +3286,11 @@
               "primary": false,
               "mode": "reference",
               "target": "20-topology/ssh",
-              "application": "把交换后的 t₁、t₂ 放进已有能量公式，谱保持不变；再比较复平面圆的中心与半径，绕数可以改变。"
+              "application": "把交换后的 t₁、t₂ 放进已有能量公式，谱保持不变；再比较复平面圆的中心与半径，绕数可以改变。",
+              "recall": {
+                "result": "能量对两键交换对称；固定晶胞的绕数却由圆是否包围原点决定。",
+                "equation": "E_\\pm=\\pm\\sqrt{t_1^2+t_2^2+2t_1t_2\\cos ka},\\quad \\nu=\\begin{cases}1&t_2>t_1,\\\\0&t_1>t_2.\\end{cases}"
+              }
             }
           ]
         }
@@ -3148,8 +3344,8 @@
                 {
                   "target": "16-phase-transitions/correlation",
                   "result": "Gaussian 二次核的热涨落由 kBT 除以该核给出。",
-                  "conditions": "相位无质量项，二维核为 ρsq²，并排除自由涡旋。",
-                  "equation": ""
+                  "conditions": "在下式中将 m 换为相位 θ、a 取零、κ 换为刚度 ρs；采用二维核 ρsq²，并排除自由涡旋。",
+                  "equation": "\\langle m_qm_{-q}\\rangle_c=\\frac{k_BT}{a+\\kappa q^2}"
                 }
               ]
             }
@@ -3182,7 +3378,7 @@
                   "target": "21-low-dimensional/phasefluctuation",
                   "result": "平滑相位自由能和幂律指数已经建立。",
                   "conditions": "涡芯以 cutoff 单独处理；此处增加整数绕行的构型。",
-                  "equation": "F=\\frac{\\rho_s}{2}\\int d^2r(\\nabla\\theta)^2"
+                  "equation": "F=\\frac{\\rho_s}{2}\\int d^2r(\\nabla\\theta)^2,\\quad\\eta=k_BT/(2\\pi\\rho_s)"
                 }
               ]
             }
@@ -3235,7 +3431,11 @@
               "primary": false,
               "mode": "reference",
               "target": "21-low-dimensional/landauer",
-              "application": "把每个自旋分辨通道的 Tn 相加，再乘已得 e²/h；若把两自旋合为一组，才改用 2e²/h。"
+              "application": "把每个自旋分辨通道的 Tn 相加，再乘已得 e²/h；若把两自旋合为一组，才改用 2e²/h。",
+              "recall": {
+                "result": "每个自旋分辨通道贡献透射率乘 e²/h；两自旋合计时另算简并。",
+                "equation": "G=\\frac{e^2}{h}\\sum_nT_n(E_F),\\quad G_{\\rm one\\ spin\\ pair}=2e^2/h\\quad(T_\\uparrow=T_\\downarrow=1)"
+              }
             }
           ]
         }
@@ -3284,7 +3484,11 @@
               "primary": false,
               "mode": "reference",
               "target": "22-numerics/matrix",
-              "application": "沿用前文的有限矩阵与变分界，重新声明尺寸和守恒扇区；有限模型的残差很小并不证明热力学极限已收敛。"
+              "application": "沿用前文的有限矩阵与变分界，重新声明尺寸和守恒扇区；有限模型的残差很小并不证明热力学极限已收敛。",
+              "recall": {
+                "result": "厄米性、扇区维数和变分能量上界各检查一个不同环节。",
+                "equation": "H=H^\\dagger,\\quad \\dim\\mathcal H_{N_\\uparrow,N_\\downarrow}=\\binom L{N_\\uparrow}\\binom L{N_\\downarrow},\\quad \\langle v|H|v\\rangle\\ge E_0\\quad(\\langle v|v\\rangle=1)"
+              }
             }
           ]
         }
@@ -3381,7 +3585,11 @@
               "primary": false,
               "mode": "reference",
               "target": "22-numerics/evidence",
-              "application": "按前文误差来源分别保存收敛证据与实际输入；相同算法给出一致结果仍需独立物理极限核对。"
+              "application": "按前文误差来源分别保存收敛证据与实际输入；相同算法给出一致结果仍需独立物理极限核对。",
+              "recall": {
+                "result": "有限尺寸、离散化和统计误差应分别记录，不能由同一结果互相抵消。",
+                "equation": "O_{\\rm num}=O_{\\rm target}+\\delta_{\\rm size}+\\delta_{\\rm discretization}+\\delta_{\\rm statistical}"
+              }
             }
           ]
         }
@@ -3406,7 +3614,11 @@
               "primary": false,
               "mode": "reference",
               "target": "22-numerics/matrix",
-              "application": "用已知的余弦色散检查有限矩阵的允许 k 值与能量；同时计算残差、正交性和迹，而非只核对一条能级。"
+              "application": "用已知的余弦色散检查有限矩阵的允许 k 值与能量；同时计算残差、正交性和迹，而非只核对一条能级。",
+              "recall": {
+                "result": "核对整组本征解时，残差、正交性和迹须同时成立。",
+                "equation": "r_n=\\frac{\\|Hv_n-E_nv_n\\|}{\\|H\\|+|E_n|},\\quad v_m^\\dagger v_n=\\delta_{mn},\\quad \\sum_nE_n=\\operatorname{Tr}H"
+              }
             }
           ]
         }
@@ -3534,7 +3746,11 @@
               "primary": false,
               "mode": "reference",
               "target": "23-experiments/activation",
-              "application": "直接将拟合的 lnρ 对 1/T 斜率乘 kB 得 Ea；只有额外满足本征载流子模型时，才把 Ea 解释成约 Eg/2。"
+              "application": "直接将拟合的 lnρ 对 1/T 斜率乘 kB 得 Ea；只有额外满足本征载流子模型时，才把 Ea 解释成约 Eg/2。",
+              "recall": {
+                "result": "Arrhenius 直线的横轴为 1/T；激活能由斜率乘 kB 读取。",
+                "equation": "\\ln\\rho=\\ln\\rho_0+\\frac{E_a}{k_B}\\frac1T,\\quad E_a=k_B\\frac{d\\ln\\rho}{d(1/T)}"
+              }
             }
           ]
         }
@@ -3569,7 +3785,7 @@
                   "target": "07-phonons/debye",
                   "result": "三维 Debye 低温积分及系数已求得。",
                   "conditions": "三维线性声学支，T≪ΘD。",
-                  "equation": ""
+                  "equation": "\\int_0^\\infty\\frac{x^4e^x}{(e^x-1)^2}dx=\\frac{4\\pi^4}{15},\\quad C_V=\\frac{12\\pi^4}{5}Nk_B(T/\\Theta_D)^3"
                 }
               ]
             }
@@ -3600,13 +3816,13 @@
                   "target": "10-tight-binding/mass",
                   "result": "局部速度和曲率可由色散求导。",
                   "conditions": "导电判断还需填充与散射，不能从曲率单独推出。",
-                  "equation": ""
+                  "equation": "v_i=\\hbar^{-1}\\partial_{k_i}E,\\quad(m^{*-1})_{ij}=\\hbar^{-2}\\partial_{k_i}\\partial_{k_j}E"
                 },
                 {
                   "target": "20-topology/ssh",
                   "result": "交换 SSH 两键保留体谱，却可改变固定胞的绕数。",
                   "conditions": "必须同时固定晶胞与物理切口。",
-                  "equation": ""
+                  "equation": "E_\\pm=\\pm\\sqrt{t_1^2+t_2^2+2t_1t_2\\cos ka},\\quad\\nu=\\begin{cases}1&t_2>t_1,\\\\0&t_1>t_2.\\end{cases}"
                 }
               ]
             }
@@ -3633,7 +3849,11 @@
               "primary": false,
               "mode": "reference",
               "target": "24-projects/bandproject",
-              "application": "这里专用前文的同谱 SSH 反例：谱只含键的平方和与乘积，端态判断还须加入本征态、对称性与切口。"
+              "application": "这里专用前文的同谱 SSH 反例：谱只含键的平方和与乘积，端态判断还须加入本征态、对称性与切口。",
+              "recall": {
+                "result": "SSH 能谱只含两键的平方和与乘积，对 t₁、t₂ 交换不敏感。",
+                "equation": "E^2(k)=t_1^2+t_2^2+2t_1t_2\\cos ka"
+              }
             }
           ]
         }
@@ -3662,7 +3882,7 @@
                   "target": "20-topology/ssh",
                   "result": "SSH 在 t₂>t₁、无交错势时有非零绕数和有限体隙。",
                   "conditions": "此处新增开边界零模递推及两端重叠估计；仅凭体谱还不能读出有限链劈裂。",
-                  "equation": ""
+                  "equation": "\\nu=1\\quad(t_2>t_1>0),\\qquad\\Delta_{\\rm bulk}=2|t_2-t_1|"
                 }
               ]
             }
@@ -3689,7 +3909,11 @@
               "primary": false,
               "mode": "reference",
               "target": "24-projects/sshscan",
-              "application": "沿用前文 rᴺ 的有限端态重叠预测，对 ln min|E| 随 N 的斜率验收；min|E|、两态劈裂与体隙分开报告。"
+              "application": "沿用前文 rᴺ 的有限端态重叠预测，对 ln min|E| 随 N 的斜率验收；min|E|、两态劈裂与体隙分开报告。",
+              "recall": {
+                "result": "长链端态重叠给出 rᴺ 尺度；单侧最小能量、两态劈裂和体隙不同。",
+                "equation": "r=t_1/t_2<1,\\quad \\min|E|\\propto r^N,\\quad \\partial_N\\ln\\min|E|\\simeq\\ln r,\\quad \\delta E=2\\min|E|,\\quad \\Delta_{\\rm bulk}=2(t_2-t_1)"
+              }
             }
           ]
         }
@@ -3714,7 +3938,11 @@
               "primary": false,
               "mode": "reference",
               "target": "24-projects/sshscan",
-              "application": "将数值结果与前文预测逐项比较，并写明控制变量、尺寸、误差与适用区间，结论强度不超过已有证据。"
+              "application": "将数值结果与前文预测逐项比较，并写明控制变量、尺寸、误差与适用区间，结论强度不超过已有证据。",
+              "recall": {
+                "result": "扫描验收比较端态的对数斜率，并单独报告体隙。",
+                "equation": "\\partial_N\\ln\\min|E|\\simeq\\ln(t_1/t_2),\\quad \\Delta_{\\rm bulk}=2(t_2-t_1)\\quad(t_2>t_1>0)"
+              }
             }
           ]
         }
@@ -3768,7 +3996,11 @@
               "primary": false,
               "mode": "reference",
               "target": "25-ising-transfer/transfer",
-              "application": "使用前文逐键权重的构造：相邻指标求和变成矩阵乘法，闭环取迹；λ± 直接沿用该 2×2 矩阵的特征根。"
+              "application": "使用前文逐键权重的构造：相邻指标求和变成矩阵乘法，闭环取迹；λ± 直接沿用该 2×2 矩阵的特征根。",
+              "recall": {
+                "result": "逐键权重装入同一个转移矩阵；闭环配分函数就是其幂的迹。",
+                "equation": "T_{ss^\\prime}=e^{\\beta[Jss^\\prime+h(s+s^\\prime)/2]},\\quad Z_L=\\operatorname{Tr}T^L=\\lambda_+^L+\\lambda_-^L"
+              }
             }
           ]
         },
@@ -3782,7 +4014,11 @@
               "primary": false,
               "mode": "reference",
               "target": "25-ising-transfer/transfer",
-              "application": "使用前文逐键权重的构造：相邻指标求和变成矩阵乘法，闭环取迹；λ± 直接沿用该 2×2 矩阵的特征根。"
+              "application": "使用前文逐键权重的构造：相邻指标求和变成矩阵乘法，闭环取迹；λ± 直接沿用该 2×2 矩阵的特征根。",
+              "recall": {
+                "result": "逐键权重装入同一个转移矩阵；闭环配分函数就是其幂的迹。",
+                "equation": "T_{ss^\\prime}=e^{\\beta[Jss^\\prime+h(s+s^\\prime)/2]},\\quad Z_L=\\operatorname{Tr}T^L=\\lambda_+^L+\\lambda_-^L"
+              }
             }
           ]
         }
@@ -3819,7 +4055,7 @@
                   "target": "25-ising-transfer/transfer",
                   "result": "无限链 lnZ/L 趋于 lnλ+。",
                   "conditions": "先取 L→∞，有限环则保留两个本征值。",
-                  "equation": ""
+                  "equation": "Z_L=\\lambda_+^L+\\lambda_-^L,\\quad\\lim_{L\\to\\infty}L^{-1}\\ln Z_L=\\ln\\lambda_+"
                 }
               ]
             }
@@ -3852,7 +4088,7 @@
                   "target": "25-ising-transfer/transfer",
                   "result": "闭环配分函数是转移矩阵幂的迹。",
                   "conditions": "h=0，插入自旋矩阵时沿用同一基底与边界。",
-                  "equation": ""
+                  "equation": "Z_L=\\operatorname{Tr}T^L=\\lambda_+^L+\\lambda_-^L,\\quad T_{ss^\\prime}=e^{\\beta[Jss^\\prime+h(s+s^\\prime)/2]}"
                 }
               ]
             }
@@ -3879,7 +4115,11 @@
               "primary": false,
               "mode": "reference",
               "target": "25-ising-transfer/transfer",
-              "application": "以小环全枚举作为独立核对，和已经求出的 Tr(Tᴸ) 比较；这一步检验实现，不重新定义另一套配分函数。"
+              "application": "以小环全枚举作为独立核对，和已经求出的 Tr(Tᴸ) 比较；这一步检验实现，不重新定义另一套配分函数。",
+              "recall": {
+                "result": "有限环验收保留两个本征值的贡献，不使用无限链截断。",
+                "equation": "Z_L=\\operatorname{Tr}T^L=\\lambda_+^L+\\lambda_-^L"
+              }
             }
           ]
         }
@@ -3905,7 +4145,11 @@
               "primary": false,
               "mode": "reference",
               "target": "25-ising-transfer/thermo",
-              "application": "令 βJ=1，直接代入已得 u/J=−tanhβJ 与 C/(LkB)=(βJ)²sech²βJ。"
+              "application": "令 βJ=1，直接代入已得 u/J=−tanhβJ 与 C/(LkB)=(βJ)²sech²βJ。",
+              "recall": {
+                "result": "零场无限链的能量与每点热容只依赖 βJ。",
+                "equation": "u=-J\\tanh(\\beta J),\\quad C/(Lk_B)=(\\beta J)^2\\operatorname{sech}^2(\\beta J)"
+              }
             },
             {
               "key": "correlation",
@@ -3913,7 +4157,11 @@
               "primary": false,
               "mode": "reference",
               "target": "25-ising-transfer/correlation",
-              "application": "在相同 βJ 下使用前文 ξ=−1/ln tanhβJ；长度仍以格点计，不把热容峰当相变。"
+              "application": "在相同 βJ 下使用前文 ξ=−1/ln tanhβJ；长度仍以格点计，不把热容峰当相变。",
+              "recall": {
+                "result": "零场铁磁无限链的关联长度以格点为单位。",
+                "equation": "\\xi=-1/\\ln[\\tanh(\\beta J)]\\quad(J>0,\\ T>0)"
+              }
             }
           ]
         }
@@ -3943,8 +4191,8 @@
                 {
                   "target": "02-quantum/mixing",
                   "result": "两 Pauli 分量的二态谱由系数平方和决定。",
-                  "conditions": "本节应先由实际 JW 费米 Hamiltonian 计算这两个系数，并保留宇称边界。",
-                  "equation": ""
+                  "conditions": "本节应先由实际 JW 费米 Hamiltonian 计算这两个系数，并保留宇称边界；在通式中取 E₂=−E₁。",
+                  "equation": "E_\\pm=\\frac{E_1+E_2}{2}\\pm\\sqrt{[(E_1-E_2)/2]^2+|v|^2}"
                 }
               ]
             }
@@ -3999,7 +4247,11 @@
               "primary": false,
               "mode": "reference",
               "target": "26-transverse-ising/spectrum",
-              "application": "用前文已算出的 JW 正常项 2J(g−cosk) 和配对项 2Jsink 组成 Nambu 块，直接代入二态谱。"
+              "application": "用前文已算出的 JW 正常项 2J(g−cosk) 和配对项 2Jsink 组成 Nambu 块，直接代入二态谱。",
+              "recall": {
+                "result": "JW 变换后的两个 Pauli 系数及其正激发能如下，g=h/J。",
+                "equation": "\\mathcal H(k)=2J[(g-\\cos k)\\tau_z+\\sin k\\,\\tau_y],\\quad \\epsilon_k=2J\\sqrt{1+g^2-2g\\cos k}"
+              }
             }
           ]
         }
@@ -4048,7 +4300,11 @@
               "primary": false,
               "mode": "reference",
               "target": "26-transverse-ising/spectrum",
-              "application": "以二进制自旋矩阵实现同一个模型，再和已得有限 JW 能量核对；周期偶链必须使用正确的宇称网格。"
+              "application": "以二进制自旋矩阵实现同一个模型，再和已得有限 JW 能量核对；周期偶链必须使用正确的宇称网格。",
+              "recall": {
+                "result": "周期偶链偶宇称基态须使用反周期 AP 网格，不能任取整数波矢。",
+                "equation": "E_{0,\\rm even}=-\\tfrac12\\sum_{k\\in{\\rm AP}}\\epsilon_k,\\quad \\epsilon_k=2J\\sqrt{1+g^2-2g\\cos k},\\quad k_{\\rm AP}=(2n+1)\\pi/L"
+              }
             }
           ]
         }
@@ -4073,7 +4329,11 @@
               "primary": false,
               "mode": "reference",
               "target": "26-transverse-ising/spectrum",
-              "application": "分别代入 h=0 或 J=0 的可解极限，核对 −JL、−hL 与单翻转 2h；不把有限宇称双态劈裂当体隙。"
+              "application": "分别代入 h=0 或 J=0 的可解极限，核对 −JL、−hL 与单翻转 2h；不把有限宇称双态劈裂当体隙。",
+              "recall": {
+                "result": "用同一准粒子谱核对零横场和零交换极限；后者宜先将 g 消去。",
+                "equation": "\\epsilon_k=2\\sqrt{J^2+h^2-2Jh\\cos k},\\quad E_{0,\\rm even}=-\\tfrac12\\sum_{k\\in{\\rm AP}}\\epsilon_k"
+              }
             }
           ]
         }
@@ -4104,7 +4364,7 @@
                   "target": "15-magnetism/moments",
                   "result": "正号 Heisenberg 交换中 singlet 低于 triplet。",
                   "conditions": "这里补总自旋平方的算符推理，S=σ/2，ℏ=1。",
-                  "equation": ""
+                  "equation": "E_s=-3J/4,\\quad E_t=J/4\\qquad(H=J\\mathbf S_1\\cdot\\mathbf S_2,\\ J>0)"
                 }
               ]
             }
@@ -4133,7 +4393,11 @@
               "primary": false,
               "mode": "reference",
               "target": "27-spin-chains/twospins",
-              "application": "沿用前文总自旋平方的恒等式，代入 Stot=0、1 与 Si²=3/4，直接读取 singlet、triplet 能量。"
+              "application": "沿用前文总自旋平方的恒等式，代入 Stot=0、1 与 Si²=3/4，直接读取 singlet、triplet 能量。",
+              "recall": {
+                "result": "两只自旋 1/2、ℏ=1 时，总自旋平方直接确定 Heisenberg 能量。",
+                "equation": "\\mathbf S_1\\cdot\\mathbf S_2=\\tfrac12[S_{\\rm tot}(S_{\\rm tot}+1)-3/2],\\quad E_s=-3J/4,\\quad E_t=J/4"
+              }
             }
           ]
         }
@@ -4163,14 +4427,14 @@
                 {
                   "target": "26-transverse-ising/jw",
                   "result": "JW 字符串使近邻自旋交换映成费米项。",
-                  "conditions": "本章占据约定改为 n=Sz+1/2，须重新算跃迁、配对系数，不能照搬上一章系数。",
-                  "equation": ""
+                  "conditions": "下式保留上一章 τᶻ=1−2n 的约定；本章改为 n=Sz+1/2，须重新算跃迁、配对系数，不能照搬上一章系数。",
+                  "equation": "c_j=P_{<j}\\tau_j^+,\\quad P_{<j}=\\prod_{\\ell<j}(1-2n_\\ell),\\quad\\tau_j^x\\tau_{j+1}^x=(c_j^\\dagger-c_j)(c_{j+1}^\\dagger+c_{j+1})"
                 },
                 {
                   "target": "02-quantum/mixing",
                   "result": "二次 Nambu 块可直接使用二态谱通式。",
                   "conditions": "只对 XX/XY 的二次模型适用；XXZ 的密度相互作用不能这样处理。",
-                  "equation": ""
+                  "equation": "E_\\pm=\\frac{E_1+E_2}{2}\\pm\\sqrt{[(E_1-E_2)/2]^2+|v|^2}"
                 }
               ]
             }
@@ -4199,7 +4463,11 @@
               "primary": false,
               "mode": "reference",
               "target": "27-spin-chains/free",
-              "application": "这里保留 XX 的跃迁 J/2，新增 XY 各向异性配对 Jγ/2；将两项 Fourier 系数代入已有 Nambu 二态谱。"
+              "application": "这里保留 XX 的跃迁 J/2，新增 XY 各向异性配对 Jγ/2；将两项 Fourier 系数代入已有 Nambu 二态谱。",
+              "recall": {
+                "result": "XY 模型的正常与奇配对系数组成 Nambu 谱；此处不含 XXZ 密度相互作用。",
+                "equation": "\\xi_k=J\\cos k-h,\\quad \\epsilon_k=\\sqrt{\\xi_k^2+(J\\gamma\\sin k)^2}"
+              }
             }
           ]
         }
@@ -4272,7 +4540,11 @@
               "primary": false,
               "mode": "reference",
               "target": "27-spin-chains/twospins",
-              "application": "把产品态的对角期望 −J/4 与已求出的 singlet −3J/4 比较；差额来自 J/2 横向交换的相干叠加。"
+              "application": "把产品态的对角期望 −J/4 与已求出的 singlet −3J/4 比较；差额来自 J/2 横向交换的相干叠加。",
+              "recall": {
+                "result": "产品态只取得对角能量；相干单重态还得到横向交换降能。",
+                "equation": "H_{S^z=0}=J\\begin{pmatrix}-1/4&1/2\\\\1/2&-1/4\\end{pmatrix},\\quad \\langle\\uparrow\\downarrow|H|\\uparrow\\downarrow\\rangle=-J/4,\\quad E_s=-3J/4"
+              }
             }
           ]
         }
@@ -4301,7 +4573,7 @@
                   "target": "20-topology/ssh",
                   "result": "SSH 两轨道键连接和手征对称性已建立。",
                   "conditions": "固定从 A₁ 到 BN 的切口；本节只需解开放边界的零能方程。",
-                  "equation": ""
+                  "equation": "H(k)=\\begin{pmatrix}0&t_1+t_2e^{-ika}\\\\t_1+t_2e^{ika}&0\\end{pmatrix},\\quad\\sigma_zH\\sigma_z=-H"
                 },
                 {
                   "target": "24-projects/sshscan",
@@ -4336,7 +4608,11 @@
               "primary": false,
               "mode": "reference",
               "target": "28-ssh-boundaries/zero",
-              "application": "直接沿用前文零能 B 子格方程得到的递推 ψA,j+1=−(t₁/t₂)ψA,j，再把幂律包络写成指数。"
+              "application": "直接沿用前文零能 B 子格方程得到的递推 ψA,j+1=−(t₁/t₂)ψA,j，再把幂律包络写成指数。",
+              "recall": {
+                "result": "左端零模的相邻幅度比与指数局域长度来自同一递推。",
+                "equation": "\\psi_{A,j+1}=-r\\psi_{A,j},\\quad r=t_1/t_2,\\quad \\xi_{\\rm edge}=1/\\ln|t_2/t_1|\\quad(|r|<1)"
+              }
             }
           ]
         }
@@ -4420,7 +4696,11 @@
               "primary": false,
               "mode": "reference",
               "target": "28-ssh-boundaries/zero",
-              "application": "将算例 t₁/t₂ 代入幅度比与 ξ；概率衰减率是幅度比的模平方，不能把两者当成同一个指数。"
+              "application": "将算例 t₁/t₂ 代入幅度比与 ξ；概率衰减率是幅度比的模平方，不能把两者当成同一个指数。",
+              "recall": {
+                "result": "ξedge 以晶胞计；幅度每步乘 −r，概率每步乘 |r|²。",
+                "equation": "\\frac{\\psi_{A,j+1}}{\\psi_{A,j}}=-r,\\quad \\frac{|\\psi_{A,j+1}|^2}{|\\psi_{A,j}|^2}=|r|^2,\\quad r=t_1/t_2,\\quad \\xi_{\\rm edge}=1/\\ln(1/|r|)"
+              }
             }
           ]
         }
@@ -4451,13 +4731,13 @@
                   "target": "13-second-quantization/fock",
                   "result": "两个费米产生算符交换带负号。",
                   "conditions": "无自旋配对矩阵因此只保留反对称部分。",
-                  "equation": ""
+                  "equation": "c_i^\\dagger c_j^\\dagger=-c_j^\\dagger c_i^\\dagger,\\quad \\{c_i,c_j^\\dagger\\}=\\delta_{ij}"
                 },
                 {
                   "target": "27-spin-chains/free",
                   "result": "奇配对项和正常项的二次 Nambu 谱已知求法。",
-                  "conditions": "先计算本模型 ξk 与配对幅度，再代入；不要直接沿用 XY 的 J、h、γ。",
-                  "equation": ""
+                  "conditions": "下式重列 XY 谱；本节先计算 ξk=−μ−2tcosk 与奇配对幅度 2Δsink，再代入相同的平方和结构。",
+                  "equation": "\\epsilon_k=\\sqrt{(J\\cos k-h)^2+(J\\gamma\\sin k)^2}"
                 }
               ]
             }
@@ -4487,7 +4767,11 @@
               "primary": false,
               "mode": "reference",
               "target": "29-kitaev-chain/bdg",
-              "application": "沿用已定义的 Nambu 次序和 Dᵀ=−D，直接装配四个块；1/2 与负空穴块来自前文的反对易重排。"
+              "application": "沿用已定义的 Nambu 次序和 Dᵀ=−D，直接装配四个块；1/2 与负空穴块来自前文的反对易重排。",
+              "recall": {
+                "result": "粒子在前、空穴在后的 Nambu 次序中，反对称配对矩阵确定四个块。",
+                "equation": "D^T=-D,\\quad \\mathcal H_{\\rm BdG}=\\begin{pmatrix}h&D\\\\-D^*&-h^T\\end{pmatrix},\\quad H=\\tfrac12\\Psi^\\dagger\\mathcal H_{\\rm BdG}\\Psi+\\tfrac12\\operatorname{Tr}h"
+              }
             }
           ]
         }
@@ -4562,7 +4846,11 @@
               "primary": false,
               "mode": "reference",
               "target": "29-kitaev-chain/majorana",
-              "application": "代入 μ=0、|Δ|=t，使用前文实际展开的 Majorana 键项判断哪两个端分量未配对；标签随配对符号互换。"
+              "application": "代入 μ=0、|Δ|=t，使用前文实际展开的 Majorana 键项判断哪两个端分量未配对；标签随配对符号互换。",
+              "recall": {
+                "result": "沿用正文配对符号时，μ=0、Δ=t 的未配对端分量为 b₁ 与 aL。",
+                "equation": "H=\\frac i2\\sum_j[-\\mu a_jb_j+(t-\\Delta)b_ja_{j+1}-(t+\\Delta)a_jb_{j+1}],\\quad f_{\\rm edge}=(b_1+ia_L)/2\\quad(\\mu=0,\\ \\Delta=t)"
+              }
             }
           ]
         }
@@ -4593,7 +4881,7 @@
                   "target": "02-quantum/mixing",
                   "result": "厄米二态矩阵可直接用通式对角化。",
                   "conditions": "先构造 singlet 块，再代入 E₁=0、E₂=U、v=−2t。",
-                  "equation": ""
+                  "equation": "E_\\pm=\\frac{E_1+E_2}{2}\\pm\\sqrt{[(E_1-E_2)/2]^2+|v|^2}"
                 },
                 {
                   "target": "14-interactions/exchange",
@@ -4628,7 +4916,11 @@
               "primary": false,
               "mode": "reference",
               "target": "30-hubbard-chain/dimer",
-              "application": "把本例 singlet 块的 0、U、−2t 代入已得二态本征值，取低根；triplet 为零，所以交换劈裂为 −E₀。"
+              "application": "把本例 singlet 块的 0、U、−2t 代入已得二态本征值，取低根；triplet 为零，所以交换劈裂为 −E₀。",
+              "recall": {
+                "result": "半填充二聚体的单重态块及低能根，直接决定相对三重态的交换劈裂。",
+                "equation": "H_s=\\begin{pmatrix}0&-2t\\\\-2t&U\\end{pmatrix},\\quad E_0=\\frac{U-\\sqrt{U^2+16t^2}}2,\\quad J_{\\rm eff}=-E_0"
+              }
             }
           ]
         }
@@ -4703,7 +4995,11 @@
               "primary": false,
               "mode": "reference",
               "target": "30-hubbard-chain/charge",
-              "application": "沿用有序产生算符定义的 Fock 基底。每跨过一个已占据轨道带一个负号，依次执行湮灭与产生即可。"
+              "application": "沿用有序产生算符定义的 Fock 基底。每跨过一个已占据轨道带一个负号，依次执行湮灭与产生即可。",
+              "recall": {
+                "result": "固定轨道顺序后，跨过的已占据轨道数决定费米符号。",
+                "equation": "c_j|n\\rangle=(-1)^{\\sum_{i<j}n_i}n_j|n_1,\\ldots,0_j,\\ldots\\rangle"
+              }
             }
           ]
         }
@@ -4728,7 +5024,11 @@
               "primary": false,
               "mode": "reference",
               "target": "30-hubbard-chain/dimer",
-              "application": "将给定 U/t 代入精确二聚体劈裂，再与前文 4t²/U 的强耦合首项比较；相对误差按精确值归一。"
+              "application": "将给定 U/t 代入精确二聚体劈裂，再与前文 4t²/U 的强耦合首项比较；相对误差按精确值归一。",
+              "recall": {
+                "result": "精确二聚体劈裂与强耦合首项应在相同 t、U 下比较。",
+                "equation": "J_{\\rm eff}=\\frac{\\sqrt{U^2+16t^2}-U}2,\\quad J_{\\rm ex}\\simeq4t^2/U\\quad(U\\gg t)"
+              }
             }
           ]
         }
@@ -4759,13 +5059,13 @@
                   "target": "10-tight-binding/projection",
                   "result": "一对反向最近邻跃迁在 Fourier 后给 −2tcoska。",
                   "conditions": "二维需分别累计 x、y 键和新增对角键，不能重复计数。",
-                  "equation": ""
+                  "equation": "E(k)=\\varepsilon_0-t(e^{ika}+e^{-ika})=\\varepsilon_0-2t\\cos ka"
                 },
                 {
                   "target": "10-tight-binding/mass",
                   "result": "速度与质量来自已知能量的一、二阶导数。",
                   "conditions": "只在相应极值附近解释常有效质量。",
-                  "equation": ""
+                  "equation": "v_i=\\hbar^{-1}\\partial_{k_i}E,\\quad(m^{*-1})_{ij}=\\hbar^{-2}\\partial_{k_i}\\partial_{k_j}E"
                 }
               ]
             }
@@ -4794,7 +5094,11 @@
               "primary": false,
               "mode": "reference",
               "target": "31-square-lattice/band",
-              "application": "对前文二维色散按 kx、ky 求一阶导得到速度；费米线再由给定填充确定的 μ 截取。"
+              "application": "对前文二维色散按 kx、ky 求一阶导得到速度；费米线再由给定填充确定的 μ 截取。",
+              "recall": {
+                "result": "先固定二维色散，再按相应动量分量求导定义群速度。",
+                "equation": "E(\\mathbf k)=-2t(\\cos k_xa+\\cos k_ya)-4t^\\prime\\cos k_xa\\cos k_ya,\\quad v_i=\\hbar^{-1}\\partial_{k_i}E"
+              }
             }
           ]
         }
@@ -4847,7 +5151,11 @@
               "primary": false,
               "mode": "reference",
               "target": "31-square-lattice/band",
-              "application": "把四条新增对角键的相位乘积相加得到 −4t′coskxacoskya；再检查原来的 k→k+Q 反号关系是否保留。"
+              "application": "把四条新增对角键的相位乘积相加得到 −4t′coskxacoskya；再检查原来的 k→k+Q 反号关系是否保留。",
+              "recall": {
+                "result": "最近邻与对角跃迁合成此色散；只有 t′=0 时才有下列反号关系。",
+                "equation": "E(\\mathbf k)=-2t(\\cos k_xa+\\cos k_ya)-4t^\\prime\\cos k_xa\\cos k_ya,\\quad E(\\mathbf k+\\mathbf Q)=-E(\\mathbf k)\\quad(t^\\prime=0)"
+              }
             }
           ]
         }
@@ -4896,7 +5204,11 @@
               "primary": false,
               "mode": "reference",
               "target": "31-square-lattice/band",
-              "application": "将 Γ 点余弦展开到二阶，直接和已知抛物带的 ℏ²q²/(2m*) 比系数；t′ 不为零时曲率须重算。"
+              "application": "将 Γ 点余弦展开到二阶，直接和已知抛物带的 ℏ²q²/(2m*) 比系数；t′ 不为零时曲率须重算。",
+              "recall": {
+                "result": "Γ 点附近以二阶系数与抛物带匹配；所列质量限于 t′=0。",
+                "equation": "E(\\mathbf q)\\simeq-4t+ta^2(q_x^2+q_y^2),\\quad m_\\Gamma^*=\\hbar^2/(2ta^2)\\quad(t^\\prime=0)"
+              }
             }
           ]
         }
@@ -4927,13 +5239,13 @@
                   "target": "10-tight-binding/projection",
                   "result": "多轨道单粒子模型在每个 k 留下胞内矩阵。",
                   "conditions": "蜂窝采用两子格及三条实际键，基底位置相位须一致。",
-                  "equation": ""
+                  "equation": "H_{\\alpha\\beta}(k)=\\sum_R h_{0\\alpha,R\\beta}e^{ikR},\\quad\\det[H(k)-E_n(k)I]=0"
                 },
                 {
                   "target": "02-quantum/mixing",
                   "result": "二态谱通式可以直接用于 ±M 对角的矩阵。",
-                  "conditions": "必须先从三条键算出 f(k)，再代入 v=−tf。",
-                  "equation": ""
+                  "conditions": "必须先从三条键算出 f(k)，再代入 E₁=M、E₂=−M、v=−tf。",
+                  "equation": "E_\\pm=\\frac{E_1+E_2}{2}\\pm\\sqrt{[(E_1-E_2)/2]^2+|v|^2}"
                 }
               ]
             }
@@ -4963,7 +5275,11 @@
               "primary": false,
               "mode": "reference",
               "target": "32-honeycomb-graphene/bonds",
-              "application": "先沿用三条实际键的相位和 f(k)，再把 ±M 与 −tf 代入二态谱；几何键长 aCC 不换成 Bravais 周期。"
+              "application": "先沿用三条实际键的相位和 f(k)，再把 ±M 与 −tf 代入二态谱；几何键长 aCC 不换成 Bravais 周期。",
+              "recall": {
+                "result": "三条实际键决定 f；亚格点势 ±M 与非对角跃迁共同确定能谱。",
+                "equation": "f(\\mathbf k)=\\sum_{j=1}^3e^{i\\mathbf k\\cdot\\boldsymbol\\delta_j},\\quad H=\\begin{pmatrix}M&-tf\\\\-tf^*&-M\\end{pmatrix},\\quad E_\\pm=\\pm\\sqrt{M^2+t^2|f|^2}"
+              }
             }
           ]
         }
@@ -5045,7 +5361,11 @@
               "primary": false,
               "mode": "reference",
               "target": "32-honeycomb-graphene/bonds",
-              "application": "这里使用前文 fcell=e⁻ⁱᵏ·δ¹f 的酉换基关系。能谱不变，但跨 BZ 边界的波函数必须保持同一规范。"
+              "application": "这里使用前文 fcell=e⁻ⁱᵏ·δ¹f 的酉换基关系。能谱不变，但跨 BZ 边界的波函数必须保持同一规范。",
+              "recall": {
+                "result": "胞内位置相位移入基底是酉变换，改写矩阵但保留本征能量。",
+                "equation": "f_{\\rm cell}=e^{-i\\mathbf k\\cdot\\boldsymbol\\delta_1}f,\\quad H_{\\rm cell}=U^\\dagger(\\mathbf k)H_{\\rm bond}U(\\mathbf k)"
+              }
             }
           ]
         }
@@ -5070,7 +5390,11 @@
               "primary": false,
               "mode": "reference",
               "target": "32-honeycomb-graphene/dirac",
-              "application": "把算例 t 与键长 aCC 代入已经由 K 点一阶展开求得的 vF=3taCC/(2ℏ)，只在锥顶附近解释该速度。"
+              "application": "把算例 t 与键长 aCC 代入已经由 K 点一阶展开求得的 vF=3taCC/(2ℏ)，只在锥顶附近解释该速度。",
+              "recall": {
+                "result": "以碳碳键长 aCC 定义的 Dirac 速度来自 K 点的一阶能量斜率。",
+                "equation": "v_F=3ta_{\\rm CC}/(2\\hbar),\\quad E_\\pm(K+q)\\simeq\\pm\\sqrt{M^2+\\hbar^2v_F^2q^2}"
+              }
             }
           ]
         }
@@ -5188,7 +5512,11 @@
               "primary": false,
               "mode": "reference",
               "target": "33-ising-monte-carlo/statistics",
-              "application": "沿用前文关于有限 |m| 背景、自相关和方差热容的判断；读图时同时比较系统尺寸和统计误差。"
+              "application": "沿用前文关于有限 |m| 背景、自相关和方差热容的判断；读图时同时比较系统尺寸和统计误差。",
+              "recall": {
+                "result": "系统格点数 Ns 与保存样本数 N 不同；有限磁化背景和采样误差要分别核对。",
+                "equation": "\\begin{gathered}\\frac{C_V}{N_sk_B}=\\frac{N_s(\\langle e^2\\rangle-\\langle e\\rangle^2)}{(k_BT)^2},\\qquad \\langle m^2\\rangle_{T\\to\\infty}=L^{-2}\\\\[0.5em]\\operatorname{Var}(\\bar O)\\simeq\\frac{2\\tau_{\\rm int}}N\\operatorname{Var}(O)\\end{gathered}"
+              }
             }
           ]
         }
@@ -5213,7 +5541,11 @@
               "primary": false,
               "mode": "reference",
               "target": "33-ising-monte-carlo/metropolis",
-              "application": "小系统按相同键规则全枚举，核对局域 ΔE 与平衡平均；详细平衡成立还须配合遍历性及足够平衡化。"
+              "application": "小系统按相同键规则全枚举，核对局域 ΔE 与平衡平均；详细平衡成立还须配合遍历性及足够平衡化。",
+              "recall": {
+                "result": "单翻转只改动相邻键；对称提议下正反转移比须等于 Boltzmann 权重比。",
+                "equation": "\\Delta E=2s_j\\left(J\\sum_{\\ell\\in{\\rm nn}(j)}s_\\ell+h\\right),\\quad \\frac{P(s\\to s^\\prime)}{P(s^\\prime\\to s)}=e^{-\\beta\\Delta E}"
+              }
             }
           ]
         }
@@ -5238,7 +5570,11 @@
               "primary": false,
               "mode": "reference",
               "target": "33-ising-monte-carlo/statistics",
-              "application": "将序列长度与观测量的 τint 代入 Neff=N/(2τint)，不把每次保存的样本都算成独立观测。"
+              "application": "将序列长度与观测量的 τint 代入 Neff=N/(2τint)，不把每次保存的样本都算成独立观测。",
+              "recall": {
+                "result": "有效独立样本数由观测量自己的积分自相关时间决定。",
+                "equation": "\\tau_{\\rm int}=\\tfrac12+\\sum_{t\\ge1}\\rho_O(t),\\quad N_{\\rm eff}=N/(2\\tau_{\\rm int})"
+              }
             }
           ]
         }
@@ -5269,7 +5605,7 @@
                   "target": "21-low-dimensional/phasefluctuation",
                   "result": "连续相位刚度模型已用于计算长波关联。",
                   "conditions": "本节从离散余弦模型给出该形式的来源，而非重新证明 Gaussian 积分。",
-                  "equation": ""
+                  "equation": "F=\\frac{\\rho_s}{2}\\int d^2r(\\nabla\\theta)^2,\\quad\\langle\\theta_q\\theta_{-q}\\rangle=\\frac{k_BT}{\\rho_s q^2}"
                 }
               ]
             }
@@ -5298,7 +5634,11 @@
               "primary": false,
               "mode": "reference",
               "target": "34-xy-bkt/gradient",
-              "application": "把每条有向键的相位差 wrap 后环加；未折回差分和为零，所以折回和只能是 2π 的整数倍。"
+              "application": "把每条有向键的相位差 wrap 后环加；未折回差分和为零，所以折回和只能是 2π 的整数倍。",
+              "recall": {
+                "result": "有向格元边上的相位差先折回到主值区间，再求环和定义整数绕数。",
+                "equation": "q_p=\\frac1{2\\pi}\\sum_{(ij)\\in\\partial p}\\operatorname{wrap}(\\theta_j-\\theta_i)\\in\\mathbb Z"
+              }
             }
           ]
         }
@@ -5386,7 +5726,7 @@
                   "target": "21-low-dimensional/vortex",
                   "result": "能熵竞争给出 ρs(Tc⁻)=2kBTc/π 的机制。",
                   "conditions": "这里增加涡旋偶极屏蔽的 RG 依据，使用长程重整化刚度。",
-                  "equation": ""
+                  "equation": "F_v=E_{\\rm core}+(\\pi\\rho_s-2k_BT)\\ln(L/a),\\quad\\rho_s(T_c^-)=2k_BT_c/\\pi"
                 }
               ]
             }
@@ -5413,7 +5753,11 @@
               "primary": false,
               "mode": "reference",
               "target": "34-xy-bkt/gradient",
-              "application": "在给定构型逐格元使用同一绕数定义，并核对边界总涡量；它描述构型，不替代平衡涡旋密度。"
+              "application": "在给定构型逐格元使用同一绕数定义，并核对边界总涡量；它描述构型，不替代平衡涡旋密度。",
+              "recall": {
+                "result": "每个格元使用同一有向绕数定义；连续远场对应整圈相位 2πq。",
+                "equation": "q_p=\\frac1{2\\pi}\\sum_{(ij)\\in\\partial p}\\operatorname{wrap}(\\theta_j-\\theta_i),\\quad \\oint\\nabla\\theta\\cdot d\\mathbf l=2\\pi q"
+              }
             }
           ]
         }
@@ -5445,7 +5789,7 @@
                   "target": "20-topology/berry",
                   "result": "两带下带的曲率通式及 Chern 面积分已推得。",
                   "conditions": "下带有隙，保持 A=i⟨u|∂u⟩ 的符号；本节只需算当前 d 的导数。",
-                  "equation": "\\Omega_-=\\mathbf d\\cdot(\\partial_x\\mathbf d\\times\\partial_y\\mathbf d)/(2|\\mathbf d|^3)"
+                  "equation": "\\Omega_-=\\frac{\\mathbf d\\cdot(\\partial_x\\mathbf d\\times\\partial_y\\mathbf d)}{2|\\mathbf d|^3},\\quad C=\\frac1{2\\pi}\\int_{\\rm BZ}\\Omega_-\\,d^2k"
                 }
               ]
             }
@@ -5461,7 +5805,11 @@
               "primary": false,
               "mode": "reference",
               "target": "35-chern-models/curvature",
-              "application": "把四个 Dirac 点的质量与手征符号代入前文逐锥积分的结果；只有质量不为零的有隙区间才能给分段整数。"
+              "application": "把四个 Dirac 点的质量与手征符号代入前文逐锥积分的结果；只有质量不为零的有隙区间才能给分段整数。",
+              "recall": {
+                "result": "四个锥的质量与手征符号决定 QWZ 整数；只在所有质量非零时使用。",
+                "equation": "\\{m_i\\}=(m+2,m,m,m-2),\\quad \\{\\chi_i\\}=(1,-1,-1,1),\\quad C=\\tfrac12[\\operatorname{sgn}(m+2)-2\\operatorname{sgn}m+\\operatorname{sgn}(m-2)]"
+              }
             }
           ]
         }
@@ -5492,8 +5840,8 @@
                 {
                   "target": "20-topology/berry",
                   "result": "本征向量相位改变使 A→A−∇χ，闭环相位规范不变。",
-                  "conditions": "离散算法必须另检查非零内积和网格分辨率。",
-                  "equation": ""
+                  "conditions": "离散算法必须另检查非零内积和网格分辨率；保持本书 A=i⟨u|∇u⟩ 的约定。",
+                  "equation": "|u^\\prime\\rangle=e^{i\\chi}|u\\rangle,\\quad\\mathbf A^\\prime=\\mathbf A-\\nabla\\chi,\\quad C=\\frac1{2\\pi}\\int_{\\rm BZ}\\Omega_{xy}\\,d^2k"
                 }
               ]
             }
@@ -5521,7 +5869,11 @@
               "primary": false,
               "mode": "reference",
               "target": "35-chern-models/curvature",
-              "application": "这里直接使用已得下带解析曲率核对离散积分的符号；随机本征相位测试另检验规范不变性。"
+              "application": "这里直接使用已得下带解析曲率核对离散积分的符号；随机本征相位测试另检验规范不变性。",
+              "recall": {
+                "result": "本书 Berry 约定下的 QWZ 下带曲率可直接核对离散积分。",
+                "equation": "\\Omega_-=\\frac{\\cos k_x+\\cos k_y+m\\cos k_x\\cos k_y}{2[\\sin^2k_x+\\sin^2k_y+(m+\\cos k_x+\\cos k_y)^2]^{3/2}}"
+              }
             }
           ]
         },
@@ -5538,8 +5890,8 @@
                 {
                   "target": "35-chern-models/curvature",
                   "result": "QWZ 的有隙体相、闭隙点与两带系数已经确定。",
-                  "conditions": "本节在相同跃迁约定下做 y 开边界，并另外采用局部 Dirac 近似解释质量变号界面。",
-                  "equation": ""
+                  "conditions": "本节在相同跃迁约定下做 y 开边界，并另外采用局部 Dirac 近似解释质量变号界面；k 以晶格常数的倒数为单位，m=−2、0、2 时闭隙。",
+                  "equation": "\\mathbf d=(\\sin k_x,\\sin k_y,m+\\cos k_x+\\cos k_y),\\quad C=\\begin{cases}1&-2<m<0,\\\\-1&0<m<2,\\\\0&|m|>2.\\end{cases}"
                 }
               ]
             }
@@ -5599,7 +5951,11 @@
               "primary": false,
               "mode": "reference",
               "target": "35-chern-models/links",
-              "application": "沿用前文关于主值通量折回的条件检查网格；得到接近整数的数值并不单独说明已解析曲率集中区域。"
+              "application": "沿用前文关于主值通量折回的条件检查网格；得到接近整数的数值并不单独说明已解析曲率集中区域。",
+              "recall": {
+                "result": "FHS 主值通量求和有固定负号；每格通量分辨条件也须检查。",
+                "equation": "C_{\\rm FHS}=-\\frac1{2\\pi}\\sum_k\\operatorname{Arg}W(k),\\quad |\\Phi_{\\rm plaquette}|<\\pi"
+              }
             }
           ]
         }
@@ -5624,7 +5980,11 @@
               "primary": false,
               "mode": "reference",
               "target": "35-chern-models/curvature",
-              "application": "将给定 m 代入已得 QWZ 分段相图，再检查是否落在闭隙点；数值网格结果只在有隙区与其比较。"
+              "application": "将给定 m 代入已得 QWZ 分段相图，再检查是否落在闭隙点；数值网格结果只在有隙区与其比较。",
+              "recall": {
+                "result": "有隙区的 QWZ 相图如下；m=−2、0、2 处闭隙，不赋予该单带整数。",
+                "equation": "C=\\begin{cases}1&-2<m<0,\\\\-1&0<m<2,\\\\0&|m|>2.\\end{cases}"
+              }
             }
           ]
         }

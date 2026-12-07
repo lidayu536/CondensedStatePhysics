@@ -23,7 +23,7 @@
 
 正文通常为含 HTML/LaTeX 的 Python 原始字符串。同步维护模型假设、符号、推导、算例、三道练习及解答、自测与参考资料。章节用 `simulations=[案例 key, …]` 关联真实图像，避免硬编码结果路径。
 
-每个正文小节和算例必须在 `derivations/` 用 `bind()` 连接到具体单元；每个新式子先说明定义/模型假设、前文输入或当前运算。前文结论通过 `derivations/reuse.py` 记录精确目标、适用条件和代入，不重证；同一单元再次出现只写当地应用并回链。卡片直接插入对应公式组/结论后的正文，特殊位置用 `derivations/placement.py` 指定，不集中到章后。定义、公设、近似和数学定理应明示身份。速查目标在 `derivations/reference.py`。构建器同步推导索引、整本书和含位置、输入、引用模式的 `docs/formula-origins.json`，不能只改生成物。
+每个正文小节和算例必须在 `derivations/` 用 `bind()` 连接到具体单元；每个新式子先说明定义/模型假设、前文输入或当前运算。前文结论通过 `derivations/reuse.py` 记录精确目标、必填公式、适用条件和代入；同一单元再次出现由 `derivations/recall.py` 重列本处所用的主要公式，再写当前应用并回链。读者不必翻页找被引用的式子，原证明也无需重新展开。卡片直接插入对应公式组/结论后的正文，特殊位置用 `derivations/placement.py` 指定，不集中到章后。定义、公设、近似和数学定理应明示身份。速查目标在 `derivations/reference.py`。构建器同步推导索引、整本书和含位置、输入、引用模式与重列公式的 `docs/formula-origins.json`，不能只改生成物。
 
 从根目录执行 `npm run build`、`npm run check`。新增章节还需维护导入顺序、稳定 slug、阶段、先修关系、路线及检查中的章节数量。保留已有 slug，避免破坏书签和本机进度。
 

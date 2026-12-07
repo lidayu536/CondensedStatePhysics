@@ -19,19 +19,21 @@ from course.common import CHAPTERS,REFERENCES
 from course.derivations import DERIVATIONS,BINDINGS
 from course.derivations.reference import REFERENCE_TARGETS
 from course.derivations.reuse import PRIOR_RESULTS,APPLICATIONS
+from course.derivations.recall import APPLICATION_RESULTS
 from course.derivations.details import DETAILS,GUIDES
 from course.supplements import FORMULAS
-from tools.derivations import origin_inventory,DISPLAY
+from tools.derivations import origin_inventory,DISPLAY,equation_block
 
 class InlinePositions(HTMLParser):
     def __init__(self):
         super().__init__();self.sections=[];self.cards=[];self.metrics=[];self.current=None
+        self.recall_depth=0;self.recall=None;self.in_tex=False;self.tex=''
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=='section':self.sections.append(a.get('id'))
         if tag=='details' and a.get('class')=='derivation-card':
             self.cards.append((self.sections[-1] if self.sections else None,a))
-            self.current=dict(steps=0,sources=[],inputs=[],calculations=0,outlines=0)
+            self.current=dict(steps=0,sources=[],inputs=[],calculations=0,outlines=0,recalls=[])
             self.metrics.append(self.current)
         if self.current is not None:
             if 'derivation-step' in a.get('class','').split():self.current['steps']+=1
@@ -39,7 +41,19 @@ class InlinePositions(HTMLParser):
             if a.get('data-prior-result'):self.current['inputs'].append(a['data-prior-result'])
             if a.get('class')=='calculation-line':self.current['calculations']+=1
             if a.get('class')=='derivation-outline':self.current['outlines']+=1
+            if tag=='div' and self.recall_depth:self.recall_depth+=1
+            if a.get('class')=='derivation-recalled':
+                self.recall=[];self.current['recalls'].append(self.recall);self.recall_depth=1
+            if self.recall is not None and tag=='annotation' and a.get('encoding')=='application/x-tex':
+                self.in_tex=True;self.tex=''
+    def handle_data(self,data):
+        if self.in_tex:self.tex+=data
     def handle_endtag(self,tag):
+        if tag=='annotation' and self.in_tex:
+            self.recall.append(self.tex);self.in_tex=False
+        if tag=='div' and self.recall_depth:
+            self.recall_depth-=1
+            if not self.recall_depth:self.recall=None
         if tag=='section':self.sections.pop()
         if tag=='details':self.current=None
 
@@ -61,15 +75,21 @@ def provenance(inventory):
                     assert item['mode']=='reference' and owner in order,owner
                     assert item['target']=='/'.join(owner)
                     assert item['application']==APPLICATIONS[application] and len(item['application'])>=25
+                    assert item['recall']==APPLICATION_RESULTS[application]
     assert applications==set(APPLICATIONS),('unused application',set(APPLICATIONS)-applications)
+    assert applications==set(APPLICATION_RESULTS),('missing/unused recalled result',applications^set(APPLICATION_RESULTS))
+    for owner,recap in APPLICATION_RESULTS.items():
+        assert set(recap)=={'result','equation'} and all(recap.values()),owner
+        assert not any(ord(x)<32 for x in recap['equation']),(owner,'control character')
     assert set(PRIOR_RESULTS)<=set(order)
     for owner,inputs in PRIOR_RESULTS.items():
         assert inputs and len({p['target'] for p in inputs})==len(inputs),owner
         for p in inputs:
             target=tuple(p['target'].split('/'))
             assert target in order and order[target]<order[owner],('invalid/forward premise',owner,target)
-            assert p['result'] and p['conditions'],(owner,'unexplained input',target)
-    print(f'PASS: {references} compact local applications and {sum(map(len,PRIOR_RESULTS.values()))} explicit earlier-result inputs; all proof prerequisites precede their use, with conditions and no circular premise chains.')
+            assert p['result'] and p['conditions'] and p['equation'],(owner,'input formula must be restated',target)
+            assert not any(ord(x)<32 for x in p['equation']),(owner,'control character')
+    print(f'PASS: {references} local applications and {sum(map(len,PRIOR_RESULTS.values()))} earlier-result inputs restate their actual formulas beside their use; all proof prerequisites precede their use, with conditions and no circular premise chains.')
 
 def coverage():
     slugs={c['slug'] for c in CHAPTERS}
@@ -119,13 +139,15 @@ def coverage():
                 assert metrics['inputs']==[p['target'] for p in item['inputs']]
                 assert metrics['outlines']==1
                 assert metrics['calculations']==sum(len(st.get('lines',[])) for st in ds[item['key']]['steps'])
+                assert metrics['recalls']==[DISPLAY.findall(equation_block(p['equation'],split_relations=True)) for p in item['inputs']],(slug,item['anchor'],'missing/wrong prior formula')
                 for i in range(metrics['steps']):assert f'id="{item["anchor"]}-step-{i+1}"' in text
                 assert not metrics['sources']
             else:
                 target=f'#derive-{item["key"]}'
                 assert attrs['data-derivation-target']==target
-                assert metrics==dict(steps=0,sources=[target],inputs=[],calculations=0,outlines=0)
+                assert metrics==dict(steps=0,sources=[target],inputs=[],calculations=0,outlines=0,recalls=[DISPLAY.findall(equation_block(item['recall']['equation'],split_relations=True))]),(slug,item['anchor'],'missing/wrong local formula')
                 assert escape(item['application']) in text
+                assert escape(item['recall']['result']) in text
         assert text.count('data-derivation-primary="true"')==len(ds)
         for key in ds:
             assert f'id="derive-{key}"' in text
@@ -143,6 +165,8 @@ def coverage():
     assert book.count('class="derivation-outline"')==units
     assert book.count('class="calculation-line"')==inventory['calculation_lines']
     assert book.count('class="derivation-reading"')==inventory['reading_guides']
+    recalled_count=instances-units+sum(map(len,PRIOR_RESULTS.values()))
+    assert book.count('class="derivation-recalled"')==recalled_count
     assert 'class="derivation-gallery"' not in book
     for slug,ds in DERIVATIONS.items():
         for key in ds:assert f'id="{slug}-derive-{key}"' in book
