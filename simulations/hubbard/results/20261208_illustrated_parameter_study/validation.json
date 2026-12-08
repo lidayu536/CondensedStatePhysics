@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "exact_ground_energy_error": 3.885780586188048e-15,
+  "exact_exchange_splitting_error": 3.885780586188048e-15,
+  "exact_double_occupancy_error": 2.220446049250313e-16,
+  "finite_difference_hellmann_feynman_error": 0.000279159221769798,
+  "fock_dimension": 6
+}

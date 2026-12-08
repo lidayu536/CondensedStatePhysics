@@ -1,0 +1,10 @@
+{
+  "t2": 1.0,
+  "ratios": [0.5, 0.7, 0.9],
+  "cells": [6, 10, 14, 18, 22, 26, 30],
+  "density_cells": 24,
+  "density_ratio": 0.6,
+  "density_states": 2,
+  "resolution_floor": 1e-12,
+  "check_tolerance": 1e-9
+}

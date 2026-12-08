@@ -21,6 +21,9 @@ python -m http.server 8000 --bind 127.0.0.1
 - **逐行细算与阅读路线**：40 个核心单元增加 135 行“操作依据—中间式—含义”，39 个单元配学习目标与符号表；全部完整推导都有步骤导航。长推导中的前后按钮保持可用，路线链接可同步逐步状态；手机、打印和无脚本阅读保留中间计算。编辑入口见 [details/README.md](course/derivations/details/README.md)。
 - **108 道练习与 108 道选择题，共 216 份详解**：每章三道单选题，覆盖概念、计算和适用条件辨析；新增 72 道四选一题，逐项解释每个选项。各题独立作答和重做，解答重列公式、条件、计算与检查，并链接正文推导和共用交互图解。整本、全文搜索、打印与无脚本阅读同步保留。
 - **14 个可复现数值实例、15 组默认教学图像**：PNG 与 SVG、31 个原始数据表、参数、固定种子与科学检查记录。入口为 **models.html**。
+- **36 幅正文示意图**：每章一幅，帮助辨认晶格与边界、量子态、散射、对称性及物理过程；放在相关正文与推导旁，支持隐藏辅助提示、自主读图和矢量放大。编辑入口见 [visuals/README.md](course/visuals/README.md)。
+- **4 幅参考教材原图**：取自 OpenStax 的态密度、能级成带、空穴运动与 Meissner 示意，按 CC BY-NC-SA 4.0 用于非商业学习；原图英文配中文解读、符号映射和条件说明。原书章节/图号、资源版本、裁切框及文件摘要见 [来源与许可](assets/references/openstax_up3/README.md)，[图像目录](models.html#textbook-gallery) 提供正文入口。后续优先选用许可清楚的教材原图。
+- **6 项新增参数研究、7 组仿真图**：SSH 端态与尺寸、Anderson 无序和 IPR、横场 Ising 有限谱隙、Hubbard 交换与双占据、蜂窝质量开隙、QWZ 相图与 Berry 曲率。每项在图旁增加可折叠的参考线/判据推导，重列用到的已有结论；保留 11 张原始表、有效配置与独立验证。[图像目录](models.html#study-gallery) 与相应章节、整本书同步。
 - **14 项参数探究任务**：每个数值模型对应一项，包含预测、命令、数据列与检查。另有 **explore.html 参数探索教程**及已运行的 SSH 链长完整算例，整本阅读版同步收录。
 - **36 组章节交互图解**：每章自测旁调参数、观察曲线、比较数值表并记录预测。默认 SVG 和读数构建时生成，关闭脚本仍可读，整本打印同步收录。
 - **6 个基础交互实验**：紧束缚能带、单原子链声子、费米分布、Landau 自由能、SSH 色散与绕行、有限链衍射。
@@ -53,6 +56,7 @@ course/assessments/    按章节组织的 216 道详细解答及选项分析
 course/assessments/choices/  分阶段维护的 72 道补充选择题、选项与解析
 course/derivations/    按阶段组织的推导、前提、定理条件及正文绑定
 course/derivations/details/  分阶段维护的目标、符号与逐行中间计算
+course/visuals/        按阶段组织的 36 幅 SVG 示意图源码与正文位置
 tools/build.py         生成全部 HTML 和搜索索引
 tools/render-math.cjs  构建时排版数学公式、复制本地字体
 assets/style.css       响应式排版、主题与打印样式
@@ -60,6 +64,9 @@ assets/models.js       六个基础演示的纯数学函数
 assets/teaching/       36 组章节图解的模型、排版、交互与说明
 assets/derivations/    推导卡片、逐步阅读、直达展开与打印样式
 assets/assessments/    选择题题组、独立题卡与手机/打印排版
+assets/visuals/        示意图、参数研究卡片与提示交互的样式和脚本
+assets/illustrations/ 每章独立子目录的生成 SVG
+assets/references/    按教材组织的原图、裁切、署名与许可清单
 assets/app.js          导航、搜索、进度、测验与 SVG 图
 assets/vendor/katex/   随附排版样式、字体与第三方许可证
 chapters/              生成的 36 个章节页面
@@ -74,8 +81,10 @@ simulations/           模型、绘图、验证、环境与运行清单
 simulations/<model>/   每个模型的定义、运行、验证与 README
 simulations/<model>/results/  模型按日期归档的图像、数据与有效配置
 simulations/common/    多模型共用算法与输出约定
+simulations/studies.py 六项额外参数研究的运行、归档与验证入口
 docs/README.md         文件归属与维护入口
 docs/formula-origins.json  生成的正文公式、所属小节与推导入口清单
+docs/visual-index.json  生成的示意图、正文位置与参数研究输出清单
 test-results/          本地检查截图与临时诊断
 resources.html         原始参考资料和范围说明
 book.html              整本连续阅读，可打印为 PDF
@@ -107,6 +116,8 @@ npm run build
 从 [参数探索教程](explore.html) 跟做 SSH 链长算例，再完成模型章节的探究任务。维护这些命令后运行 `npm run build` 和 `npm run check:explorations`；后者需要科学计算依赖，检查教程命令的全部配置点与 SSH 已归档数据，不自动执行新的扫描。
 
 只运行一个模型可用 `python simulations/run.py --model ssh`；已有 `--case ssh_open` 写法继续可用。详细参数、模型约定、随机种子、Monte Carlo 误差与计算限制见 [simulations/README.md](simulations/README.md)。常规 HTML 构建与快速检查仍只使用 Python 标准库，不会自动重新运行仿真。
+
+新增参数图用 `python simulations/studies.py --model ssh` 单独重跑，或用 `--model all` 重跑六项。用 `--config` 提供 JSON 参数覆盖；新结果另建日期归档，不覆盖旧目录。`npm run check:studies` 独立核对已保存的数据。各研究的 `study.py`、`studies/` 参数与 `results/` 输出均在对应模型内，详见模型 README。
 
 ## 检查
 

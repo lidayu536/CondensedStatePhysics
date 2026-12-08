@@ -32,6 +32,20 @@ simulations/
 
 结果始终放在所属模型 `results/` 内，归档名为 `YYYYMMDD[_HHMMSS]_english_content_label`。仿真根目录不混放不同模型的图像和数据。
 
+## 参数图研究
+
+在原有默认案例之外，`studies.py` 统一运行六项补充研究，`study_catalog.json` 记录实际图像及插入章节的位置；网页构建只读它。SSH、Anderson、TFIM、Hubbard、蜂窝、QWZ 各有自己的 `study.py`、`studies/` 配置目录，以及 `results/20261208_illustrated_parameter_study/` 归档。共七组新增 PNG/SVG 图，含各图数据和独立验证。
+
+```powershell
+python simulations/studies.py --model all
+python simulations/studies.py --model ssh
+python simulations/studies.py --validate-only
+```
+
+具体配置文件名以各模型 README 为准；也可把自己的部分 JSON 交给 `--config`，未覆盖字段取该研究默认值，未知字段拒绝。物理参数、扫描点、尺寸、采样/种子、网格与求解器容差均在对应研究配置中；模型所用的算符约定仍由模型定义确定。
+
+运行会创建新日期目录，已有归档名拒绝覆盖；`--run-name YYYYMMDD_english_label` 可以指定新名。每项保留完整有效配置、配置摘要、软件版本、输出清单、指标和验证结果。新运行更新补充研究索引，不改十四例默认索引 `catalog.json`。复现已保存结果时，`--config` 指向该归档的 `effective_config.json`。图像读图说明与有限尺寸、采样及闭隙限制一起放在正文，入口见 [参数图目录](../models.html#study-gallery)。
+
 ## 运行
 
 需要 Python 3.11+；本次使用 Python 3.11.5。以下命令从仓库根目录运行：

@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "singular_value_energy_error": 1.124100812432971e-15,
+  "density_normalization_error": 1.1102230246251565e-16,
+  "finite_vs_geometric_density_error": 1.9858609201506283e-10
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "phase_diagram_error": 2.220446049250313e-16,
+  "excluded_gap_closings": 9,
+  "continuous_curvature_integrals": {
+    "-1.0": 0.9999999999999999,
+    "1.0": -1.0
+  },
+  "random_phase_flux_error": 8.881784197001252e-16
+}

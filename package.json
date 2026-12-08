@@ -1,17 +1,19 @@
 {
   "name": "condensed-state-physics-primer",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
   "description": "可离线阅读的中文凝聚态物理理论入门教程",
   "scripts": {
     "build": "python tools/build.py && node tools/render-teaching.cjs && node tools/render-math.cjs",
-    "check": "python tools/check.py && python tools/check_derivations.py && node tools/model-check.cjs && node tools/teaching-check.cjs",
+    "check": "python tools/check.py && python tools/check_derivations.py && python tools/check_visuals.py && node tools/model-check.cjs && node tools/teaching-check.cjs",
     "simulate": "python simulations/run.py",
     "check:simulations": "python simulations/validate.py",
     "check:parameters": "python simulations/check_parameters.py",
-    "test:browser": "node tools/browser-check.cjs && node tools/derivation-browser-check.cjs",
+    "test:browser": "node tools/browser-check.cjs && node tools/derivation-browser-check.cjs && node tools/visual-browser-check.cjs",
     "serve": "python -m http.server 8000 --bind 127.0.0.1",
-    "check:explorations": "python tools/check_explorations.py"
+    "check:explorations": "python tools/check_explorations.py",
+    "simulate:studies": "python simulations/studies.py",
+    "check:studies": "python simulations/studies.py --validate-only"
   },
   "devDependencies": {
     "katex": "0.19.1",

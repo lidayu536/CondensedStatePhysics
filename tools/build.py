@@ -19,6 +19,8 @@ from tools.assessments import quiz_bank
 from course.derivations import DERIVATIONS,BINDINGS
 from course.derivations.reference import REFERENCE_TARGETS
 from tools.derivations import InlineDerivations,controls,index_page,origin_inventory
+from tools.visuals import illustrated_text,section_studies,reference_figures,textbook_gallery,gallery as visual_gallery,inventory as visual_inventory
+from course.visuals import write_all as write_schematics
 
 esc = html.escape
 TOTAL=len(CHAPTERS)
@@ -108,7 +110,8 @@ def layout(title, description, body, root='', current=''):
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="search-head"><label id="search-title" for="search-input">搜索章节、概念与公式</label><button id="search-close" class="icon-button" aria-label="关闭搜索">×</button></div><input id="search-input" type="search" placeholder="试试：费米面、声子、Hubbard…" autocomplete="off"><p class="search-hint">支持中文与常用英文术语，按 Esc 关闭</p><div id="search-results" aria-live="polite"></div></dialog><noscript><p class="noscript">JavaScript 已关闭。正文、公式、目录与练习解答仍可阅读；搜索、交互图和学习记录需要启用 JavaScript。</p></noscript></body></html>'''
 
     teaching_assets=f'<link rel="stylesheet" href="{root}assets/teaching/style.css"><script src="{root}assets/teaching/models.js" defer></script><script src="{root}assets/teaching/render.js" defer></script><script src="{root}assets/teaching/controller.js" defer></script>'
-    return page.replace('</head>',teaching_assets+f'<link rel="stylesheet" href="{root}assets/assessments/style.css"></head>')
+    visual_assets=f'<link rel="stylesheet" href="{root}assets/visuals/style.css"><script src="{root}assets/visuals/controller.js" defer></script>'
+    return page.replace('</head>',teaching_assets+visual_assets+f'<link rel="stylesheet" href="{root}assets/assessments/style.css"></head>')
 
 def chapter_body(c, number, book=False):
     slug=c['slug']
@@ -116,7 +119,13 @@ def chapter_body(c, number, book=False):
     solutions=SOLUTIONS[slug]
     bindings=BINDINGS[slug]
     inline=InlineDerivations(slug,prefix,'' if book else '../')
-    sections=''.join(f'<section id="{prefix}section-{i}"><h2>{esc(t)}</h2>{inline.explain(text,bindings["sections"][i],i)}</section>' for i,(t,text) in enumerate(c['sections']))
+    sections=[]
+    root='' if book else '../'
+    for i,(title,text) in enumerate(c['sections']):
+        explained=inline.explain(text,bindings['sections'][i],i)
+        illustrated=illustrated_text(slug,i,explained,prefix,root)
+        sections.append(f'<section id="{prefix}section-{i}"><h2>{esc(title)}</h2>{illustrated}{reference_figures(slug,i,prefix,root)}{section_studies(slug,i,prefix,root)}</section>')
+    sections=''.join(sections)
     derivations=controls(prefix,'' if book else '../')
     example=inline.explain(c['example'][1],bindings['example'],'example')
     goals=''.join(f'<li>{esc(g)}</li>' for g in c['goals'])
@@ -183,8 +192,17 @@ def write(path,text):
 
 def build():
     assert len(CHAPTERS)==36
+    write_schematics(ROOT)
+    visuals=visual_inventory()
     pages=[('index.html','课程首页',home()),('roadmap.html','学习路线',roadmap()),('reference.html','概念与公式速查',reference()),('resources.html','延伸阅读',resources()),('labs.html','交互实验',labs()),('models.html','经典模型与数值仿真',models_page()),('explore.html','参数探索与逐模型任务',explore_page()),('derivations.html','公式与结论的推导索引',index_page())]
     for name,title,body in pages:
+        if name=='models.html':
+            body=body.replace('<section id="reproducibility">',textbook_gallery()+visual_gallery()+'<section id="reproducibility">')
+            body=body.replace('<a href="#numerical-gallery">浏览仿真图像</a>','<a href="#textbook-gallery">参考教材原图</a><a href="#numerical-gallery">默认模型图</a><a href="#study-gallery">参数依赖图</a><a href="#schematic-gallery">全章示意图</a>')
+        if name=='resources.html':
+            body=body.replace('正文、算例、习题与手工绘制的示意图为本项目内容；没有搬运参考讲义全文或原图。','正文、算例、习题与自绘示意图为本项目内容。另从 OpenStax 开放教材选取四幅原图，图旁保留书名、章节、图号、许可与裁切说明；可从<a href="models.html#textbook-gallery">教材原图目录</a>逐图查阅。所用 OpenStax 图片及其裁切版本按 CC BY-NC-SA 4.0 非商用、署名、相同方式共享；详细记录见<a href="assets/references/openstax_up3/README.md">原图与许可说明</a>。')
+        if name=='index.html':
+            body=body.replace('<section id="curriculum">',f'<section class="visual-overview"><h2>在图中辨认结构，在数据中检查预测</h2><p><a href="models.html#schematic-gallery">{visuals["schematic_count"]} 幅正文示意图</a>帮助看清自由度、边界和物理过程；<a href="models.html#study-gallery">{visuals["study_count"]} 项参数研究、{visuals["study_figure_groups"]} 组新增仿真图</a>配合参数与原始数据，展示模型怎样回应变化。</p></section><section id="curriculum">')
         write(name,layout(title,'面向初学者的中文凝聚态物理理论教程：由浅入深，配合推导、例题和交互实验。',body,current=name[:-5]))
     for i,c in enumerate(CHAPTERS):
         toc=''.join(f'<a href="#section-{j}">{t}</a>' for j,(t,_) in enumerate(c['sections']))
@@ -195,6 +213,7 @@ def build():
         body=f'<div class="reading-layout"><article class="lesson">{chapter_body(c,i)}<div class="lesson-completion"><button class="button mark-complete" data-slug="{c["slug"]}" aria-pressed="false">标记已学</button><span class="muted">进度保存在本机浏览器</span></div>{navigation}</article><aside class="page-toc" aria-label="本章目录"><p>本章内容</p>{toc}<a href="#derivations">正文推导的展开与收起</a><a href="#example">算例</a>{numerical_toc}<a href="#exercises">章末练习</a><a href="#selftest">自测与交互图解</a><button class="text-button print-page" type="button">打印 / 保存 PDF</button></aside></div>'
         write(Path('chapters')/(c['slug']+'.html'),layout(c['title'],c['intro'],body,'../',c['slug']))
     book=f'<div class="page-wrap narrow book"><header><p class="eyebrow">THE COMPLETE PRIMER</p><h1>凝聚态物理理论入门</h1><p class="lead">{TOTAL} 章与参数探索附录连续阅读版，含 {sum(map(len,DERIVATIONS.values()))} 个推导单元、{WORKED_ANSWERS} 道详细解答（含 {QUIZZES} 道选择题）、36 组自测图解与 14 项逐模型探究。打印时自动展开习题提示、详细解答、图解与任务命令，建议选择 A4 并关闭浏览器页眉页脚。</p><button class="button print-page" type="button">打印 / 保存整本 PDF</button></header>'+''.join('<article class="book-chapter">'+chapter_body(c,i,True)+'</article>' for i,c in enumerate(CHAPTERS))+'<article class="book-chapter">'+exploration_content(book=True)+'</article></div>'
+    book=book.replace('36 组自测图解与 14 项逐模型探究。',f'36 组自测图解、{visuals["textbook_figure_count"]} 幅教材原图、{visuals["schematic_count"]} 幅正文示意图、{visuals["study_figure_groups"]} 组新增参数依赖图与 14 项逐模型探究。')
     write('book.html',layout('整本连续阅读',f'凝聚态物理入门全部 {TOTAL} 章，适合打印与连续阅读。',book,current='book'))
     index=[dict(title=c['title'],number=f'{i:02}',url=f'chapters/{c["slug"]}.html',excerpt=c['intro'],text=plain(chapter_body(c,i))+' '+' '.join(en for term,en,text,s in GLOSSARY if s==c['slug'])) for i,c in enumerate(CHAPTERS)]
     index.extend(dict(title=t,number='',url=n,excerpt=d,text=d) for n,t,d in [('reference.html','概念与公式速查','术语 中英文 符号 常数 公式'),('models.html','经典模型与数值仿真','Ising XXZ Kitaev Hubbard graphene Haldane QWZ SSH Monte Carlo 图像 数据'),('labs.html','六个交互实验','tight binding phonon fermi landau SSH diffraction 声子 衍射'),('roadmap.html','12 周学习路线','学习计划 先修 入门'),('resources.html','延伸阅读','参考文献 开放讲义 MIT Tong')])
@@ -202,6 +221,8 @@ def build():
     index.append(dict(title='公式与结论的推导索引',number='',url='derivations.html',excerpt='前提、中间式、近似、定理条件与适用范围。',text=plain(index_page())))
     write('assets/search-index.js','window.COURSE_SEARCH = '+json.dumps(index,ensure_ascii=False).replace('</','<\\/')+';\n')
     write('docs/formula-origins.json',json.dumps(origin_inventory(),ensure_ascii=False,indent=2)+'\n')
+    write('docs/visual-index.json',json.dumps(visuals,ensure_ascii=False,indent=2)+'\n')
+    print(f'Illustrated lessons: {visuals["schematic_count"]} schematics, {visuals["study_count"]} archived parameter studies and {visuals["study_figure_groups"]} new numerical figure groups.')
     print(f'Generated {len(CHAPTERS)} chapters, 9 companion pages, {len(GLOSSARY)} glossary terms, {EXERCISES} exercises, {len(INVESTIGATIONS)} parameter investigations, {QUIZZES} detailed quizzes, {EXERCISES} worked exercise answers and {sum(map(len,DERIVATIONS.values()))} derivation units.')
 
 if __name__=='__main__':

@@ -62,3 +62,18 @@ python simulations/validate.py --model ssh
 ## 尺寸依赖实例
 
 [configs/README.md](configs/README.md) 提供固定 t1/t2=0.6、扫描晶胞数的配置与命令。
+
+## 独立教学参数研究（2026-12-08）
+
+新增 [study.py](study.py) 与 [studies/README.md](studies/README.md)，用于本次补充教学图；它们复用本目录的 `model.py`，与上方默认案例配置和结果分开。
+
+本次实际运行保存在 [results/20261208_illustrated_parameter_study/](results/20261208_illustrated_parameter_study/)。其中包含 PNG/SVG、原始与汇总 CSV、`effective_config.json`、`run_manifest.json` 和独立 `validation.json`。网页只读 [../study_catalog.json](../study_catalog.json)，普通构建不会重算。
+
+从仓库根目录执行：
+
+```powershell
+python simulations/studies.py --model ssh --validate-only
+python simulations/studies.py --model ssh --config simulations/ssh/results/20261208_illustrated_parameter_study/effective_config.json --run-name 20261208_replay_parameter_study
+```
+
+重放必须使用新归档名；入口拒绝覆盖已有目录。`--config` 也接受只包含要修改字段的部分 JSON，未知参数、类型错误与非有限数在写入前拒绝。教学参数研究的最新索引与 14 个默认案例索引独立；同一模型的新研究只更新前者。

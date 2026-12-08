@@ -10,6 +10,9 @@
 | `teaching/` | 36 组章节自测图解的纯模型、SVG、滑块、数据表与打印；[说明](teaching/README.md) |
 | `derivations/` | 推导入口、逐步推演、卡片、索引与打印；[说明](derivations/README.md) |
 | `assessments/` | 选择题题组、独立题卡与手机/打印布局 | [说明](assessments/README.md) |
+| `visuals/` | 正文示意图与参数研究的排版、提示开关、打印 | [说明](visuals/README.md) |
+| `illustrations/` | 36 章各自目录内的生成 SVG，图形源码在 course/visuals/ | [说明](illustrations/README.md) |
+| `references/` | 优先选用的教材原图，按来源保存裁切、署名、许可与摘要 | [说明](references/README.md) |
 | `search-index.js` | 全文搜索 | 由课程源码生成 |
 | `favicon.svg` | 网站图标 | 手工维护 |
 | `vendor/` | 第三方样式、字体、许可证 | [vendor/README.md](vendor/README.md) |

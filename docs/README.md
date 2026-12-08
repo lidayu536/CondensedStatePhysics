@@ -14,6 +14,10 @@
 | 补充符号、运算中间行与易错点 | [details/README.md](../course/derivations/details/README.md) |
 | 修改逐步阅读与推导卡片 | [derivations/README.md](../assets/derivations/README.md) |
 | 修改章节交互图解 | [teaching/README.md](../assets/teaching/README.md) |
+| 绘制结构、边界和过程示意 | [visuals/README.md](../course/visuals/README.md)；输出在 [illustrations/README.md](../assets/illustrations/README.md) |
+| 优先选用参考教材原图 | [references/README.md](../assets/references/README.md)；逐来源保留章节/图号、许可、资源 URL、裁切与 SHA-256 |
+| 修改正文图像卡片与辅助提示 | [visuals/README.md](../assets/visuals/README.md) |
+| 扩充实际计算的参数依赖图 | [simulations/README.md](../simulations/README.md) 的参数图研究，各模型 study.py / studies/ |
 | 查看生成的章节 | [chapters/README.md](../chapters/README.md) |
 | 调整样式或交互 | [assets/README.md](../assets/README.md) |
 | 修改构建与检查 | [tools/README.md](../tools/README.md) |
@@ -25,6 +29,7 @@
 
 - 源码：课程、样式、交互函数、模型定义、绘图与验证。优先修改源码。
 - 可阅读生成物：HTML、搜索索引、默认仿真结果、运行清单、索引与科学验证报告。随 Git 保存。
+- `visual-index.json`：构建时生成的 36 幅示意图的章节、小节、推导入口及六项参数研究的图像/数据/有效配置清单。来源分别为 course/visuals/ 与 simulations/study_catalog.json，不手改清单。
 - `formula-origins.json`：构建时生成的正文小节/算例、展示公式和推导锚点清单，不手工修改。`inline[].units[]` 的 `mode` 区分完整推导（`full`）与当地引用（`reference`）；前者的 `inputs` 记录前文结论、必填公式与条件，后者的 `target/application/recall` 记录首次证明、当地运用与重列公式。自测详解及中间推演在各自单元内解释，不递归重复登记。它记录来源路径，不声称机器验证了全部科学论证。
 - 同一清单的 `detailed_units/calculation_lines/reading_guides` 汇总细算单元、中间行与符号说明数量，浏览器检查据此核对整本覆盖。步骤目标使用原有推导锚点加 `-step-序号`，章内、整本和离线均可导航。
 - 缓存：node_modules/、__pycache__/、.venv/，由 Git 忽略。
@@ -40,6 +45,8 @@
 | 推导内容或公式 | 同步 course/derivations 的步骤、绑定与 reuse.py 的输入/当地应用 → 构建及快速检查；排版/逐步阅读变化再做浏览器检查 |
 | 参数探究任务与教程命令 | npm run build → npm run check:explorations；页面变化再做浏览器检查 |
 | 单个模型 | 运行与验证该模型 → 重建与快速检查 |
+| 正文示意图 | 修改 course/visuals → npm run build 与 npm run check；检查 SVG 标签边界、手机局部横移与打印 |
+| 新增参数图研究 | 运行 simulations/studies.py 的对应模型 → npm run check:studies → 构建、快速与浏览器检查；审阅实际导出图 |
 | 参数配置、扫描接口 | npm run check:parameters；检查实际配置快照与独立归档 |
 | 共用算法、输出 | 全量科学验证，重跑受影响模型，再重建与快速检查 |
 | 布局、导航、交互 | 快速检查，再运行 npm run test:browser |

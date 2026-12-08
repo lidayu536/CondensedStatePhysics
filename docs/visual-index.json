@@ -1,0 +1,652 @@
+{
+  "schematics": [
+    {
+      "chapter": "00-orientation",
+      "section": 1,
+      "key": "effective-energy-window",
+      "title": "有效理论先选能量窗",
+      "caption": "蓝色能级代表保留的低能空间，灰色能级代表被消去的高能空间。竖向距离只说明能标分离，并非特定材料的测量谱；探测能量与热能都需相对高能隙足够小。",
+      "prompt": "若温度升高到高能隙附近，图中哪一部分不能再被忽略？",
+      "derive": "scales",
+      "path": "assets/illustrations/00-orientation/effective-energy-window.svg"
+    },
+    {
+      "chapter": "01-math",
+      "section": 2,
+      "key": "fourier-phase-lattice",
+      "title": "从格点上的相位看 Fourier 模式",
+      "caption": "每个圆内箭头表示同一模式在该格点的复相位，例图每格增加 π/2。相位箭头不是位移矢量；一套允许波矢模式构成离散正交基。",
+      "prompt": "走过四个格点后相位如何变化？为什么有限周期链不能任取 k？",
+      "derive": "fourier",
+      "path": "assets/illustrations/01-math/fourier-phase-lattice.svg"
+    },
+    {
+      "chapter": "02-quantum",
+      "section": 3,
+      "key": "pauli-complete-state",
+      "title": "同一轨道和同一完整态不是一回事",
+      "caption": "左侧试图把两个相同自旋的电子放入同一个完整单粒子模，反对称态为零；右侧同一空间轨道的两个不同自旋模可各有一只电子。图仅展示统计许可，不指定它们的相互作用能量。",
+      "prompt": "右侧的双占据为何不违反 Pauli 原理？加入排斥能后，允许与容易发生有何区别？",
+      "derive": "spin",
+      "path": "assets/illustrations/02-quantum/pauli-complete-state.svg"
+    },
+    {
+      "chapter": "03-statistics",
+      "section": 2,
+      "key": "fermi-bose-occupation",
+      "title": "统计先规定每个模式能放多少粒子",
+      "caption": "横线代表不同单粒子能级，圆点代表一种可能的占据构型。Fermi 每个完整模最多一粒子，Bose 同模可有多个；热平衡的平均占据还需使用分布函数，不能把圆点数当本图计算的热平均。",
+      "prompt": "为什么 Bose 平均激发数可以大于 1，而 Fermi 单模平均占据不能？",
+      "derive": "occupation",
+      "path": "assets/illustrations/03-statistics/fermi-bose-occupation.svg"
+    },
+    {
+      "chapter": "04-crystals",
+      "section": 1,
+      "key": "lattice-and-basis",
+      "title": "布拉菲平移复制整个基元",
+      "caption": "平行四边形框出一个原胞。每个蓝色布拉菲格点附着一组蓝、红胞内位置，按同样的两个基矢平移复制，形成带基元的结构；图是二维几何示意。",
+      "prompt": "只平移红点、保留蓝点不动，还是同一种晶体的平移对称操作吗？",
+      "derive": "counting",
+      "path": "assets/illustrations/04-crystals/lattice-and-basis.svg"
+    },
+    {
+      "chapter": "05-reciprocal",
+      "section": 3,
+      "key": "reciprocal-wigner-seitz",
+      "title": "第一布里渊区是倒空间的 Wigner–Seitz 胞",
+      "caption": "蓝点是二维方形倒格子。绿色方框是原点 Γ 的最近邻垂直平分线围成的区域；右侧虚线是 Γ 与相邻 G 的等距线。这里只示意方格，其他晶格的区形状不同。",
+      "prompt": "为什么绿色边界上的 k 与 k−G 两个自由电子态恰好等能？",
+      "derive": "bragg",
+      "path": "assets/illustrations/05-reciprocal/reciprocal-wigner-seitz.svg"
+    },
+    {
+      "chapter": "06-vibrations",
+      "section": 2,
+      "key": "diatomic-relative-motion",
+      "title": "声学支与光学支首先区别在相对运动",
+      "caption": "同一行的箭头表示某一时刻的位移方向。示意取两种质量 M、2M：声学 q→0 模中同向平移，光学 q→0 模中反向且重原子的位移较小，使胞内质心不动。箭头不是传播速度。",
+      "prompt": "若只看所有原子的平均位移，为什么可能漏掉光学模式？",
+      "derive": "diatomic",
+      "path": "assets/illustrations/06-vibrations/diatomic-relative-motion.svg"
+    },
+    {
+      "chapter": "07-phonons",
+      "section": 0,
+      "key": "collective-mode-ladder",
+      "title": "声子的量子数属于正常模",
+      "caption": "左侧是一种集体振动的位移图，右侧是该模式的等间隔能级。增加一个声子是增加该模式的激发数，并非给某一个原子贴上“声子”标签。能级间距为同一模式的 ℏω。",
+      "prompt": "若换成另一波矢模式，左侧位移图和右侧能级间距分别会怎样变化？",
+      "derive": "quantize",
+      "path": "assets/illustrations/07-phonons/collective-mode-ladder.svg"
+    },
+    {
+      "chapter": "08-fermi-gas",
+      "section": 2,
+      "key": "fermi-sphere-thermal-shell",
+      "title": "低温热重排主要发生在费米面附近",
+      "caption": "图是三维费米球的一张截面。蓝色内部表示零温占据区，红环强调有限低温时发生明显占据重排的窄能窗；红环宽度未按任何实际材料参数定量缩放。",
+      "prompt": "为什么只有一小部分电子的占据改变，却仍能形成金属电流？",
+      "derive": "sommerfeld",
+      "path": "assets/illustrations/08-fermi-gas/fermi-sphere-thermal-shell.svg"
+    },
+    {
+      "chapter": "09-bloch",
+      "section": 1,
+      "key": "bragg-plane-wave-coupling",
+      "title": "Bragg 开隙来自两个分量的混合",
+      "caption": "两个框表示动量相差 G 的平面波基态，红箭头表示周期势的 Fourier 矩阵元。框内竖线仅代表周期波形，不是计算的电子密度。两裸态接近等能时，非零耦合会形成新的叠加本征态。",
+      "prompt": "若这一 Fourier 分量因结构因子为零，能否仅凭折叠能带图就断言开隙？",
+      "derive": "gap",
+      "path": "assets/illustrations/09-bloch/bragg-plane-wave-coupling.svg"
+    },
+    {
+      "chapter": "10-tight-binding",
+      "section": 0,
+      "key": "localized-orbital-hopping",
+      "title": "先选轨道，再写轨道之间的矩阵元",
+      "caption": "椭圆代表格点附近的局域轨道范围，连箭头表示最近邻跃迁矩阵元 −t。轨道形状是示意，教程模型只保留所选基底中的矩阵元；电子态可同时叠加多个轨道。",
+      "prompt": "把同样的局域轨道按 eⁱkja 加权叠加后，为什么能得到遍历整条链的 Bloch 态？",
+      "derive": "projection",
+      "path": "assets/illustrations/10-tight-binding/localized-orbital-hopping.svg"
+    },
+    {
+      "chapter": "11-semiconductors",
+      "section": 1,
+      "key": "direct-indirect-bandgap",
+      "title": "比较带边能量，也要比较带边动量",
+      "caption": "蓝色价带的最高点与红色导带的最低点在左图对齐、右图错开。曲线是概念示意，不是特定材料能带；箭头强调带边间的能量与动量差，间接跃迁一般还需声子等协助。",
+      "prompt": "一份光学吸收阈值与电输运激活能为什么未必对应同一条跃迁？",
+      "derive": "holes",
+      "path": "assets/illustrations/11-semiconductors/direct-indirect-bandgap.svg"
+    },
+    {
+      "chapter": "12-transport",
+      "section": 2,
+      "key": "scattering-and-drift",
+      "title": "路径很曲折，净电流来自小的不对称",
+      "caption": "折线示意电子在杂质等散射源之间传播，不是本教程积分出的轨迹。负电子平均漂移方向与电场相反；净漂移是占据不对称的小量，不能把每个电子的高速运动直接当电流。",
+      "prompt": "若保持载流子密度不变而散射更频繁，平均自由程与直流电导率分别怎样改变？",
+      "derive": "drude",
+      "path": "assets/illustrations/12-transport/scattering-and-drift.svg"
+    },
+    {
+      "chapter": "13-second-quantization",
+      "section": 0,
+      "key": "local-four-state-basis",
+      "title": "用占据数标记一格点的四个局域态",
+      "caption": "一个空间轨道有上、下自旋两个独立费米模，每模占据为 0 或 1。四个框列出全部局域基态。双占据是允许的 Hilbert 空间状态；它在 Hubbard 模型中是否昂贵，还取决于 U。",
+      "prompt": "若有 L 个格点且不固定粒子数，为什么总维数为 4ᴸ？",
+      "derive": "fock",
+      "path": "assets/illustrations/13-second-quantization/local-four-state-basis.svg"
+    },
+    {
+      "chapter": "14-interactions",
+      "section": 3,
+      "key": "virtual-doublon-exchange",
+      "title": "两次虚跃迁怎样交换低能自旋",
+      "caption": "下方两端是各格点单占据的低能构型，上方是一次跃迁可到达的一空一双中间构型。中间态付出能量 U，两次跃迁使低能自旋发生交换。图只列一种过程，实际系数与 singlet/triplet 的符号须按反对易关系相加。",
+      "prompt": "为什么不能只按这条图上画出的一种路径就断言交换系数恰好等于 t²/U？",
+      "derive": "exchange",
+      "path": "assets/illustrations/14-interactions/virtual-doublon-exchange.svg"
+    },
+    {
+      "chapter": "15-magnetism",
+      "section": 1,
+      "key": "ising-domain-wall",
+      "title": "磁矩存在与整条链同向是两件事",
+      "caption": "箭头代表经典变量 s=±1，左右都有局域磁矩，却由一条反向键分成两个畴。固定 H=−JΣsᵢsⱼ、J>0 时，反向键比同向键多付 2J。本图是经典构型，不能把它当量子反铁磁基态。",
+      "prompt": "若有限温度能产生许多畴壁，局部仍有磁矩为何不保证无限远关联非零？",
+      "derive": "moments",
+      "path": "assets/illustrations/15-magnetism/ising-domain-wall.svg"
+    },
+    {
+      "chapter": "16-phase-transitions",
+      "section": 2,
+      "key": "spatial-correlation-domains",
+      "title": "关联长度描述方向记忆保留多远",
+      "caption": "两排箭头只示意不同大小的相关区域，不是抽样得到的平衡自旋构型，也不能从一张图直接精确读出 ξ。真正关联长度来自相关函数的大距离行为或动量响应的宽度。",
+      "prompt": "若 χ(q) 的峰变窄，实空间的相关区域应变大还是变小？",
+      "derive": "correlation",
+      "path": "assets/illustrations/16-phase-transitions/spatial-correlation-domains.svg"
+    },
+    {
+      "chapter": "17-superconductivity",
+      "section": 0,
+      "key": "meissner-penetration",
+      "title": "磁场在表面附近衰减，深处被排斥",
+      "caption": "竖箭头表示平行于表面的磁场强度，箭头变短强调在 London 模型中的穿透衰减。箭头长度为示意，并非材料拟合；本图只讨论无涡旋半无限超导体，不能替代有限几何或混合态分析。",
+      "prompt": "理想导体的磁通冻结为什么不能直接替代这一平衡 Meissner 图像？",
+      "derive": "london",
+      "path": "assets/illustrations/17-superconductivity/meissner-penetration.svg"
+    },
+    {
+      "chapter": "18-response",
+      "section": 0,
+      "key": "retarded-causal-timeline",
+      "title": "推迟响应只出现在扰动之后",
+      "caption": "竖虚线标记施加扰动的时刻 t′，右侧阴影是允许响应的区域。曲线的振荡和衰减只用于说明时序；它不是 Kubo 公式的计算结果，也没有给定实际时间尺度。",
+      "prompt": "若把扰动改到更晚时刻，响应曲线的最早起点必须怎样移动？",
+      "derive": "kubo",
+      "path": "assets/illustrations/18-response/retarded-causal-timeline.svg"
+    },
+    {
+      "chapter": "19-disorder",
+      "section": 2,
+      "key": "time-reversed-scattering-loop",
+      "title": "散射闭合路径与它的时间反向伙伴",
+      "caption": "灰点表示散射中心；蓝、红箭头沿同一闭合路径反向行进，表示两条量子传播振幅。图用于解释弱局域化的返回干涉，不是电子被同时观测到的两条经典轨迹；破坏相干或时间反演对称会改变这一干涉。",
+      "prompt": "若磁通使两条路径积累不同相位，原来的返回增强会怎样变化？",
+      "derive": "interference",
+      "path": "assets/illustrations/19-disorder/time-reversed-scattering-loop.svg"
+    },
+    {
+      "chapter": "20-topology",
+      "section": 0,
+      "key": "berry-parameter-loop",
+      "title": "沿参数回路平行比较本征态",
+      "caption": "绿色曲线位于外部参数 R₁、R₂ 的空间，而非粒子真实运动空间。蓝色小箭头象征各点本征态的局部相位选择，不表示自旋；可观测的几何相位由闭合回路上的连续比较得到。",
+      "prompt": "把每个点的本征态各乘一个不同相位，为什么闭合回路的 Berry 相位仍有规范不变量？",
+      "derive": "berry",
+      "path": "assets/illustrations/20-topology/berry-parameter-loop.svg"
+    },
+    {
+      "chapter": "21-low-dimensional",
+      "section": 2,
+      "key": "vortex-antivortex-directions",
+      "title": "比较正、负绕数的序参量纹理",
+      "caption": "沿圆周逆时针观察平面方向，正涡旋的方向角净增 2π，反涡旋净减 2π。箭头代表相位或平面自旋方向，绝非流体速度矢量；圆周大小与核的尺度只是示意。",
+      "prompt": "为什么局部转动每根箭头一小角，通常不能把 q = 1 连续改成 q = 0？",
+      "derive": "vortex",
+      "path": "assets/illustrations/21-low-dimensional/vortex-antivortex-directions.svg"
+    },
+    {
+      "chapter": "22-numerics",
+      "section": 0,
+      "key": "conserved-sector-matrix",
+      "title": "从基态列表读出矩阵的守恒分块",
+      "caption": "四个框固定两自旋基底的次序，下面色块只表示允许非零的位置。若总 Sᶻ 守恒，|↑↓⟩、|↓↑⟩ 组成独立二维扇区；矩阵中的颜色不代表具体数值或本征能量。",
+      "prompt": "若加入单自旋 Sˣ 场，为什么只保留中间二维块一般不再正确？",
+      "derive": "matrix",
+      "path": "assets/illustrations/22-numerics/conserved-sector-matrix.svg"
+    },
+    {
+      "chapter": "23-experiments",
+      "section": 2,
+      "key": "activation-coordinate-transform",
+      "title": "用坐标变换检验激活型电阻",
+      "caption": "左图示意随温度升高而下降的激活型电阻；取对数并改用 1/T 横轴后，简单激活模型给出直线。图形是模型关系的草图，不是拟合数据；斜率对应 Δ 还是 Δ/2，必须先说明激发和电阻的模型。",
+      "prompt": "如果 ln ρ 对 1/T 只有很窄的一段近似线性，能否据此断言存在唯一恒定能隙？",
+      "derive": "activation",
+      "path": "assets/illustrations/23-experiments/activation-coordinate-transform.svg"
+    },
+    {
+      "chapter": "24-projects",
+      "section": 4,
+      "key": "controlled-ssh-length-comparison",
+      "title": "用受控比较分离长度效应与参数效应",
+      "caption": "两条开链都以胞内弱键开始和结束，并保持相同跃迁比，仅长度不同。绿色圆圈标记端点自由度，虚弧表示端态之间的有限尺寸重叠，弧的高度没有定量意义；只有在端态存在且足够局域时才可据此预期杂化随长度减小。",
+      "prompt": "比较端态劈裂时，除了链长，还必须固定哪些参数和边界约定？",
+      "derive": "sshscan",
+      "path": "assets/illustrations/24-projects/controlled-ssh-length-comparison.svg"
+    },
+    {
+      "chapter": "25-ising-transfer",
+      "section": 1,
+      "key": "ising-transfer-ring-bond",
+      "title": "转移矩阵把整条环的权重拆成相邻键",
+      "caption": "环上的箭头是经典 Ising 变量 s = ±1；绿色键只依赖两端自旋。把每个格点的场能分给左右键各一半后，所有键权重的乘积恰好恢复全系统 Boltzmann 权重。图中的自旋组态仅为示例。",
+      "prompt": "如果把每个格点的全部场能同时写入左右两条键，会在哪一步重复计数？",
+      "derive": "transfer",
+      "path": "assets/illustrations/25-ising-transfer/ising-transfer-ring-bond.svg"
+    },
+    {
+      "chapter": "26-transverse-ising",
+      "section": 0,
+      "key": "longitudinal-bond-transverse-field",
+      "title": "分清相互作用轴与横场轴",
+      "caption": "绿色键代表 −J σᶻⱼσᶻⱼ₊₁，蓝色箭头标示 σᶻ 基底中的上态，红色横向箭头代表 −h σˣ。σˣ 会混合两个 σᶻ 基态，因此实际基态通常是叠加态；图不是量子态的精确 Bloch 矢量分布。",
+      "prompt": "在 h = 0 与 J = 0 两个极限，分别用哪个轴的本征态描述基态最直接？",
+      "derive": "order",
+      "path": "assets/illustrations/26-transverse-ising/longitudinal-bond-transverse-field.svg"
+    },
+    {
+      "chapter": "27-spin-chains",
+      "section": 1,
+      "key": "transverse-spin-exchange",
+      "title": "从两自旋翻转看见非对角矩阵元",
+      "caption": "两端图分别是同一总 Sᶻ = 0 扇区的两个基态。绿色双向箭头代表 Hamiltonian 的矩阵元，不是有确定持续时间的演化；采用 S = σ/2 时，横向交换的非对角元为 J/2，纵向项再提供对角能量。",
+      "prompt": "将两个反平行基态相加或相减后，哪一种组合在反铁磁各向同性交换下能量更低？",
+      "derive": "twospins",
+      "path": "assets/illustrations/27-spin-chains/transverse-spin-exchange.svg"
+    },
+    {
+      "chapter": "28-ssh-boundaries",
+      "section": 0,
+      "key": "fixed-cell-open-cut",
+      "title": "SSH 的端点由实际切断哪条键决定",
+      "caption": "灰框固定每个晶胞的 A、B 标记。图中开链保留胞内 t₁ 弱键、胞间 t₂ 强键，并在两端切断胞间键。绿色圆圈提示强二聚化极限的未配对端点；一般参数下端态向体内指数延伸，不能只看单个端点圆圈。",
+      "prompt": "若仍保持同一套 A、B 晶胞标记，却改在弱键处切链，端点强键配对关系会怎样改变？",
+      "derive": "zero",
+      "path": "assets/illustrations/28-ssh-boundaries/fixed-cell-open-cut.svg"
+    },
+    {
+      "chapter": "29-kitaev-chain",
+      "section": 3,
+      "key": "majorana-intercell-pairing",
+      "title": "一格点的两个 Majorana 改与邻居配对",
+      "caption": "每个灰框是一个物理费米格点，上下两点为 aⱼ、bⱼ。按本教程 Hamiltonian 的符号约定，在 μ = 0、Δ = t 时绿色斜线连接 aⱼ 与 bⱼ₊₁，因而 b₁ 和 aL 未配对。两端合起来才组成一个非局域复费米自由度；图中的点不是两个独立电子。",
+      "prompt": "若加上胞内 aⱼbⱼ 配对，为什么必须重新分析边界模，而不能只按红圈数数？",
+      "derive": "majorana",
+      "path": "assets/illustrations/29-kitaev-chain/majorana-intercell-pairing.svg"
+    },
+    {
+      "chapter": "30-hubbard-chain",
+      "section": 1,
+      "key": "hubbard-dimer-singlet-mixing",
+      "title": "把超交换的虚过程写成实际的两态混合",
+      "caption": "能级线只展示两格点模型的块结构：单占据自旋单态 |S⟩ 与对称双占据态 |D₊⟩ 通过 −2t 混合，三重态因 Pauli 限制不混合。线段的纵向间距不是数值计算结果；U 远大于 t 时，低能单态的下移才可展开成超交换尺度。",
+      "prompt": "若 U 不再远大于 t，为什么使用完整的两态本征值比仅保留 4t²/U 更可靠？",
+      "derive": "dimer",
+      "path": "assets/illustrations/30-hubbard-chain/hubbard-dimer-singlet-mixing.svg"
+    },
+    {
+      "chapter": "31-square-lattice",
+      "section": 0,
+      "key": "square-neighbor-bonds",
+      "title": "实空间的每类键对应不同的动量依赖",
+      "caption": "中心格点的蓝色轴向键通向四个最近邻，红色虚线通向四个对角次近邻。每类位移与其反向成对后得到余弦项；图只规定键的几何，不为 t、t′ 的符号或大小赋值。",
+      "prompt": "为什么四条对角键的相位和可以整理成 cos kₓ cos kᵧ，而不是单个 cos kₓ？",
+      "derive": "band",
+      "path": "assets/illustrations/31-square-lattice/square-neighbor-bonds.svg"
+    },
+    {
+      "chapter": "32-honeycomb-graphene",
+      "section": 0,
+      "key": "honeycomb-basis-and-vectors",
+      "title": "蜂窝的近邻键不是 Bravais 晶格基矢",
+      "caption": "蓝点 A 与三个红点 B 构成一个近邻三叉。屏幕向上是物理正 y，因此 δ₁ 指向下方。连接两个 B 点的绿色、红色有向线分别为 a₁ = δ₂−δ₁、a₂ = δ₃−δ₁，长度为近邻距离的 √3 倍。图遵守本章位移约定，只展示局部几何。",
+      "prompt": "为什么 δ₁ 本身不能把整个蜂窝晶格平移到同一套 A 子晶格上？",
+      "derive": "bonds",
+      "path": "assets/illustrations/32-honeycomb-graphene/honeycomb-basis-and-vectors.svg"
+    },
+    {
+      "chapter": "33-ising-monte-carlo",
+      "section": 1,
+      "key": "metropolis-four-neighbor-flip",
+      "title": "单点试翻转只需计算四条受影响的键",
+      "caption": "图中只翻转中心自旋，四个邻居保持向上。在本章 −J sᵢsⱼ、h = 0 的约定下，四条键各增加 2J，因此总变化为 8J。图是一项指定局部组态的能量记账，不是 Monte Carlo 抽样得到的典型构型。",
+      "prompt": "同样的中心上自旋，如果四邻居中有两个向上、两个向下，ΔE 会变成多少？",
+      "derive": "metropolis",
+      "path": "assets/illustrations/33-ising-monte-carlo/metropolis-four-neighbor-flip.svg"
+    },
+    {
+      "chapter": "34-xy-bkt",
+      "section": 1,
+      "key": "wrapped-plaquette-winding",
+      "title": "离散涡旋计数必须先处理相位分支",
+      "caption": "蓝色箭头是四个格点的平面自旋。沿绿色逆时针回路逐边求相位差，并将每项卷回 (−π, π]，四项都为 π/2，总和 2π，故绕数为 +1。图展示一个有涡旋的局部构型，不表示热平衡出现概率或涡核精确形状。",
+      "prompt": "最后一条边从 3π/2 到 0，直接相减与先 wrap 的结果为何不同？",
+      "derive": "gradient",
+      "path": "assets/illustrations/34-xy-bkt/wrapped-plaquette-winding.svg"
+    },
+    {
+      "chapter": "35-chern-models",
+      "section": 2,
+      "key": "chern-strip-bulk-edge",
+      "title": "条带几何把体能隙与边缘传播分开",
+      "caption": "矩形内部是有隙的 Chern 绝缘体，上下边界外都是真空。若每侧只有一条净手性边缘分支，两边沿共同 x 轴的传播方向相反。箭头方向只作示例，不能据此指定 C 的符号；能谱、群速度与符号须由本章 Hamiltonian 计算。",
+      "prompt": "如果改成 y 方向也周期的环面，图中这两条物理边缘还存在吗？",
+      "derive": "edge",
+      "path": "assets/illustrations/35-chern-models/chern-strip-bulk-edge.svg"
+    }
+  ],
+  "studies": [
+    {
+      "key": "anderson_disorder_study",
+      "chapter": "19-disorder",
+      "section": 3,
+      "title": "从一条波函数到统计趋势：无序、尺寸与 IPR",
+      "method": "开放三对角 Hamiltonian 的带中心相邻能级本征态；每个尺寸独立无序样本，跨 W 使用同一基础随机构型。",
+      "reading": "均值和标准误随无序变化；下图显示同一随机构型在不同 W 下的一个带中心态。",
+      "limits": "有限尺寸和有限无序样本不用于证明热力学标度或精确提取局域长度。下图是单个样本，不能代表平均密度；误差条仅表示样本均值的标准误。",
+      "model": "anderson_1d",
+      "config_source": "simulations/anderson_1d/studies/illustrated.json",
+      "source": "simulations/anderson_1d/study.py",
+      "parameters": "t=1.0; L=[32, 64, 96]; W/t=[0.0, 0.5, 1.0, 2.0, 4.0, 6.0]; 每点 20 个样本; seed=20261208; 对数图显示下限=1e-14",
+      "effective_config": "simulations/anderson_1d/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/anderson_1d/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/anderson_1d/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/figures/anderson_disorder_ipr_size_wavefunctions.png",
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/figures/anderson_disorder_ipr_size_wavefunctions.svg"
+      ],
+      "data": [
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/data/anderson_disorder_independent_realizations_metrics.csv",
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/data/anderson_disorder_ipr_mean_standard_error_metrics.csv",
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/data/anderson_disorder_selected_state_density_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/figures/anderson_disorder_ipr_size_wavefunctions.png": "上图以误差条显示样本平均 IPR，W=0 的参照为开放链精确 3/[2(L+1)]；更大 IPR 表示更少格点参与。下图保持基础无序图案不变，只放大无序强度；不同曲线仍可能对应不同的中心能量本征态。为使对数图可读，低于图例所列 plot_density_floor 的概率在显示时截到该下限，CSV 保存未截断的原值；下限处的平台不是物理尾部。"
+      },
+      "metrics": {
+        "realizations": 360,
+        "summary_points": 18,
+        "seed": 20261208
+      }
+    },
+    {
+      "key": "graphene_mass_study",
+      "chapter": "32-honeycomb-graphene",
+      "section": 3,
+      "title": "子格质量如何把 Dirac 锥变成有隙能带",
+      "method": "在 K 点附近逐动量构建 2×2 子格 Hamiltonian 并数值对角化；另扫质量并检验谷中心的直接带隙。",
+      "reading": "上图叠加三个子格质量下的上下能带，灰虚线是无质量的线性 Dirac 近似；下图把 K 点直接带隙与质量逐一对应。",
+      "limits": "采用最近邻等向跃迁，只显示一个谷附近的动量切线。子格质量产生能隙，但两谷贡献相抵，不能仅凭该图宣称 Chern 绝缘体。线性近似只在 |q a_CC| 很小时准确。",
+      "model": "graphene",
+      "config_source": "simulations/graphene/studies/illustrated.json",
+      "source": "simulations/graphene/study.py",
+      "parameters": "t=1.0, a_CC=1.0; M/t=[0.0, 0.12, 0.35]; q a_CC={'start': -0.45, 'stop': 0.45, 'num': 201}; 方向=[1.0, 0.0]; 质量扫描={'start': -0.5, 'stop': 0.5, 'num': 51}",
+      "effective_config": "simulations/graphene/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/graphene/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/graphene/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/graphene/results/20261208_illustrated_parameter_study/figures/graphene_mass_dirac_bands_and_gap.png",
+        "simulations/graphene/results/20261208_illustrated_parameter_study/figures/graphene_mass_dirac_bands_and_gap.svg"
+      ],
+      "data": [
+        "simulations/graphene/results/20261208_illustrated_parameter_study/data/graphene_mass_dirac_band_cuts_metrics.csv",
+        "simulations/graphene/results/20261208_illustrated_parameter_study/data/graphene_mass_valley_direct_gap_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/graphene/results/20261208_illustrated_parameter_study/figures/graphene_mass_dirac_bands_and_gap.png": "点线由 2×2 子格矩阵数值对角化得到。质量从零增大时，K 点处上下带间距由零变成 2|M|；远离谷中心可看见真实晶格能带偏离线性锥。下图同时扫描正、负子格质量：普通能谱只能看到 |M|，不能决定拓扑符号。"
+      },
+      "metrics": {
+        "band_points": 603,
+        "gap_points": 51,
+        "valleys_shown": 1
+      }
+    },
+    {
+      "key": "hubbard_dimer_study",
+      "chapter": "30-hubbard-chain",
+      "section": 1,
+      "title": "从自由跃迁到超交换：二聚体的交换劈裂与双占据",
+      "method": "在全部 N=2 的六个 Fock 态中逐 U 建矩阵并对角化，跨三个 Sz 扇区；与精确二聚体和 Hellmann—Feynman 公式比较。",
+      "reading": "上图比较精确劈裂、六维数值谱与大 U 的 4t²/U 近似，下图展示相互作用抑制真实双占据。",
+      "limits": "仅为两个格点的半填充精确问题，不能据此直接决定无限链的 Mott 临界行为。双占据是两点总和，除以二才是每点值。",
+      "model": "hubbard",
+      "config_source": "simulations/hubbard/studies/illustrated.json",
+      "source": "simulations/hubbard/study.py",
+      "parameters": "L=2, N=2; 开放二聚体; t=1.0; U/t 网格={'start': 0.0, 'stop': 16.0, 'num': 65}",
+      "effective_config": "simulations/hubbard/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/hubbard/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/hubbard/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/hubbard/results/20261208_illustrated_parameter_study/figures/hubbard_dimer_exchange_double_occupancy.png",
+        "simulations/hubbard/results/20261208_illustrated_parameter_study/figures/hubbard_dimer_exchange_double_occupancy.svg"
+      ],
+      "data": [
+        "simulations/hubbard/results/20261208_illustrated_parameter_study/data/hubbard_dimer_interaction_exchange_occupancy_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/hubbard/results/20261208_illustrated_parameter_study/figures/hubbard_dimer_exchange_double_occupancy.png": "数值点来自完整固定粒子数 Fock 扇区；实线来自独立两态块公式。虚线只在图中标明的大 U 区间使用；U 不够大时，4t²/U 可明显高估交换劈裂。下图总双占据从 U=0 的 1/2 逐渐减小。"
+      },
+      "metrics": {
+        "points": 65,
+        "fixed_particle_dimension": 6,
+        "minimum_interaction_occupancy": 0.5
+      }
+    },
+    {
+      "key": "qwz_mass_grid_study",
+      "chapter": "35-chern-models",
+      "section": 2,
+      "title": "QWZ 质量扫描、网格检查与正负 Chern 曲率地图",
+      "method": "对每个质量和周期动量网格构建下能带本征态，用 FHS 链变量求 Chern 数与每个网格小方格的 Berry 通量；用连续解析曲率积分和随机规范变换独立检查。",
+      "reading": "相图在 m/t=-2,0,2 的闭隙点中断；三种网格检验离散化稳定性。两幅热图分别显示 C=+1 与 C=-1 的局部曲率分布及积分符号。",
+      "limits": "闭隙点没有分离的下能带，Chern 数不定义。FHS 整数稳定本身不是任意粗网格都可信的证明；靠近转变应增加网格，并与连续曲率或边界谱交叉检查。热图数值是小方格通量除以面积。",
+      "model": "qwz",
+      "config_source": "simulations/qwz/studies/illustrated.json",
+      "source": "simulations/qwz/study.py",
+      "parameters": "t=1.0; m/t={'start': -3.0, 'stop': 3.0, 'num': 25}; FHS 网格=[15, 31, 61]; 曲率质量=[-1.0, 1.0], N=61; 连续积分 N=151; 规范种子=20261208",
+      "effective_config": "simulations/qwz/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/qwz/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/qwz/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_mass_chern_mesh_convergence.png",
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_mass_chern_mesh_convergence.svg",
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_berry_curvature_opposite_masses.png",
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_berry_curvature_opposite_masses.svg"
+      ],
+      "data": [
+        "simulations/qwz/results/20261208_illustrated_parameter_study/data/qwz_mass_chern_grid_scan_metrics.csv",
+        "simulations/qwz/results/20261208_illustrated_parameter_study/data/qwz_berry_curvature_cell_flux_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_mass_chern_mesh_convergence.png": "质量由负扫到正时，Chern 数依次为 0、+1、-1、0。本教程下能带符号遵循已有模型约定。三种网格用不同点型叠加；在 m/t=-2、0、2 留空，并以虚线标出闭隙位置。",
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_berry_curvature_opposite_masses.png": "每个像素来自规范不变的四边形链变量通量，再除以 Δk²。m/t=-1 的曲率积分给 C=+1，m/t=+1 给 C=-1。两图共用对称色标，因此颜色强度可以直接比较；局部曲率有空间结构，Chern 数是其全 Brillouin 区积分。"
+      },
+      "metrics": {
+        "chern_points": 75,
+        "curvature_cells": 7442,
+        "heatmaps": 2,
+        "minimum_nonzero_scanned_gap": 0.5
+      }
+    },
+    {
+      "key": "ssh_size_study",
+      "chapter": "28-ssh-boundaries",
+      "section": 2,
+      "title": "把两种长度放在同一张图上：端态劈裂与空间包络",
+      "method": "对开放 SSH 实空间矩阵逐尺寸对角化；选取两条最靠近零的态并平均密度。",
+      "reading": "上图改变链长和键比，下图固定链长比较数值子空间密度与半无限链几何包络。",
+      "limits": "有限链劈裂与无限体带隙不同；空间密度平均两态以避免近简并本征基的任意性。斜率近似只在链远长于局域长度时成立。",
+      "model": "ssh",
+      "config_source": "simulations/ssh/studies/illustrated.json",
+      "source": "simulations/ssh/study.py",
+      "parameters": "t₂=1.0; t₁/t₂=[0.5, 0.7, 0.9]; N=[6, 10, 14, 18, 22, 26, 30]; 密度图 N=24, r=0.6; 最低可分辨 |E|/t₂=1e-12",
+      "effective_config": "simulations/ssh/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/ssh/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/ssh/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/ssh/results/20261208_illustrated_parameter_study/figures/ssh_chain_length_edge_splitting_density.png",
+        "simulations/ssh/results/20261208_illustrated_parameter_study/figures/ssh_chain_length_edge_splitting_density.svg"
+      ],
+      "data": [
+        "simulations/ssh/results/20261208_illustrated_parameter_study/data/ssh_chain_length_edge_splitting_metrics.csv",
+        "simulations/ssh/results/20261208_illustrated_parameter_study/data/ssh_edge_density_geometric_comparison_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/ssh/results/20261208_illustrated_parameter_study/figures/ssh_chain_length_edge_splitting_density.png": "上图的每个点来自独立有限矩阵谱，同色虚线仅表示 rᴺ 的预期斜率并以最长可分辨链数值定标，不是额外拟合。低于配置中 resolution_floor 的能级不连入指数趋势，而在下限处用倒三角表示；CSV 仍保存原值与标记。下图平均两端态的密度；两端有峰，而两条态可以各自同时占据两个端点。"
+      },
+      "metrics": {
+        "points": 21,
+        "density_normalization": 1.0,
+        "smallest_energy": 6.984917748654827e-10,
+        "unresolved_points": 0
+      }
+    },
+    {
+      "key": "tfim_field_study",
+      "chapter": "26-transverse-ising",
+      "section": 3,
+      "title": "横场逐步增强时：有限谱怎样接近量子临界图像",
+      "method": "直接建立 2ᴸ 维 Pauli 自旋矩阵并完整对角化；用偶宇称反周期 JW 网格独立核对基态能。",
+      "reading": "上图为每点基态能量，下图明确区分有限链最低两态能差与热力学准粒子体隙。",
+      "limits": "有限链最低隙可反映有序区的宇称双态隧穿，不能一律解释为体激发隙；两个小尺寸不用于拟合临界指数。J 是 Pauli 模型交换，不与 S=σ/2 链混用。",
+      "model": "tfim",
+      "config_source": "simulations/tfim/studies/illustrated.json",
+      "source": "simulations/tfim/study.py",
+      "parameters": "Pauli 模型 J=1.0; L=[6, 8]; 周期边界; g 网格={'start': 0.0, 'stop': 2.0, 'num': 25}",
+      "effective_config": "simulations/tfim/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/tfim/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/tfim/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/tfim/results/20261208_illustrated_parameter_study/figures/tfim_field_ground_energy_finite_bulk_gaps.png",
+        "simulations/tfim/results/20261208_illustrated_parameter_study/figures/tfim_field_ground_energy_finite_bulk_gaps.svg"
+      ],
+      "data": [
+        "simulations/tfim/results/20261208_illustrated_parameter_study/data/tfim_field_finite_spin_spectrum_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/tfim/results/20261208_illustrated_parameter_study/figures/tfim_field_ground_energy_finite_bulk_gaps.png": "实线点来自自旋矩阵对角化。下图虚线 2J|1−g| 是无限链准粒子参考，并非应与有限最低两态差重合的曲线；尤其在有序区，两种“隙”回答不同问题。"
+      },
+      "metrics": {
+        "points": 50,
+        "largest_hilbert_dimension": 256
+      }
+    }
+  ],
+  "textbook_figures": [
+    {
+      "key": "openstax_9_12",
+      "figure": "9.12",
+      "chapter": "08-fermi-gas",
+      "section": 1,
+      "derive": "count",
+      "title": "把态密度、占据概率与已占据态分开看",
+      "path": "assets/references/openstax_up3/figures/fig_9_12_density_of_states_occupation.png",
+      "source_url": "https://openstax.org/books/university-physics-volume-3/pages/9-4-free-electron-model-of-metals",
+      "source_section": "9.4 Free Electron Model of Metals",
+      "asset_url": "https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260604.144757/resources/57aed2556fec8f2a3efbc044af36aa578ae015e2",
+      "crop": null,
+      "changes": "Full textbook figure retained; WebP converted losslessly to PNG at decoded pixel resolution. Chinese explanation is outside the image.",
+      "reading": "按 (a)→(b)→(c) 读：先看可用态随能量的分布，再看零温占据的截断，最后看两者相乘后的已占据态分布。教材写 g(E)、F(E)，本教程对应态密度 D(E) 与费米函数 f(E)；比较系数前还须核对是否除以体积及是否计入自旋。",
+      "limits": "原图是三维自由电子、零温的概念图，曲线高度不表示本教程某个数值样本；它不适用于一维态密度，也不把占据概率与态数混为同一量。",
+      "source_sha256": "9ded5908478a2ccc4ae6decb5297f84646a43a4ded164931b29ef065671e5c04",
+      "width": 971,
+      "height": 164,
+      "file_sha256": "641d79afec512c1f5e0c4948c418eab4adeae8e9bf65439bbbe16fab6c4722fa"
+    },
+    {
+      "key": "openstax_9_15",
+      "figure": "9.15",
+      "chapter": "09-bloch",
+      "section": 1,
+      "derive": "gap",
+      "title": "从少量原子能级到许多密集能级",
+      "path": "assets/references/openstax_up3/figures/fig_9_15_atomic_levels_to_bands.png",
+      "source_url": "https://openstax.org/books/university-physics-volume-3/pages/9-5-band-theory-of-solids",
+      "source_section": "9.5 Band Theory of Solids",
+      "asset_url": "https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260604.144757/resources/3d5ae96e9db231c1e0217b436881945559ffb6c0",
+      "crop": null,
+      "changes": "Full textbook figure retained; WebP converted losslessly to PNG at decoded pixel resolution. Chinese explanation is outside the image.",
+      "reading": "横轴 r 是原子间距，纵轴 E 是能量，不能把它读成 E(k) 色散。比较 (a)、(b)、(c) 的二、四、许多原子：轨道之间发生耦合后，原来相同的局域能级分裂成更多本征能级，宏观极限下密集成带。",
+      "limits": "图用于说明能带的轨道组合图像，不给真实材料的能级数值。分裂来自 Hamiltonian 中的耦合；Pauli 原理决定这些态怎样被电子占据，不能把排斥原理本身当作耦合能级的动力学来源。",
+      "source_sha256": "84823fba413bcf30e437ca411f4ab5f238f4c80c52a77dbeaf8438d8f4ceb8fd",
+      "width": 973,
+      "height": 269,
+      "file_sha256": "8fe29608c73ece277e2cf3fe4e1a7bf98351d97379981593e9a7183ff458b924"
+    },
+    {
+      "key": "openstax_9_18",
+      "figure": "9.18",
+      "chapter": "11-semiconductors",
+      "section": 1,
+      "derive": "holes",
+      "title": "电子填补空位时，空穴向相反方向移动",
+      "path": "assets/references/openstax_up3/figures/fig_9_18_electron_hole_motion.png",
+      "source_url": "https://openstax.org/books/university-physics-volume-3/pages/9-6-semiconductors-and-doping",
+      "source_section": "9.6 Semiconductors and Doping",
+      "asset_url": "https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260604.144757/resources/85165ab0dbcfc224f3864bd3485402c611793321",
+      "crop": null,
+      "changes": "Full textbook figure retained; WebP converted losslessly to PNG at decoded pixel resolution. Chinese explanation is outside the image.",
+      "reading": "从上到下逐行追踪电子和空位。相邻电子向右填入空位后，新的空位留在电子的出发位置；因而可以用向左运动的正电荷空穴来记账。图中的正离子格点不随空位一起移动。",
+      "limits": "这是空穴概念的占据示意，不是电子在半导体中按图示路径作经典轨迹运动的仿真，也不表示空穴是脱离能带的独立基本粒子。",
+      "source_sha256": "41b949e0dda11789c3acd567bf4d375f984d64786ec3f2c08ed52fda2f25ebcb",
+      "width": 367,
+      "height": 263,
+      "file_sha256": "eb876a18fdabb8a1dfb49b808c2d5a5eb6dcfcf0198bb75b588206df1a28db89"
+    },
+    {
+      "key": "openstax_9_29a",
+      "figure": "9.29(a)",
+      "chapter": "17-superconductivity",
+      "section": 0,
+      "derive": "london",
+      "title": "对照常态与 Meissner 态中的磁力线",
+      "path": "assets/references/openstax_up3/figures/fig_9_29a_meissner_field_expulsion.png",
+      "source_url": "https://openstax.org/books/university-physics-volume-3/pages/9-8-superconductivity",
+      "source_section": "9.8 Superconductivity",
+      "asset_url": "https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260604.144757/resources/e186568128e4961ec14ec7f10368d7e67ab8b7d7",
+      "crop": [
+        0,
+        0,
+        460,
+        427
+      ],
+      "changes": "Cropped to panel (a), pixel box [0,0,460,427] in the decoded 896×427 source. Excluded panel (b) photograph and its separate credit. Converted to PNG; no arrows or labels were redrawn.",
+      "reading": "比较磁力线穿过样品与绕开样品的两种图像。要问的是在给定外场中冷却进入平衡超导态后，体内场怎样改变；仅仅把电阻设为零，还不足以推出排磁。",
+      "limits": "这里只用教材的示意面板 (a)，不含照片面板。图是理想 Meissner 图像；实际表面存在有限穿透深度，II 型超导体混合态还允许量子化涡旋进入，须结合本章条件使用。",
+      "source_sha256": "b7b126e191fb7d2b59cb3a21332199beeb044e620bd9d0f1387b833218ea3143",
+      "width": 460,
+      "height": 427,
+      "file_sha256": "ec9e6d0a67e0e4d50b55b705fb560e2a818765054391fa7cc42c132b8120afac"
+    }
+  ],
+  "textbook_figure_count": 4,
+  "schematic_count": 36,
+  "study_count": 6,
+  "study_figure_groups": 7
+}

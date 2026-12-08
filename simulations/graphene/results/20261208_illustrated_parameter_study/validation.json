@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "structure_factor_energy_error": 1.1102230246251565e-16,
+  "exact_valley_gap_error": 8.881784197001252e-16,
+  "small_q_slope": 1.49999962473224,
+  "exact_small_q_slope": 1.5
+}

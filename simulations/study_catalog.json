@@ -1,0 +1,200 @@
+{
+  "scope": "Separately archived teaching studies; static builds only read this catalog.",
+  "studies": [
+    {
+      "key": "anderson_disorder_study",
+      "chapter": "19-disorder",
+      "section": 3,
+      "title": "从一条波函数到统计趋势：无序、尺寸与 IPR",
+      "method": "开放三对角 Hamiltonian 的带中心相邻能级本征态；每个尺寸独立无序样本，跨 W 使用同一基础随机构型。",
+      "reading": "均值和标准误随无序变化；下图显示同一随机构型在不同 W 下的一个带中心态。",
+      "limits": "有限尺寸和有限无序样本不用于证明热力学标度或精确提取局域长度。下图是单个样本，不能代表平均密度；误差条仅表示样本均值的标准误。",
+      "model": "anderson_1d",
+      "config_source": "simulations/anderson_1d/studies/illustrated.json",
+      "source": "simulations/anderson_1d/study.py",
+      "parameters": "t=1.0; L=[32, 64, 96]; W/t=[0.0, 0.5, 1.0, 2.0, 4.0, 6.0]; 每点 20 个样本; seed=20261208; 对数图显示下限=1e-14",
+      "effective_config": "simulations/anderson_1d/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/anderson_1d/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/anderson_1d/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/figures/anderson_disorder_ipr_size_wavefunctions.png",
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/figures/anderson_disorder_ipr_size_wavefunctions.svg"
+      ],
+      "data": [
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/data/anderson_disorder_independent_realizations_metrics.csv",
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/data/anderson_disorder_ipr_mean_standard_error_metrics.csv",
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/data/anderson_disorder_selected_state_density_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/anderson_1d/results/20261208_illustrated_parameter_study/figures/anderson_disorder_ipr_size_wavefunctions.png": "上图以误差条显示样本平均 IPR，W=0 的参照为开放链精确 3/[2(L+1)]；更大 IPR 表示更少格点参与。下图保持基础无序图案不变，只放大无序强度；不同曲线仍可能对应不同的中心能量本征态。为使对数图可读，低于图例所列 plot_density_floor 的概率在显示时截到该下限，CSV 保存未截断的原值；下限处的平台不是物理尾部。"
+      },
+      "metrics": {
+        "realizations": 360,
+        "summary_points": 18,
+        "seed": 20261208
+      }
+    },
+    {
+      "key": "graphene_mass_study",
+      "chapter": "32-honeycomb-graphene",
+      "section": 3,
+      "title": "子格质量如何把 Dirac 锥变成有隙能带",
+      "method": "在 K 点附近逐动量构建 2×2 子格 Hamiltonian 并数值对角化；另扫质量并检验谷中心的直接带隙。",
+      "reading": "上图叠加三个子格质量下的上下能带，灰虚线是无质量的线性 Dirac 近似；下图把 K 点直接带隙与质量逐一对应。",
+      "limits": "采用最近邻等向跃迁，只显示一个谷附近的动量切线。子格质量产生能隙，但两谷贡献相抵，不能仅凭该图宣称 Chern 绝缘体。线性近似只在 |q a_CC| 很小时准确。",
+      "model": "graphene",
+      "config_source": "simulations/graphene/studies/illustrated.json",
+      "source": "simulations/graphene/study.py",
+      "parameters": "t=1.0, a_CC=1.0; M/t=[0.0, 0.12, 0.35]; q a_CC={'start': -0.45, 'stop': 0.45, 'num': 201}; 方向=[1.0, 0.0]; 质量扫描={'start': -0.5, 'stop': 0.5, 'num': 51}",
+      "effective_config": "simulations/graphene/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/graphene/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/graphene/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/graphene/results/20261208_illustrated_parameter_study/figures/graphene_mass_dirac_bands_and_gap.png",
+        "simulations/graphene/results/20261208_illustrated_parameter_study/figures/graphene_mass_dirac_bands_and_gap.svg"
+      ],
+      "data": [
+        "simulations/graphene/results/20261208_illustrated_parameter_study/data/graphene_mass_dirac_band_cuts_metrics.csv",
+        "simulations/graphene/results/20261208_illustrated_parameter_study/data/graphene_mass_valley_direct_gap_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/graphene/results/20261208_illustrated_parameter_study/figures/graphene_mass_dirac_bands_and_gap.png": "点线由 2×2 子格矩阵数值对角化得到。质量从零增大时，K 点处上下带间距由零变成 2|M|；远离谷中心可看见真实晶格能带偏离线性锥。下图同时扫描正、负子格质量：普通能谱只能看到 |M|，不能决定拓扑符号。"
+      },
+      "metrics": {
+        "band_points": 603,
+        "gap_points": 51,
+        "valleys_shown": 1
+      }
+    },
+    {
+      "key": "hubbard_dimer_study",
+      "chapter": "30-hubbard-chain",
+      "section": 1,
+      "title": "从自由跃迁到超交换：二聚体的交换劈裂与双占据",
+      "method": "在全部 N=2 的六个 Fock 态中逐 U 建矩阵并对角化，跨三个 Sz 扇区；与精确二聚体和 Hellmann—Feynman 公式比较。",
+      "reading": "上图比较精确劈裂、六维数值谱与大 U 的 4t²/U 近似，下图展示相互作用抑制真实双占据。",
+      "limits": "仅为两个格点的半填充精确问题，不能据此直接决定无限链的 Mott 临界行为。双占据是两点总和，除以二才是每点值。",
+      "model": "hubbard",
+      "config_source": "simulations/hubbard/studies/illustrated.json",
+      "source": "simulations/hubbard/study.py",
+      "parameters": "L=2, N=2; 开放二聚体; t=1.0; U/t 网格={'start': 0.0, 'stop': 16.0, 'num': 65}",
+      "effective_config": "simulations/hubbard/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/hubbard/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/hubbard/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/hubbard/results/20261208_illustrated_parameter_study/figures/hubbard_dimer_exchange_double_occupancy.png",
+        "simulations/hubbard/results/20261208_illustrated_parameter_study/figures/hubbard_dimer_exchange_double_occupancy.svg"
+      ],
+      "data": [
+        "simulations/hubbard/results/20261208_illustrated_parameter_study/data/hubbard_dimer_interaction_exchange_occupancy_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/hubbard/results/20261208_illustrated_parameter_study/figures/hubbard_dimer_exchange_double_occupancy.png": "数值点来自完整固定粒子数 Fock 扇区；实线来自独立两态块公式。虚线只在图中标明的大 U 区间使用；U 不够大时，4t²/U 可明显高估交换劈裂。下图总双占据从 U=0 的 1/2 逐渐减小。"
+      },
+      "metrics": {
+        "points": 65,
+        "fixed_particle_dimension": 6,
+        "minimum_interaction_occupancy": 0.5
+      }
+    },
+    {
+      "key": "qwz_mass_grid_study",
+      "chapter": "35-chern-models",
+      "section": 2,
+      "title": "QWZ 质量扫描、网格检查与正负 Chern 曲率地图",
+      "method": "对每个质量和周期动量网格构建下能带本征态，用 FHS 链变量求 Chern 数与每个网格小方格的 Berry 通量；用连续解析曲率积分和随机规范变换独立检查。",
+      "reading": "相图在 m/t=-2,0,2 的闭隙点中断；三种网格检验离散化稳定性。两幅热图分别显示 C=+1 与 C=-1 的局部曲率分布及积分符号。",
+      "limits": "闭隙点没有分离的下能带，Chern 数不定义。FHS 整数稳定本身不是任意粗网格都可信的证明；靠近转变应增加网格，并与连续曲率或边界谱交叉检查。热图数值是小方格通量除以面积。",
+      "model": "qwz",
+      "config_source": "simulations/qwz/studies/illustrated.json",
+      "source": "simulations/qwz/study.py",
+      "parameters": "t=1.0; m/t={'start': -3.0, 'stop': 3.0, 'num': 25}; FHS 网格=[15, 31, 61]; 曲率质量=[-1.0, 1.0], N=61; 连续积分 N=151; 规范种子=20261208",
+      "effective_config": "simulations/qwz/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/qwz/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/qwz/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_mass_chern_mesh_convergence.png",
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_mass_chern_mesh_convergence.svg",
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_berry_curvature_opposite_masses.png",
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_berry_curvature_opposite_masses.svg"
+      ],
+      "data": [
+        "simulations/qwz/results/20261208_illustrated_parameter_study/data/qwz_mass_chern_grid_scan_metrics.csv",
+        "simulations/qwz/results/20261208_illustrated_parameter_study/data/qwz_berry_curvature_cell_flux_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_mass_chern_mesh_convergence.png": "质量由负扫到正时，Chern 数依次为 0、+1、-1、0。本教程下能带符号遵循已有模型约定。三种网格用不同点型叠加；在 m/t=-2、0、2 留空，并以虚线标出闭隙位置。",
+        "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_berry_curvature_opposite_masses.png": "每个像素来自规范不变的四边形链变量通量，再除以 Δk²。m/t=-1 的曲率积分给 C=+1，m/t=+1 给 C=-1。两图共用对称色标，因此颜色强度可以直接比较；局部曲率有空间结构，Chern 数是其全 Brillouin 区积分。"
+      },
+      "metrics": {
+        "chern_points": 75,
+        "curvature_cells": 7442,
+        "heatmaps": 2,
+        "minimum_nonzero_scanned_gap": 0.5
+      }
+    },
+    {
+      "key": "ssh_size_study",
+      "chapter": "28-ssh-boundaries",
+      "section": 2,
+      "title": "把两种长度放在同一张图上：端态劈裂与空间包络",
+      "method": "对开放 SSH 实空间矩阵逐尺寸对角化；选取两条最靠近零的态并平均密度。",
+      "reading": "上图改变链长和键比，下图固定链长比较数值子空间密度与半无限链几何包络。",
+      "limits": "有限链劈裂与无限体带隙不同；空间密度平均两态以避免近简并本征基的任意性。斜率近似只在链远长于局域长度时成立。",
+      "model": "ssh",
+      "config_source": "simulations/ssh/studies/illustrated.json",
+      "source": "simulations/ssh/study.py",
+      "parameters": "t₂=1.0; t₁/t₂=[0.5, 0.7, 0.9]; N=[6, 10, 14, 18, 22, 26, 30]; 密度图 N=24, r=0.6; 最低可分辨 |E|/t₂=1e-12",
+      "effective_config": "simulations/ssh/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/ssh/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/ssh/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/ssh/results/20261208_illustrated_parameter_study/figures/ssh_chain_length_edge_splitting_density.png",
+        "simulations/ssh/results/20261208_illustrated_parameter_study/figures/ssh_chain_length_edge_splitting_density.svg"
+      ],
+      "data": [
+        "simulations/ssh/results/20261208_illustrated_parameter_study/data/ssh_chain_length_edge_splitting_metrics.csv",
+        "simulations/ssh/results/20261208_illustrated_parameter_study/data/ssh_edge_density_geometric_comparison_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/ssh/results/20261208_illustrated_parameter_study/figures/ssh_chain_length_edge_splitting_density.png": "上图的每个点来自独立有限矩阵谱，同色虚线仅表示 rᴺ 的预期斜率并以最长可分辨链数值定标，不是额外拟合。低于配置中 resolution_floor 的能级不连入指数趋势，而在下限处用倒三角表示；CSV 仍保存原值与标记。下图平均两端态的密度；两端有峰，而两条态可以各自同时占据两个端点。"
+      },
+      "metrics": {
+        "points": 21,
+        "density_normalization": 1.0,
+        "smallest_energy": 6.984917748654827e-10,
+        "unresolved_points": 0
+      }
+    },
+    {
+      "key": "tfim_field_study",
+      "chapter": "26-transverse-ising",
+      "section": 3,
+      "title": "横场逐步增强时：有限谱怎样接近量子临界图像",
+      "method": "直接建立 2ᴸ 维 Pauli 自旋矩阵并完整对角化；用偶宇称反周期 JW 网格独立核对基态能。",
+      "reading": "上图为每点基态能量，下图明确区分有限链最低两态能差与热力学准粒子体隙。",
+      "limits": "有限链最低隙可反映有序区的宇称双态隧穿，不能一律解释为体激发隙；两个小尺寸不用于拟合临界指数。J 是 Pauli 模型交换，不与 S=σ/2 链混用。",
+      "model": "tfim",
+      "config_source": "simulations/tfim/studies/illustrated.json",
+      "source": "simulations/tfim/study.py",
+      "parameters": "Pauli 模型 J=1.0; L=[6, 8]; 周期边界; g 网格={'start': 0.0, 'stop': 2.0, 'num': 25}",
+      "effective_config": "simulations/tfim/results/20261208_illustrated_parameter_study/effective_config.json",
+      "manifest": "simulations/tfim/results/20261208_illustrated_parameter_study/run_manifest.json",
+      "validation": "simulations/tfim/results/20261208_illustrated_parameter_study/validation.json",
+      "figures": [
+        "simulations/tfim/results/20261208_illustrated_parameter_study/figures/tfim_field_ground_energy_finite_bulk_gaps.png",
+        "simulations/tfim/results/20261208_illustrated_parameter_study/figures/tfim_field_ground_energy_finite_bulk_gaps.svg"
+      ],
+      "data": [
+        "simulations/tfim/results/20261208_illustrated_parameter_study/data/tfim_field_finite_spin_spectrum_metrics.csv"
+      ],
+      "figure_notes": {
+        "simulations/tfim/results/20261208_illustrated_parameter_study/figures/tfim_field_ground_energy_finite_bulk_gaps.png": "实线点来自自旋矩阵对角化。下图虚线 2J|1−g| 是无限链准粒子参考，并非应与有限最低两态差重合的曲线；尤其在有序区，两种“隙”回答不同问题。"
+      },
+      "metrics": {
+        "points": 50,
+        "largest_hilbert_dimension": 256
+      }
+    }
+  ]
+}

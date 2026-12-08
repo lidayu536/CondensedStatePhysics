@@ -85,7 +85,7 @@ async function run(){
     await page.screenshot({path:path.join(output,'labs-desktop.png'),fullPage:true});
     console.log('PASS: six SVG experiments update and reset; SSH closing point reports undefined winding.');
     await page.goto(base+'/models.html');
-    assert.equal(await page.locator('.model-gallery-card').count(),simulationCatalog.cases.length);
+    assert.equal(await page.locator('#numerical-gallery .model-gallery-card').count(),simulationCatalog.cases.length);
     assert.equal(await page.locator('.model-topic-list li').count(),11);
     await page.screenshot({path:path.join(output,'models-gallery-desktop.png')});
     let quizCount=0,choiceCount=0;

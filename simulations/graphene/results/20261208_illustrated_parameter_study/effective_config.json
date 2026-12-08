@@ -1,0 +1,26 @@
+{
+  "t": 1.0,
+  "bond_length": 1.0,
+  "masses_over_t": [
+    0.0,
+    0.12,
+    0.35
+  ],
+  "q_values": {
+    "start": -0.45,
+    "stop": 0.45,
+    "num": 201
+  },
+  "q_direction": [
+    1.0,
+    0.0
+  ],
+  "mass_scan_over_t": {
+    "start": -0.5,
+    "stop": 0.5,
+    "num": 51
+  },
+  "dirac_validation_q": 1e-06,
+  "check_tolerance": 1e-10,
+  "slope_tolerance": 1e-05
+}

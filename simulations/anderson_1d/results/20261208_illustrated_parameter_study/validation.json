@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "clean_open_chain_ipr_error": 1.3877787807814457e-17,
+  "normalization_error": 4.440892098500626e-16,
+  "saved_mean_and_error_error": 0.0,
+  "independent_samples_per_point": 20
+}

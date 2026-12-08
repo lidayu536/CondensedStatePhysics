@@ -1,0 +1,30 @@
+{
+  "model": "tfim",
+  "study": "tfim_field_study",
+  "status": "complete",
+  "created_at": "2026-12-08T16:52:55.492883+08:00",
+  "configuration_sha256": "70c2e75e588750ac35d99bda61073c60c9de3f641e4faeaa0aedab4485fd749a",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "effective_config": "simulations/tfim/results/20261208_illustrated_parameter_study/effective_config.json",
+  "figures": [
+    "simulations/tfim/results/20261208_illustrated_parameter_study/figures/tfim_field_ground_energy_finite_bulk_gaps.png",
+    "simulations/tfim/results/20261208_illustrated_parameter_study/figures/tfim_field_ground_energy_finite_bulk_gaps.svg"
+  ],
+  "data": [
+    "simulations/tfim/results/20261208_illustrated_parameter_study/data/tfim_field_finite_spin_spectrum_metrics.csv"
+  ],
+  "metrics": {
+    "points": 50,
+    "largest_hilbert_dimension": 256
+  },
+  "validation": {
+    "passed": true,
+    "spin_ed_vs_jw_ground_error": 6.039613253960852e-14,
+    "zero_field_classical_energy_error": 0.0
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "t": 1.0,
+  "mass_over_t": {"start": -3.0, "stop": 3.0, "num": 25},
+  "grids": [15, 31, 61],
+  "curvature_masses_over_t": [-1.0, 1.0],
+  "curvature_grid": 61,
+  "validation_grid": 151,
+  "gauge_seed": 20261208,
+  "gap_tolerance": 0.000000001,
+  "check_tolerance": 0.00000001,
+  "analytic_integral_tolerance": 0.00001
+}

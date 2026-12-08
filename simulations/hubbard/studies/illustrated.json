@@ -1,0 +1,9 @@
+{
+  "t": 1.0,
+  "sites": 2,
+  "particles": 2,
+  "u_over_t": {"start": 0.0, "stop": 16.0, "num": 65},
+  "strong_coupling_min": 4.0,
+  "check_tolerance": 1e-10,
+  "finite_difference_tolerance": 0.003
+}

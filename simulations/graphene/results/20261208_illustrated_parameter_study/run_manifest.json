@@ -1,0 +1,34 @@
+{
+  "model": "graphene",
+  "study": "graphene_mass_study",
+  "status": "complete",
+  "created_at": "2026-12-08T16:52:51.582494+08:00",
+  "configuration_sha256": "02af9b525281db6794d37f18005d4dbc7bd455d2f9b76623f8b0d10bd9d92477",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "effective_config": "simulations/graphene/results/20261208_illustrated_parameter_study/effective_config.json",
+  "figures": [
+    "simulations/graphene/results/20261208_illustrated_parameter_study/figures/graphene_mass_dirac_bands_and_gap.png",
+    "simulations/graphene/results/20261208_illustrated_parameter_study/figures/graphene_mass_dirac_bands_and_gap.svg"
+  ],
+  "data": [
+    "simulations/graphene/results/20261208_illustrated_parameter_study/data/graphene_mass_dirac_band_cuts_metrics.csv",
+    "simulations/graphene/results/20261208_illustrated_parameter_study/data/graphene_mass_valley_direct_gap_metrics.csv"
+  ],
+  "metrics": {
+    "band_points": 603,
+    "gap_points": 51,
+    "valleys_shown": 1
+  },
+  "validation": {
+    "passed": true,
+    "structure_factor_energy_error": 1.1102230246251565e-16,
+    "exact_valley_gap_error": 8.881784197001252e-16,
+    "small_q_slope": 1.49999962473224,
+    "exact_small_q_slope": 1.5
+  }
+}

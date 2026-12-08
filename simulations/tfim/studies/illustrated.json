@@ -1,0 +1,7 @@
+{
+  "J": 1.0,
+  "sizes": [6, 8],
+  "g_values": {"start": 0.0, "stop": 2.0, "num": 25},
+  "periodic": true,
+  "check_tolerance": 1e-9
+}

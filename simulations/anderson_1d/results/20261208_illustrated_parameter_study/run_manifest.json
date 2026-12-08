@@ -1,0 +1,35 @@
+{
+  "model": "anderson_1d",
+  "study": "anderson_disorder_study",
+  "status": "complete",
+  "created_at": "2026-12-08T16:52:50.913639+08:00",
+  "configuration_sha256": "ea798dda3e49d2c884145820ad00503f0cce03872738bcb846ee794a4a224f60",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "effective_config": "simulations/anderson_1d/results/20261208_illustrated_parameter_study/effective_config.json",
+  "figures": [
+    "simulations/anderson_1d/results/20261208_illustrated_parameter_study/figures/anderson_disorder_ipr_size_wavefunctions.png",
+    "simulations/anderson_1d/results/20261208_illustrated_parameter_study/figures/anderson_disorder_ipr_size_wavefunctions.svg"
+  ],
+  "data": [
+    "simulations/anderson_1d/results/20261208_illustrated_parameter_study/data/anderson_disorder_independent_realizations_metrics.csv",
+    "simulations/anderson_1d/results/20261208_illustrated_parameter_study/data/anderson_disorder_ipr_mean_standard_error_metrics.csv",
+    "simulations/anderson_1d/results/20261208_illustrated_parameter_study/data/anderson_disorder_selected_state_density_metrics.csv"
+  ],
+  "metrics": {
+    "realizations": 360,
+    "summary_points": 18,
+    "seed": 20261208
+  },
+  "validation": {
+    "passed": true,
+    "clean_open_chain_ipr_error": 1.3877787807814457e-17,
+    "normalization_error": 4.440892098500626e-16,
+    "saved_mean_and_error_error": 0.0,
+    "independent_samples_per_point": 20
+  }
+}

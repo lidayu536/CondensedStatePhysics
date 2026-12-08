@@ -1,0 +1,40 @@
+{
+  "model": "qwz",
+  "study": "qwz_mass_grid_study",
+  "status": "complete",
+  "created_at": "2026-12-08T16:52:53.792934+08:00",
+  "configuration_sha256": "11a03695101acbe9c492124261733f6717b4c870ca05033c0f0a0ac39c1db449",
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "effective_config": "simulations/qwz/results/20261208_illustrated_parameter_study/effective_config.json",
+  "figures": [
+    "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_mass_chern_mesh_convergence.png",
+    "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_mass_chern_mesh_convergence.svg",
+    "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_berry_curvature_opposite_masses.png",
+    "simulations/qwz/results/20261208_illustrated_parameter_study/figures/qwz_berry_curvature_opposite_masses.svg"
+  ],
+  "data": [
+    "simulations/qwz/results/20261208_illustrated_parameter_study/data/qwz_mass_chern_grid_scan_metrics.csv",
+    "simulations/qwz/results/20261208_illustrated_parameter_study/data/qwz_berry_curvature_cell_flux_metrics.csv"
+  ],
+  "metrics": {
+    "chern_points": 75,
+    "curvature_cells": 7442,
+    "heatmaps": 2,
+    "minimum_nonzero_scanned_gap": 0.5
+  },
+  "validation": {
+    "passed": true,
+    "phase_diagram_error": 2.220446049250313e-16,
+    "excluded_gap_closings": 9,
+    "continuous_curvature_integrals": {
+      "-1.0": 0.9999999999999999,
+      "1.0": -1.0
+    },
+    "random_phase_flux_error": 8.881784197001252e-16
+  }
+}
