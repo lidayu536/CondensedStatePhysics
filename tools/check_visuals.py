@@ -15,18 +15,23 @@ from course.common import CHAPTERS
 from course.derivations import DERIVATIONS
 from course.visuals import SCHEMATICS
 from tools.visuals import inventory
+from tools.reference_assets import reference_books,reference_records,preferred_basics
 
 class Visuals(HTMLParser):
     def __init__(self,text):
         super().__init__()
-        self.sections=[];self.diagrams=[];self.studies=[];self.references=[];self.images=[];self.details=0
+        self.sections=[];self.diagrams=[];self.studies=[];self.references=[];self.images=[];self.details=0;self.disclosures=[];self.optional=[]
         self.feed(text)
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=='section':self.sections.append(a.get('id'))
-        if tag=='details':self.details+=1
+        if tag=='details':
+            self.details+=1
+            self.disclosures.append(a.get('data-schematic-supplement'))
         if a.get('data-schematic'):
-            assert self.details==0,'Main schematic hidden inside a disclosure'
+            if self.details:
+                assert self.disclosures==[a['data-schematic']],'Schematic hidden in an unrelated disclosure'
+                self.optional.append(a['data-schematic'])
             self.diagrams.append((a['data-schematic'],a['id'],self.sections[-1]))
         if a.get('data-numerical-study'):
             self.studies.append((a['data-numerical-study'],a['id'],self.sections[-1]))
@@ -36,7 +41,8 @@ class Visuals(HTMLParser):
         if tag=='img':self.images.append(a.get('src'))
     def handle_endtag(self,tag):
         if tag=='section':self.sections.pop()
-        if tag=='details':self.details-=1
+        if tag=='details':
+            self.details-=1;self.disclosures.pop()
 
 def local(name):
     p=(ROOT/name).resolve()
@@ -71,11 +77,22 @@ def main():
     assert len(book.diagrams)==len(chapters)
     saved=json.loads(local('docs/visual-index.json').read_text(encoding='utf-8'))
     assert saved==inventory(),'Regenerate visual inventory'
-    sources=json.loads(local('assets/references/openstax_up3/manifest.json').read_text(encoding='utf-8'))
-    assert sources['license']=='CC BY-NC-SA 4.0'
-    assert saved['textbook_figure_count']==len(sources['figures'])==4
-    for r in sources['figures']:
+    books=reference_books();sources=reference_records()
+    assert len({b['key'] for b in books})==len(books)
+    for b in books:
+        assert b['license']=='CC BY-NC-SA 4.0'
+        assert b['license_evidence'] and b['creator'] and b['retrieved_date']
+        local(b['manifest']);local(b['readme'])
+    assert saved['textbook_figure_count']==len(sources)==11
+    assert preferred_basics()=={c['slug'] for c in CHAPTERS[1:8]}
+    assert saved['supplementary_schematics']==sorted(preferred_basics())
+    assert set(book.optional)==preferred_basics()
+    for slug,page in pages.items():
+        assert page.optional==([slug] if slug in preferred_basics() else [])
+    assert len({r['key'] for r in sources})==len(sources)
+    for r in sources:
         assert r['derive'] in DERIVATIONS[r['chapter']]
+        assert r['path'].startswith('assets/references/'+r['book_key']+'/figures/')
         assert hashlib.sha256(local(r['path']).read_bytes()).hexdigest()==r['file_sha256']
         assert struct.unpack('>II',local(r['path']).read_bytes()[16:24])==(r['width'],r['height'])
         assert len(r['source_sha256'])==64 and r['source_url'].startswith('https://openstax.org/')
@@ -83,7 +100,7 @@ def main():
         wanted=(r['key'],'reference-'+r['key'],'section-'+str(r['section']))
         assert wanted in pages[r['chapter']].references
         assert (r['key'],r['chapter']+'-'+wanted[1],r['chapter']+'-'+wanted[2]) in book.references
-    assert len(book.references)==sum(len(p.references) for p in pages.values())==4
+    assert len(book.references)==sum(len(p.references) for p in pages.values())==len(sources)
     studies=saved['studies']
     assert {s['model'] for s in studies}=={'ssh','anderson_1d','tfim','hubbard','graphene','qwz'}
     assert len(studies)==6
@@ -122,6 +139,6 @@ def main():
     assert count>=7 and count==saved['study_figure_groups']
     gallery=local('models.html').read_text(encoding='utf-8')
     assert 'id="study-gallery"' in gallery and 'id="schematic-gallery"' in gallery
-    print(f'PASS: {len(paths)} inline schematics, 4 attributed textbook figures, {len(studies)} archived studies, {count} PNG/SVG figure groups; chapter/book placement, provenance and raw tables.')
+    print(f'PASS: {len(paths)} schematics ({len(preferred_basics())} optional), {len(sources)} attributed textbook figures from {len(books)} volumes; {len(studies)} studies / {count} numerical figure groups; placement, provenance and raw tables.')
 
 if __name__=='__main__':main()

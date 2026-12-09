@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import struct
+from tools.reference_assets import reference_books,reference_records,preferred_basics
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -12,23 +13,33 @@ ROOT=Path(__file__).resolve().parents[1]
 def studies():
     return json.loads((ROOT/'simulations/study_catalog.json').read_text(encoding='utf-8'))['studies']
 
-@lru_cache(maxsize=1)
-def textbook():
-    return json.loads((ROOT/'assets/references/openstax_up3/manifest.json').read_text(encoding='utf-8'))
-
 def reference_figures(slug,section,prefix='',root='../'):
-    book=textbook();figures=[]
-    for r in book['figures']:
+    from course.visuals.reference_notes import NOTES
+    books={b['key']:b for b in reference_books()};figures=[]
+    for r in reference_records():
         if (r['chapter'],r['section'])!=(slug,section):continue
+        book=books[r['book_key']]
         minimum=min(r['width'],640)
-        figures.append(f'<figure class="textbook-figure" id="{prefix}reference-{r["key"]}" data-textbook-figure="{r["key"]}"><header><span class="visual-kind">参考教材原图 · {book["book"]} · 图 {r["figure"]}</span><h3>{esc(r["title"])}</h3></header><div class="reference-image-scroll" tabindex="0" role="region" aria-label="教材原图；窄屏可在图内左右查看"><a href="{root}{r["path"]}" aria-label="打开教材原图放大"><img src="{root}{r["path"]}" width="{r["width"]}" height="{r["height"]}" loading="lazy" style="min-width:{minimum}px;max-width:{r["width"]}px" alt="{esc(r["title"],quote=True)}；OpenStax 原图 {r["figure"]}"></a></div><figcaption><p><strong>读图：</strong>{esc(r["reading"])}</p><p><strong>适用范围：</strong>{esc(r["limits"])}</p><p class="textbook-credit">来源：OpenStax, <cite>{book["book"]}</cite>，§{r["source_section"]}，图 {r["figure"]}（在线版以章节、图号定位）。© Rice University / OpenStax。<a href="{r["source_url"]}">教材原文</a> · <a href="{book["license_url"]}">{book["license"]}</a> · <a href="{root}assets/references/openstax_up3/README.md">裁切、转换与署名记录</a></p><p class="visual-links"><a href="{root}{r["path"]}">放大本地原图</a> · <a href="#{prefix}derive-{r["derive"]}">对照正文公式的推导</a></p></figcaption></figure>')
+        basis=''
+        if r.get('basis'):
+            basis=f'<details class="reference-basis"><summary>展开读图依据与本教程的约定</summary><div>{NOTES[r["basis"]]}</div></details>'
+        figures.append(
+            f'<figure class="textbook-figure" id="{prefix}reference-{r["key"]}" data-textbook-figure="{r["key"]}">'
+            f'<header><span class="visual-kind">参考教材原图 · {esc(book["book"])} · 图 {esc(r["figure"])}</span><h3>{esc(r["title"])}</h3></header>'
+            f'<div class="reference-image-scroll" tabindex="0" role="region" aria-label="教材原图；窄屏可在图内左右查看"><a href="{root}{r["path"]}" aria-label="打开教材原图放大">'
+            f'<img src="{root}{r["path"]}" width="{r["width"]}" height="{r["height"]}" loading="lazy" style="min-width:{minimum}px;max-width:{r["width"]}px" alt="{esc(r["title"],quote=True)}；OpenStax 原图 {esc(r["figure"])}"></a></div>'
+            f'<figcaption><p><strong>读图：</strong>{esc(r["reading"])}</p><p><strong>适用范围：</strong>{esc(r["limits"])}</p>{basis}'
+            f'<p class="textbook-credit">来源：OpenStax, <cite>{esc(book["book"])}</cite>，§{esc(r["source_section"])}，图 {esc(r["figure"])}（在线版以章节、图号定位）。© Rice University / OpenStax。'
+            f'<a href="{r["source_url"]}">教材原文</a> · <a href="{book["license_url"]}">{book["license"]}</a> · <a href="{root}{book["readme"]}">裁切、转换与署名记录</a></p>'
+            f'<p class="visual-links"><a href="{root}{r["path"]}">放大本地原图</a> · <a href="#{prefix}derive-{r["derive"]}">对照正文公式的推导</a></p></figcaption></figure>')
     return ''.join(figures)
 
 def textbook_gallery():
     cards=[]
-    for r in textbook()['figures']:
-        cards.append(f'<li><a href="chapters/{r["chapter"]}.html#reference-{r["key"]}"><strong>OpenStax 图 {r["figure"]} · {esc(r["title"])}</strong></a><p>{esc(r["reading"])}</p></li>')
-    return '<section id="textbook-gallery"><h2>先读参考教材里的经典图像</h2><p>优先使用可核对出处的教材原图，再用本教程示意图说明特定约定，用实际计算检验参数依赖。以下四图来自 OpenStax，随本地教程保存；英文标注配中文读图说明，每图注明原章节、图号、许可和改动。</p><ul class="textbook-index">'+''.join(cards)+'</ul></section>'
+    books={b['key']:b for b in reference_books()}
+    for r in sorted(reference_records(),key=lambda r:(r['chapter'],r['section'])):
+        cards.append(f'<li><a href="chapters/{r["chapter"]}.html#reference-{r["key"]}"><strong>{esc(books[r["book_key"]]["book"])} 图 {r["figure"]} · {esc(r["title"])}</strong></a><p>{esc(r["reading"])}</p></li>')
+    return f'<section id="textbook-gallery"><h2>先读参考教材里的经典图像</h2><p>优先使用可核对出处的教材原图，再用本教程示意图说明特定约定，用实际计算检验参数依赖。共 {len(cards)} 幅教材图，覆盖第 01—07 章基础知识及电子、超导主题；英文标注配中文解读，每图注明原章节、图号、许可和改动。基础章节的自绘符号图放在可折叠补充框中。</p><ul class="textbook-index">'+''.join(cards)+'</ul></section>'
 
 def schematic(slug,prefix='',root='../'):
     from course.visuals import SCHEMATICS
@@ -50,7 +61,10 @@ def illustrated_text(slug,section,text,prefix='',root='../'):
         elif token.startswith('<details'):depth+=1
         elif depth==0:
             end=part.end();break
-    return text[:end]+schematic(slug,prefix,root)+text[end:]
+    drawing=schematic(slug,prefix,root)
+    if slug in preferred_basics():
+        drawing=f'<details class="supplementary-schematic" data-schematic-supplement="{slug}"><summary>补充图：本教程的符号与模型约定（自绘，可选阅读）</summary>{drawing}</details>'
+    return text[:end]+drawing+text[end:]
 
 def study_card(study,prefix='',root='../'):
     from course.visuals.study_notes import NOTES
@@ -85,6 +99,8 @@ def gallery():
 def inventory():
     from course.visuals import SCHEMATICS
     return dict(schematics=[dict(chapter=k,**v) for k,v in SCHEMATICS.items()],studies=studies(),
-        textbook_figures=textbook()['figures'],textbook_figure_count=len(textbook()['figures']),
+        textbook_figures=reference_records(),textbook_figure_count=len(reference_records()),
+        textbooks=[{k:b[k] for k in ('key','book','manifest','readme','license','license_url')} for b in reference_books()],
+        supplementary_schematics=sorted(preferred_basics()),
         schematic_count=len(SCHEMATICS),study_count=len(studies()),
         study_figure_groups=sum(p.endswith('.png') for s in studies() for p in s['figures']))

@@ -23,6 +23,7 @@
 | primitives.py | 共用 | 线、箭头、格点、自旋与无 ID 的 SVG 输出 |
 | __init__.py | 共用 | 元数据注册、校验、资产生成及索引生成 |
 | study_notes.py | 数值图解 | 参数图的就地读图依据，由构建流程接入可折叠推导 |
+| reference_notes.py | 教材图解 | 正常模边界与量子化能级的读图依据、前文公式重列及符号映射 |
 
 ## 元数据和扩展方法
 
@@ -51,3 +52,5 @@ SCHEMATICS 的键为章节 slug，每个值严格包含以下七个字段：
 - 生成后检查 SVG XML、无危险/外部元素和确定性，再在浏览器测量所有 text 的 getBBox，并抽样查看复杂几何；自动边界检查不能替代物理审阅。
 
 生成的图及章节索引见 [assets/illustrations/README.md](../../assets/illustrations/README.md)。
+
+第 01—07 章优先使用 [参考教材图像](../../assets/references/README.md)。原自绘图在对应小节作为关闭的可选补充保留，说明本教程的格点、相位、自旋、晶胞和边界约定；不再作为这些章节的主要配图。教材选择由各书 manifest 的 `preferred_for_basics` 标记，构建、图像索引、整本和浏览器检查共同读取；已有图像锚点仍可打开补充框。

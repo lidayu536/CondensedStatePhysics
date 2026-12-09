@@ -1,0 +1,6 @@
+{
+  "books": [
+    {"key": "openstax_up3", "manifest": "assets/references/openstax_up3/manifest.json", "readme": "assets/references/openstax_up3/README.md"},
+    {"key": "openstax_up1", "manifest": "assets/references/openstax_up1/manifest.json", "readme": "assets/references/openstax_up1/README.md"}
+  ]
+}

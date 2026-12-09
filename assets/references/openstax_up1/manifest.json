@@ -1,0 +1,34 @@
+{
+  "book": "University Physics Volume 1",
+  "creator": "OpenStax, Rice University",
+  "copyright": "Copyright Rice University, OpenStax",
+  "license": "CC BY-NC-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_evidence": "https://openstax.org/books/university-physics-volume-1/pages/preface",
+  "retrieved_date": "2026-12-08",
+  "edition_locator": "OpenStax web edition; image archive 20260604.144757. Web section and figure numbers are used instead of PDF page numbers.",
+  "figures": [
+    {
+      "key": "openstax_up1_16_29",
+      "figure": "16.29",
+      "chapter": "06-vibrations",
+      "section": 1,
+      "derive": "mono",
+      "title": "正常模：边界条件怎样挑选出允许的空间形状",
+      "path": "assets/references/openstax_up1/figures/fig_16_29_fixed_end_normal_modes.png",
+      "source_url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance",
+      "source_section": "16.6 Standing Waves and Resonance",
+      "asset_url": "https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260604.144757/resources/ed474856e8f5a7d1ebf89fc884893ef06afa7481",
+      "crop": null,
+      "changes": "Full textbook figure retained; decoded WebP converted to PNG without further lossy compression. Chinese interpretation remains outside the image.",
+      "reading": "逐行比较两端固定弦上的四个模式：端点始终是节点，内部节点数随模式序号增加。每种模式有固定空间形状，只有整体振幅随时间变化；这正是把耦合运动分解成独立正常模的直观入口。",
+      "limits": "这是连续弦的横向驻波，不是本章离散周期原子链的声子色散。固定端边界与周期边界允许的波矢不同；原图为便于比较把各模振幅画得相近，不表示各模能量相同。",
+      "preferred_for_basics": true,
+      "basis": "fixed_end_modes",
+      "source_sha256": "b09d42747e913013f661418c6b9c026a6f3d09d38473fa7936f0aaa752f66583",
+      "width": 673,
+      "height": 453,
+      "file_sha256": "5670e84dac321187018309157b24908f49766ddaac9f77c8bcf6bb5e515a145e"
+    }
+  ]
+}

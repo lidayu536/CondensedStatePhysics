@@ -14,4 +14,16 @@
     const target=document.getElementById(link.hash.slice(1));
     if(target && target.tagName==='DETAILS')target.open=true;
   }));
+  function revealSupplement(){
+    let id;
+    try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+    const target=document.getElementById(id);
+    const supplement=target && target.closest('[data-schematic-supplement]');
+    if(supplement && !supplement.open){
+      supplement.open=true;
+      target.scrollIntoView({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange',revealSupplement);
+  revealSupplement();
 })();

@@ -30,6 +30,7 @@
 - 源码：课程、样式、交互函数、模型定义、绘图与验证。优先修改源码。
 - 可阅读生成物：HTML、搜索索引、默认仿真结果、运行清单、索引与科学验证报告。随 Git 保存。
 - `visual-index.json`：构建时生成的 36 幅示意图的章节、小节、推导入口及六项参数研究的图像/数据/有效配置清单。来源分别为 course/visuals/ 与 simulations/study_catalog.json，不手改清单。
+- 同一图像清单还记录 11 幅教材图、两本来源与基础章节的七个可选自绘补充框；教材数据来自 assets/references/catalog.json 及每书 manifest。增加教材只需独立来源目录并登记 catalog；不要把某一书名或图数写死进页面模板。
 - `formula-origins.json`：构建时生成的正文小节/算例、展示公式和推导锚点清单，不手工修改。`inline[].units[]` 的 `mode` 区分完整推导（`full`）与当地引用（`reference`）；前者的 `inputs` 记录前文结论、必填公式与条件，后者的 `target/application/recall` 记录首次证明、当地运用与重列公式。自测详解及中间推演在各自单元内解释，不递归重复登记。它记录来源路径，不声称机器验证了全部科学论证。
 - 同一清单的 `detailed_units/calculation_lines/reading_guides` 汇总细算单元、中间行与符号说明数量，浏览器检查据此核对整本覆盖。步骤目标使用原有推导锚点加 `-step-序号`，章内、整本和离线均可导航。
 - 缓存：node_modules/、__pycache__/、.venv/，由 Git 忽略。

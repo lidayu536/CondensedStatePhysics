@@ -200,9 +200,9 @@ def build():
             body=body.replace('<section id="reproducibility">',textbook_gallery()+visual_gallery()+'<section id="reproducibility">')
             body=body.replace('<a href="#numerical-gallery">浏览仿真图像</a>','<a href="#textbook-gallery">参考教材原图</a><a href="#numerical-gallery">默认模型图</a><a href="#study-gallery">参数依赖图</a><a href="#schematic-gallery">全章示意图</a>')
         if name=='resources.html':
-            body=body.replace('正文、算例、习题与手工绘制的示意图为本项目内容；没有搬运参考讲义全文或原图。','正文、算例、习题与自绘示意图为本项目内容。另从 OpenStax 开放教材选取四幅原图，图旁保留书名、章节、图号、许可与裁切说明；可从<a href="models.html#textbook-gallery">教材原图目录</a>逐图查阅。所用 OpenStax 图片及其裁切版本按 CC BY-NC-SA 4.0 非商用、署名、相同方式共享；详细记录见<a href="assets/references/openstax_up3/README.md">原图与许可说明</a>。')
+            body=body.replace('正文、算例、习题与手工绘制的示意图为本项目内容；没有搬运参考讲义全文或原图。',f'正文、算例、习题与自绘示意图为本项目内容。另从 OpenStax 开放教材两卷中选取 {visuals["textbook_figure_count"]} 幅原图，覆盖数学、量子、统计、晶体、振动与电子等主题；图旁保留书名、章节、图号、许可与裁切说明。可从<a href="models.html#textbook-gallery">教材原图目录</a>逐图查阅。所用图片及其裁切版本按 CC BY-NC-SA 4.0 非商用、署名、相同方式共享；详细记录见<a href="assets/references/README.md">原图与许可说明</a>。')
         if name=='index.html':
-            body=body.replace('<section id="curriculum">',f'<section class="visual-overview"><h2>在图中辨认结构，在数据中检查预测</h2><p><a href="models.html#schematic-gallery">{visuals["schematic_count"]} 幅正文示意图</a>帮助看清自由度、边界和物理过程；<a href="models.html#study-gallery">{visuals["study_count"]} 项参数研究、{visuals["study_figure_groups"]} 组新增仿真图</a>配合参数与原始数据，展示模型怎样回应变化。</p></section><section id="curriculum">')
+            body=body.replace('<section id="curriculum">',f'<section class="visual-overview"><h2>在图中辨认结构，在数据中检查预测</h2><p>先用<a href="models.html#textbook-gallery">{visuals["textbook_figure_count"]} 幅参考教材原图</a>建立基础直觉，再结合<a href="models.html#schematic-gallery">{visuals["schematic_count"]} 幅本教程符号与结构示意</a>；基础章节的自绘图可按需展开。<a href="models.html#study-gallery">{visuals["study_count"]} 项参数研究、{visuals["study_figure_groups"]} 组新增仿真图</a>配合参数与原始数据，展示模型怎样回应变化。</p></section><section id="curriculum">')
         write(name,layout(title,'面向初学者的中文凝聚态物理理论教程：由浅入深，配合推导、例题和交互实验。',body,current=name[:-5]))
     for i,c in enumerate(CHAPTERS):
         toc=''.join(f'<a href="#section-{j}">{t}</a>' for j,(t,_) in enumerate(c['sections']))
@@ -222,7 +222,7 @@ def build():
     write('assets/search-index.js','window.COURSE_SEARCH = '+json.dumps(index,ensure_ascii=False).replace('</','<\\/')+';\n')
     write('docs/formula-origins.json',json.dumps(origin_inventory(),ensure_ascii=False,indent=2)+'\n')
     write('docs/visual-index.json',json.dumps(visuals,ensure_ascii=False,indent=2)+'\n')
-    print(f'Illustrated lessons: {visuals["schematic_count"]} schematics, {visuals["study_count"]} archived parameter studies and {visuals["study_figure_groups"]} new numerical figure groups.')
+    print(f'Illustrated lessons: {visuals["textbook_figure_count"]} textbook figures, {visuals["schematic_count"]} schematics ({len(visuals["supplementary_schematics"])} optional), {visuals["study_count"]} parameter studies / {visuals["study_figure_groups"]} numerical figure groups.')
     print(f'Generated {len(CHAPTERS)} chapters, 9 companion pages, {len(GLOSSARY)} glossary terms, {EXERCISES} exercises, {len(INVESTIGATIONS)} parameter investigations, {QUIZZES} detailed quizzes, {EXERCISES} worked exercise answers and {sum(map(len,DERIVATIONS.values()))} derivation units.')
 
 if __name__=='__main__':

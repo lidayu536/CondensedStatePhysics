@@ -10,7 +10,8 @@ PARTS = [
 ]
 
 REFERENCES = {
-    "openstax": ("OpenStax · University Physics Volume 3", "https://openstax.org/books/university-physics-volume-3/pages/9-introduction", "入门凝聚态章节；本教程选用其中四幅原图，图旁注明出处与 CC BY-NC-SA 4.0 非商用许可。"),
+    "openstax": ("OpenStax · University Physics Volume 3", "https://openstax.org/books/university-physics-volume-3/pages/9-introduction", "量子与凝聚态入门；本教程选用波包、波函数、晶体、衍射与电子等原图，图旁注明出处与 CC BY-NC-SA 4.0 非商用许可。"),
+    "openstax-waves": ("OpenStax · University Physics Volume 1", "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance", "用固定端弦的教材正常模图建立振动直觉；图注明确区分它与离散周期原子链的边界条件。"),
     "solid": ("David Tong · Solid State Physics", "https://davidtong.org/teaching/solid-state-physics/", "能带、电子动力学、声子；适合在核心章节之后补完整推导。"),
     "stat": ("David Tong · Statistical Physics", "https://davidtong.org/teaching/statistical-physics/", "系综、量子气体与相变；本科统计物理补充。"),
     "mitstat": ("MIT OCW 8.333 · Statistical Mechanics I", "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/", "Mehran Kardar 的研究生课程，含讲义、视频与习题，作为进阶材料。"),

@@ -8,6 +8,7 @@
 | `assessments.py` | build.py 调用 | 合并概念/计算/辨析题，呈现独立答题表单、逐项解析与共用图解入口，保留原题锚点 |
 | `visuals.py` | build.py 调用 | 在已安排推导的正文里插入示意图和归档参数图，同步章节、整本、图像目录与 visual-index.json |
 | `import_reference_figures.py` | 手工独立执行 | 从已固定来源导入教材图片、校验源摘要，执行清单中的裁切并存为本地 PNG；需要 Pillow，常规构建不联网 |
+| `reference_assets.py` | 构建、导入与检查共用 | 从教材 catalog 和每书 manifest 加载图、许可与基础章节优先规则，支持后续新增教材目录 |
 | `render-teaching.cjs` | npm run build 第二步 | 将章节图解默认 SVG、控件和读数写入 HTML，供离线及无脚本阅读 |
 | `render-math.cjs` | npm run build 第三步 | 严格排版公式，复制本地 KaTeX 样式和字体 |
 | `check.py` | npm run check 第一步 | 检查页面、链接/锚点、公式、章节与模型组织 |
